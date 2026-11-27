@@ -15,23 +15,33 @@
    8. ai video analytics for manufacturing and warehouse safety
    9. security assessment checklist for customers
   10. become a video surveillance dealer
+  11. video surveillance manufacturer partner program benefits
+  12. funded proof of concept for security integrators
 
-  STRUCTURE (Nov 27 rework, Lovable guide principles: one primary CTA repeated top, middle, end;
-  credibility next to the CTA; problem, then solution, then product; sticky nav of 7 items or fewer
-  that highlights the current section; forms of 4 fields or fewer):
-  hero + trust strip > problem (#why) > revenue (#revenue) > how it works (#how) > retail and
-  commercial (#solutions) > assessment (#assessment) > research (#research) > FAQ (#faq) > final CTA (#brief)
+  STRUCTURE (Nov 27 partner rework after the boss's notes; Lovable guide principles: one primary
+  CTA repeated top, middle, end; credibility next to the CTA; problem, then solution, then product;
+  sticky nav of 7 items or fewer that highlights the current section; forms of 4 fields or fewer):
+  hero (one "Take the AI readiness check" button; the check itself asks retail, commercial or
+  both, so the page never makes visitors choose first; plus "talk to the channel team") > customer
+  logo band (same set as the i3 homepage carousel) > problem (#why) > revenue calculator + partner
+  profitability (#revenue) > retail / commercial / both (#solutions) > why i3: differentiators, win
+  new business, grow accounts, partner support, ease of doing business (#partner) > customer
+  stories (#customers) > security assessment (#assessment) > FAQ (#faq) > direct contact form,
+  no assessment needed (#contact)
+
+  The research band moved into the trend brief (offered in the #contact form) to keep the page length down.
 
   MOTION: GSAP 3.13 + ScrollTrigger (intro, reveals, scrubbed quote cards, parallax) and anime.js v4
-  (live alert feed, viewfinder draw, counters, calculator, step line). Everything works without
-  either library; reduced-motion users get the static page.
+  (live alert feed, viewfinder draw, counters, calculator, partner list stagger). The logo band is a
+  CSS marquee that pauses on hover and off screen. Everything works without either library;
+  reduced-motion users get the static page and a wrapped logo grid.
 -->
-<title>AI Video Analytics for Integrators: Grow Recurring Revenue | i3 International</title>
-<meta name="description" content="AI video analytics for security, POS, network and managed service integrators. Sell results your customers renew. Take the 3-minute AI readiness check for retail or commercial integrators.">
+<title>i3 Partner Program for Integrators: AI Video and Recurring Revenue | i3 International</title>
+<meta name="description" content="Grow your integration business with i3. AI video analytics, a recurring revenue model, funded proofs of concept and partner support. Take the 3-minute AI readiness check for retail, commercial or both, or talk to the channel team.">
 <link rel="canonical" href="https://www.i3international.com/integrators/"><!-- PLACEHOLDER: set the real URL at launch -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="AI video analytics for integrators: sell results your customers renew">
-<meta property="og:description" content="Take the 3-minute AI readiness check for retail or commercial integrators, and get a free security self-assessment to use with your customers.">
+<meta property="og:title" content="i3 for integrators: AI video your customers renew, and a partner that helps you grow">
+<meta property="og:description" content="Recurring revenue, funded proofs of concept and partner support. Take the 3-minute AI readiness check for retail, commercial or both.">
 <meta property="og:url" content="https://www.i3international.com/integrators/">
 <meta property="og:image" content="assets/video/solutions-camera-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,18 +50,18 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"i3 International Inc.","url":"https://www.i3international.com/","telephone":"+1-866-840-0004","description":"AI video solutions for loss prevention, safety and operations."}
+{"@context":"https://schema.org","@type":"Organization","name":"i3 International Inc.","url":"https://www.i3international.com/","telephone":"+1-866-840-0004","description":"AI video solutions for loss prevention, safety and operations.","address":[{"@type":"PostalAddress","streetAddress":"251 Bartley Drive, Unit 3","addressLocality":"Toronto","addressRegion":"ON","postalCode":"M4A 2N7","addressCountry":"CA"},{"@type":"PostalAddress","streetAddress":"4001 Cobb International Boulevard NW","addressLocality":"Kennesaw","addressRegion":"GA","postalCode":"30152","addressCountry":"US"}]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Why should a security integrator sell AI video analytics?","acceptedAnswer":{"@type":"Answer","text":"Cameras are easy to price-shop and results are not. AI turns video into alerts, flagged exceptions and reports your customer uses, which gives them a reason to keep paying for service and a reason to keep you."}},
+{"@type":"Question","name":"Why partner with i3 instead of another manufacturer?","acceptedAnswer":{"@type":"Answer","text":"i3 keeps its partner network selective and invests in the partners it has: semi- or fully funded proofs of concept, co-branded marketing, dedicated sales support, certifications and a recurring revenue model. Its AI is built in-house, its cloud platform is SOC 2 Type 2 compliant, and it has been building video solutions for over 35 years."}},
+{"@type":"Question","name":"What support do i3 partners get?","acceptedAnswer":{"@type":"Answer","text":"Dedicated sales support, a partner portal with sales tools, product documentation and demo kits, partner certifications and online training, technical support Monday to Friday 8 AM to 8 PM ET at 1.877.877.7241, and i3 Concierge Services for customers who want premium support."}},
 {"@type":"Question","name":"How can an integrator add recurring monthly revenue with video?","acceptedAnswer":{"@type":"Answer","text":"Sell what happens after the install: analytics, cloud video and managed services. i3 offers i3Ai Cloud, i3Host, i3 Concierge Services and the Smart Subscription Package."}},
-{"@type":"Question","name":"Can AI video catch refund abuse and POS fraud?","acceptedAnswer":{"@type":"Answer","text":"Exception Based Reporting (i3Ai Smart-ER) takes in POS data, runs AI exception detection on it, and pairs each flagged exception with synchronized video from the camera covering that register."}},
-{"@type":"Question","name":"Will AI analytics work with my customer's existing cameras?","acceptedAnswer":{"@type":"Answer","text":"It depends on the cameras and recorders on site. Tell the i3 channel team what is installed and they will tell you what will work and what will not."}},
-{"@type":"Question","name":"What happens after I take the AI readiness check?","acceptedAnswer":{"@type":"Answer","text":"You see your results on screen right away. If you leave a phone number, someone from i3's channel team calls the next business morning to walk through them."}},
-{"@type":"Question","name":"Is the security self-assessment a security audit, and are my answers sent to i3?","acceptedAnswer":{"@type":"Answer","text":"No to both. It is a voluntary, educational self-assessment that runs in your browser. Nothing you answer is sent to i3 or stored."}},
-{"@type":"Question","name":"Is i3's cloud platform secure?","acceptedAnswer":{"@type":"Answer","text":"i3Host, the cloud platform for managing i3 applications, is SOC 2 compliant."}},
-{"@type":"Question","name":"How do I become an i3 partner?","acceptedAnswer":{"@type":"Answer","text":"Apply through the i3 Partner Program at i3international.com/partners/become-partner/, or call 1.866.840.0004 and ask for the channel team."}}
+{"@type":"Question","name":"Will AI analytics work with my customer's existing cameras?","acceptedAnswer":{"@type":"Answer","text":"i3 builds its platform to be hardware agnostic, so many projects start from the infrastructure already on site. What works depends on the cameras and recorders installed, and the i3 channel team will confirm it."}},
+{"@type":"Question","name":"I sell to retail and commercial customers. Which readiness check do I take?","acceptedAnswer":{"@type":"Answer","text":"There is one check. It asks whether you sell to retail, commercial or both and builds the rest of the questions from your answer. If you do both, it asks how your work splits and mixes questions from each side."}},
+{"@type":"Question","name":"Do I have to take the readiness check to talk to someone?","acceptedAnswer":{"@type":"Answer","text":"No. Request a demo, apply to the Partner Program or ask for a call with the four-field form on the page, or call 1.866.840.0004."}},
+{"@type":"Question","name":"Is the security self-assessment a security audit, and are my answers sent to i3?","acceptedAnswer":{"@type":"Answer","text":"No to both. It is a voluntary, educational self-assessment that runs in your browser. Nothing you answer is sent to i3 or stored."}}
 ]}
 </script>
 <style>
@@ -137,17 +147,13 @@ sup{font-size:.65em;line-height:0}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
 .wi{display:inline-block}
 .hero .lede{font-size:clamp(18px,1.6vw,21px)}
-.choose{margin-top:28px;padding:20px;border-radius:var(--r);background:var(--glass);border:var(--gborder);max-width:560px;scroll-margin-top:calc(var(--navh) + 20px)}
-.choose p{font-weight:700;font-size:16px}
-.choose .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.pathbtn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:700 18px var(--sans);color:var(--navy);background:#fff;border:2px solid transparent;border-radius:16px;padding:16px;min-height:84px;cursor:pointer;text-decoration:none;transition:border-color .2s}
-.pathbtn small{font:500 13.5px/1.35 var(--sans);color:var(--ink2)}
-.pathbtn .go{display:flex;align-items:center;justify-content:space-between;width:100%}
-.pathbtn .go span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--blue);font-size:15px;transition:background .2s,color .2s}
-.pathbtn:hover{border-color:var(--yellow)}
-.pathbtn:hover .go span{background:var(--yellow);color:var(--navy)}
-.choose .after{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px;color:var(--faint)}
-.choose .after a{color:var(--muted)}
+.hcta{margin-top:32px;max-width:560px;scroll-margin-top:calc(var(--navh) + 20px)}
+.btn.big{min-height:60px;padding:16px 32px;font-size:18px}
+.btn .arr{display:inline-block;transition:transform .2s}
+.btn:hover .arr{transform:translateX(4px)}
+.hcta .snote{margin-top:14px;font-size:15px;line-height:1.5;color:var(--muted)}
+.hcta .after{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--faint)}
+.hcta .after a{color:var(--muted)}
 
 .visual{position:relative}
 .frame{position:relative;border-radius:28px;overflow:hidden;border:var(--gborder);box-shadow:var(--shadow);aspect-ratio:4/4.5;background:#0B2A44}
@@ -167,14 +173,18 @@ sup{font-size:.65em;line-height:0}
 .chip .dot{width:10px;height:10px;border-radius:50%;flex:none}
 .chip em{margin-left:auto;align-self:flex-start;font:700 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--faint);padding:3px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.2);white-space:nowrap}
 
-/* trust strip */
-.trust{background:var(--navy2);border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
-.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:26px;padding-bottom:26px}
-.ts{display:flex;align-items:center;gap:14px}
-.ts .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.07);color:var(--yellow);flex:none}
-.ts b{display:block;font-size:20px;letter-spacing:-.01em;line-height:1.1}
-.ts span{font-size:13.5px;color:var(--faint)}
-.ts a{color:var(--muted)}
+/* customer logo band (same logos as the i3 homepage carousel) */
+.logos{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:30px 0 26px;overflow:hidden}
+.lhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px}
+.lhead h2{font-size:15px;line-height:1.4;letter-spacing:.01em;font-weight:700;color:var(--ink2);margin:0;max-width:520px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--ink3)}
+.facts b{color:var(--ink)}
+.marq{margin-top:14px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mrun{display:flex;width:max-content;animation:marq 70s linear infinite}
+.marq:hover .mrun,.marq.off .mrun{animation-play-state:paused}
+.mrun ul{display:flex;align-items:center;list-style:none;gap:clamp(14px,2.6vw,36px);padding-right:clamp(14px,2.6vw,36px)}
+.mrun img{width:112px;height:112px;object-fit:contain}
+@keyframes marq{to{transform:translateX(-50%)}}
 
 /* ---------- layout helpers ---------- */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
@@ -184,8 +194,10 @@ sup{font-size:.65em;line-height:0}
 .paper .sub .ic,.mist .sub .ic{background:#fff;color:var(--blue);border:1px solid var(--line)}
 .sub p{font-size:16px;color:var(--muted);margin-top:4px}
 .paper .sub p,.mist .sub p{color:var(--ink2)}
-.proof{margin-top:26px;padding:18px 20px;border-left:4px solid var(--yellow);background:rgba(255,255,255,.06);border-radius:0 14px 14px 0}
-.paper .proof,.mist .proof{background:#fff;border-left-color:var(--pink)}
+.proof{margin-top:26px;padding:18px 20px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);border-radius:14px}
+.proof b{color:var(--yellow)}
+.paper .proof,.mist .proof{background:#fff;border-color:var(--line)}
+.paper .proof b,.mist .proof b{color:var(--blue)}
 .proof b{font-size:clamp(28px,3vw,40px);letter-spacing:-.02em;display:block;line-height:1.1}
 .proof p{font-size:15px;margin-top:6px}
 
@@ -238,16 +250,6 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .peer p{font-size:14.5px;color:var(--muted)}
 .cap{font-size:12.5px;color:var(--faint);margin-top:14px}
 
-/* how it works */
-.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,36px);margin-top:44px}
-.stepline{position:absolute;left:8%;right:8%;top:30px;height:4px;width:84%;overflow:visible;z-index:0}
-.stepline path{fill:none;stroke:var(--blue);stroke-width:3;stroke-dasharray:2 0;stroke-linecap:round}
-.step{position:relative;z-index:1}
-.step .num{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font:800 22px var(--sans);background:var(--navy);color:var(--yellow);border:4px solid var(--mist)}
-.step h3{margin-top:18px}
-.step p{font-size:16px;color:var(--ink2);margin-top:8px;max-width:330px}
-.howcta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:36px}
-
 /* solutions tabs */
 .tabs{display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:#fff;border:1px solid var(--line);margin-top:26px}
 .tab{font:700 16px var(--sans);border:0;background:transparent;color:var(--ink2);padding:12px 24px;border-radius:999px;cursor:pointer;min-height:48px;transition:background .25s,color .25s}
@@ -271,6 +273,50 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .vid span{font-size:13.5px;color:var(--faint)}
 .pcta{margin-top:18px;padding:20px;border-radius:18px;background:var(--navy);color:#fff}
 .pcta p{color:var(--muted);font-size:15px;margin:6px 0 14px}
+.ph3{font-size:clamp(24px,2.6vw,32px)}
+.pnote{margin-top:14px;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.pnote b{color:var(--ink)}
+
+/* why i3 */
+#partner .phead{align-items:start}
+.diffs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.diff{padding:18px;border-radius:18px;background:var(--glass);border:var(--gborder)}
+.diff b{display:block;font-size:clamp(20px,1.9vw,25px);letter-spacing:-.02em;line-height:1.1;color:var(--yellow)}
+.diff span{display:block;font-size:14.5px;line-height:1.45;color:var(--muted);margin-top:6px}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(36px,5vw,56px)}
+.pill{padding:clamp(22px,2.6vw,30px);border-radius:var(--r);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);scroll-margin-top:calc(var(--navh) + 20px)}
+.phd{display:flex;align-items:center;gap:14px}
+.phd .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(255,193,7,.14);color:var(--yellow);flex:none}
+.pill h3{font-size:22px}
+.pill .pl{color:var(--muted);font-size:15.5px;margin-top:12px}
+.pill ul{list-style:none;display:grid;gap:12px;margin-top:16px}
+.pill li{position:relative;padding-left:22px;font-size:15px;line-height:1.5;color:var(--muted)}
+.pill li::before{content:"";position:absolute;left:1px;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--yellow);transform:rotate(45deg)}
+.pill li b{color:#fff}
+.pill li a{color:#fff}
+.pcta2{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:30px}
+.tlink{font-weight:700;font-size:15px;color:var(--muted);min-height:44px;display:inline-flex;align-items:center}
+.tlink:hover{color:#fff}
+.tlink.onlight{color:var(--blue)}
+.tlink.onlight:hover{color:var(--navy)}
+
+/* customer success */
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.story{display:flex;flex-direction:column;padding:26px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.story .big{font-size:clamp(40px,4.2vw,56px);font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
+.story .big i{font-style:normal;font-weight:700;color:var(--pink)}
+.story .unit{font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-top:10px}
+.story .who{font-size:18px;margin-top:18px}
+.story p{font-size:15px;color:var(--ink2);margin-top:8px}
+.story .note{font-size:13px;color:#566C82}
+.story .more{margin-top:auto;padding-top:14px;color:var(--blue);font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.quotesrow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.qt{padding:24px;border-radius:var(--r);background:var(--navy);color:#fff}
+.qt blockquote{font-size:17px;line-height:1.45;font-weight:500}
+.qt blockquote::before{content:"\201C";display:block;font-size:46px;line-height:.7;color:var(--yellow);margin-bottom:8px}
+.qt figcaption{margin-top:14px;font-size:13.5px;color:var(--faint)}
+.qt figcaption b{display:block;color:#fff;font-size:14.5px}
+
 
 /* assessment (unchanged for now) */
 .mock{border-radius:var(--r);background:var(--navy);color:#fff;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.22)}
@@ -291,12 +337,6 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .dllinks{margin-top:16px;font-size:14.5px;color:var(--ink2)}
 .dllinks a{color:var(--blue);font-weight:600}
 
-/* research */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.stat{padding:26px;border-radius:var(--r);background:var(--glass);border:var(--gborder)}
-.stat b{display:block;font-size:clamp(40px,4.4vw,60px);letter-spacing:-.03em;line-height:1;color:var(--yellow);font-variant-numeric:tabular-nums}
-.stat p{margin-top:12px;font-size:16px;color:var(--muted)}
-
 /* faq */
 .faq{margin-top:32px;max-width:900px}
 .faq details{border-bottom:1px solid var(--line)}
@@ -313,8 +353,18 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .formcard{padding:clamp(22px,3vw,32px);border-radius:var(--r);background:var(--glass);border:var(--gborder)}
 .formcard h3{font-size:24px}
 .formcard .lede{font-size:16px;margin-top:8px}
-.formcard ul{margin:14px 0 0 20px;color:var(--muted);font-size:15px}
-form.brief{display:grid;gap:12px;margin-top:20px}
+form.cform{display:grid;gap:12px;margin-top:20px}
+.briefnote{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:13.5px;color:var(--faint)}
+.start3{list-style:none;display:grid;gap:16px;margin-top:26px;max-width:540px;counter-reset:s}
+.start3 li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.start3 li::before{content:counter(s);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 18px var(--sans);background:var(--yellow);color:var(--navy)}
+.start3 b{display:block;font-size:17px}
+.start3 span{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+.alt{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:15px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px}
+.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);text-decoration:none;font-weight:700;color:#fff}
+.chips a:hover{background:rgba(255,255,255,.1)}
+.chips a.tel{border:0;padding:0 6px;color:var(--muted);font-weight:600}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 label.fld{display:grid;gap:6px;font-size:14px;color:var(--muted)}
 label.fld input,label.fld select{font:16px var(--sans);color:var(--navy);background:#fff;border:2px solid transparent;border-radius:12px;padding:12px 14px;min-height:50px;width:100%}
@@ -328,7 +378,7 @@ label.fld input:focus,label.fld select:focus{border-color:var(--yellow);outline:
 
 /* footer: second navigation layer */
 footer{background:var(--navy2);color:var(--faint);font-size:13.5px;padding:52px 0 40px}
-.fcols{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:28px}
+.fcols{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:28px}
 .fcols img{height:30px;width:auto}
 .fcols h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:12px}
 .fcols ul{list-style:none;display:grid;gap:4px}
@@ -341,6 +391,9 @@ footer{background:var(--navy2);color:var(--faint);font-size:13.5px;padding:52px 
 /* motion: hidden states only apply once the libraries have loaded (.motion) */
 .motion .rv{opacity:0;visibility:hidden}
 
+@media (max-width:1240px){
+  .navr .btn.ghost{display:none}
+}
 @media (max-width:1080px){
   .links a{padding:10px 8px;font-size:14px}
   .navr .tel{display:none}
@@ -351,25 +404,36 @@ footer{background:var(--navy2);color:var(--faint);font-size:13.5px;padding:52px 
   .hgrid,.split,.pgrid,.fgrid{grid-template-columns:1fr}
   .frame{aspect-ratio:16/11}
   .feed{left:12px;bottom:12px;width:min(310px,calc(100% - 24px))}
-  .stats{grid-template-columns:1fr}
-  .trust .wrap{grid-template-columns:1fr 1fr}
+  .pillars,.stories{grid-template-columns:1fr}
+  .quotesrow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(86%,420px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+  .qt{scroll-snap-align:start}
   .fcols{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
   .navr .btn{display:none}
-  .choose .opts,.pcards,.opt2,.f2{grid-template-columns:1fr}
+  .pcards,.opt2,.f2{grid-template-columns:1fr}
+  .hcta .btn.big{width:100%;padding:16px 20px}
+  .diffs{gap:10px}
+  .diff{padding:14px}
+  .diff b{font-size:18px}
+  .diff span{font-size:13px}
+  .tabs{display:flex;width:100%}
+  .tab{flex:1;padding:12px 10px}
   .quotes{height:480px}
   .qc{width:84%}.qc.you{width:90%}
   .feed .chip:nth-child(n+3){display:none}
   .chip{font-size:12.5px;padding:10px 12px}
-  .steps{grid-template-columns:1fr}
-  .stepline{display:none}
   .mrow{grid-template-columns:1fr}
   .illus{display:none}
+  .mrun img{width:92px;height:92px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
+  .marq{-webkit-mask-image:none;mask-image:none}
+  .mrun{width:auto;justify-content:center}
+  .mrun ul{flex-wrap:wrap;justify-content:center;padding-right:0}
+  .mrun ul[aria-hidden]{display:none}
 }
 </style>
 </head>
@@ -386,8 +450,10 @@ footer{background:var(--navy2);color:var(--faint);font-size:13.5px;padding:52px 
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
-  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11l3-3a2 2 0 0 1 3 0l5 5"/><path d="M3 13l4 4a3 3 0 0 0 4 0l1-1"/><path d="M21 11l-4 4"/><path d="M14 18l1 1"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></symbol>
 </svg>
 
 <!-- STICKY NAV -->
@@ -395,23 +461,25 @@ footer{background:var(--navy2);color:var(--faint);font-size:13.5px;padding:52px 
   <div class="wrap navin">
     <a class="logo" href="#top" aria-label="i3 International, back to top"><img src="assets/logos/i3-logo-white-primary.svg" alt="i3 International" width="75" height="32"></a>
     <nav class="links" aria-label="Page sections">
-      <a href="#why">Why AI</a>
       <a href="#revenue">Revenue</a>
-      <a href="#solutions">Retail and commercial</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#partner">Why i3</a>
+      <a href="#customers">Customers</a>
       <a href="#assessment">Assessment</a>
-      <a href="#research">Research</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="navr">
       <a class="tel" href="tel:+18668400004" data-call>1.866.840.0004</a>
-      <a class="btn" href="#start">Take the readiness check</a>
+      <a class="btn ghost" href="survey.html?s=ai" data-start="ai">Readiness check</a>
+      <a class="btn" href="#contact" data-contact>Talk to us</a>
       <button class="menu" id="menubtn" aria-expanded="false" aria-controls="mnav">Menu</button>
     </div>
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Page sections" hidden>
-  <a href="#why">Why AI</a><a href="#revenue">Revenue</a><a href="#solutions">Retail and commercial</a><a href="#assessment">Assessment</a><a href="#research">Research</a><a href="#faq">FAQ</a>
-  <a class="btn" href="#start">Take the readiness check</a>
+  <a href="#revenue">Revenue</a><a href="#solutions">Solutions</a><a href="#partner">Why i3</a><a href="#customers">Customers</a><a href="#assessment">Assessment</a><a href="#faq">FAQ</a>
+  <a class="btn" href="#contact" data-contact>Talk to the channel team</a>
+  <a class="btn ghost" href="survey.html?s=ai" data-start="ai">Take the AI readiness check</a>
 </nav>
 
 <main id="main">
@@ -422,14 +490,11 @@ footer{background:var(--navy2);color:var(--faint);font-size:13.5px;padding:52px 
     <div>
       <span class="eyebrow h-in">For security, POS, network and managed service integrators</span>
       <h1 id="h1">AI video analytics for integrators. <span class="hl">Sell results your customers renew.</span></h1>
-      <p class="lede h-in">Cameras are easy to price-shop. What the cameras find is harder to replace. See where AI fits your business in three minutes.</p>
-      <div class="choose h-in" id="start">
-        <p>Is your business mostly commercial or mostly retail?</p>
-        <div class="opts">
-          <a class="pathbtn" href="#solutions" data-path="commercial"><span class="go">Commercial<span aria-hidden="true">&rarr;</span></span><small>Manufacturing, warehousing and distribution, K-12</small></a>
-          <a class="pathbtn" href="#solutions" data-path="retail"><span class="go">Retail<span aria-hidden="true">&rarr;</span></span><small>Grocery, c-store and fuel, QSR, specialty, thrift</small></a>
-        </div>
-        <div class="after"><span>Then take the 3-minute AI readiness check.</span><a href="tel:+18668400004" data-call>Or call 1.866.840.0004</a></div>
+      <p class="lede h-in">Cameras are easy to price-shop. What the cameras find is harder to replace. i3 gives its partners the AI, a recurring revenue model and a team that helps them sell it.</p>
+      <div class="hcta h-in" id="start">
+        <a class="btn big" href="survey.html?s=ai" data-start="ai">Take the AI readiness check <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <p class="snote">Find out if your business is ready to sell AI. Three minutes, results on screen, and the questions fit whether you sell to retail, commercial or both.</p>
+        <div class="after"><span>Rather talk first?</span><a href="#contact" data-contact>Talk to the channel team</a><a href="tel:+18668400004" data-call>Call 1.866.840.0004</a></div>
       </div>
     </div>
     <div class="visual h-vis" id="visual" aria-hidden="true">
@@ -452,13 +517,60 @@ footer{background:var(--navy2);color:var(--faint);font-size:13.5px;padding:52px 
   </div>
 </section>
 
-<!-- TRUST STRIP: credibility next to the first CTA -->
-<section class="trust" aria-label="About i3">
-  <div class="wrap">
-    <div class="ts rv"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span><div><b><span data-count="35" data-suffix="+">35+</span> years</b><span>delivering video solutions</span></div></div>
-    <div class="ts rv"><span class="ic"><svg class="i"><use href="#i-home"/></svg></span><div><b>Family-run</b><span>i3 International</span></div></div>
-    <div class="ts rv"><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><div><b>SOC 2</b><span>i3Host cloud platform</span></div></div>
-    <div class="ts rv"><span class="ic"><svg class="i"><use href="#i-hand"/></svg></span><div><b>Partner Program</b><span><a href="https://www.i3international.com/partners/">Built on long-term partnerships</a></span></div></div>
+<!-- CUSTOMER LOGOS: same set as the i3 homepage carousel -->
+<section class="logos" aria-labelledby="logos-h">
+  <div class="wrap lhead">
+    <h2 id="logos-h">Trusted by industry leaders in grocery, QSR, fuel, retail, education and commercial</h2>
+    <ul class="facts">
+      <li><b>35+ years</b> in video</li>
+      <li><b>Family-run</b></li>
+      <li><b>SOC 2 Type 2</b> compliant</li>
+      <li><b>Patented AI</b> built in-house</li>
+    </ul>
+  </div>
+  <div class="marq" id="marq">
+    <div class="mrun">
+      <ul>
+        <li><img src="assets/logos/customers/Goodwill-logo.webp" alt="Goodwill" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Burger-King-logo.webp" alt="Burger King" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Popeyes-logo.webp" alt="Popeyes" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Tim-Hortons-logo.webp" alt="Tim Hortons" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Wholefoods-logo.webp" alt="Whole Foods Market" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Cosentinos-food-stores-logo.webp" alt="Cosentino's Food Stores" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Wendys-logo.webp" alt="Wendy's" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Bojangles-logo.webp" alt="Bojangles" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Weis-logo-logo.webp" alt="Weis" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/vallarta-supermarkets-logo.webp" alt="Vallarta Supermarkets" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Minit-mart-logo.webp" alt="Minit Mart" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/ShopRite-logo.webp" alt="ShopRite" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Parkland-logo.webp" alt="Parkland" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/YMCA-logo.webp" alt="YMCA" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Kroger-logo.webp" alt="Kroger" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Five-Below-logo.webp" alt="Five Below" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/York-School-logo.webp" alt="York Region District School Board" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Cascades-logo.webp" alt="Cascades" width="200" height="200" loading="lazy"></li>
+      </ul>
+      <ul aria-hidden="true">
+        <li><img src="assets/logos/customers/Goodwill-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Burger-King-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Popeyes-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Tim-Hortons-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Wholefoods-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Cosentinos-food-stores-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Wendys-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Bojangles-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Weis-logo-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/vallarta-supermarkets-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Minit-mart-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/ShopRite-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Parkland-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/YMCA-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Kroger-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Five-Below-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/York-School-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="assets/logos/customers/Cascades-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -484,7 +596,7 @@ footer{background:var(--navy2);color:var(--faint);font-size:13.5px;padding:52px 
   </div>
 </section>
 
-<!-- REVENUE: where you sit -->
+<!-- REVENUE + PARTNER PROFITABILITY -->
 <section class="band dark" id="revenue">
   <div class="wrap split">
     <div class="calc rv" id="calc">
@@ -509,72 +621,39 @@ footer{background:var(--navy2);color:var(--faint);font-size:13.5px;padding:52px 
         <div class="mrow"><span>With AI service</span><div class="mtrack" id="trackB"><i class="inst"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
         <div class="mkey"><span><i style="background:#fff"></i>Install</span><span><i style="background:var(--yellow)"></i>Monthly service billed</span><span><i style="background:rgba(255,255,255,.12)"></i>Nothing billed</span></div>
       </div>
-      <div class="peer"><b><span data-count="40" data-prefix="~" data-suffix="%">~40%</span></b><p>of revenue was already recurring for respondents to Security Sales &amp; Integration's 2023 recurring revenue survey.<sup><a href="#fn7">7</a></sup></p></div>
+      <div class="peer"><b><span data-count="40" data-prefix="~" data-suffix="%">~40%</span></b><p>of revenue was already recurring for respondents to Security Sales &amp; Integration's 2023 recurring revenue survey.<sup><a href="#fn4">4</a></sup></p></div>
       <p class="cap">The calculator uses your numbers. It isn't i3 pricing or a forecast.</p>
     </div>
     <div>
-      <span class="eyebrow rv">Where you sit</span>
-      <h2 class="rv">Get paid for what the cameras find, <span class="hl">month after month.</span></h2>
-      <p class="lede rv">An install pays you once. A service your customer uses every week pays you for as long as it keeps finding things, and it makes you much harder to replace.</p>
+      <span class="eyebrow rv">Partner profitability</span>
+      <h2 class="rv">Make money beyond <span class="hl">hardware and installation.</span></h2>
+      <p class="lede rv">An install pays you once. The i3 Partner Program is built on an annual recurring revenue model, so the account keeps paying after the cameras go up.</p>
       <div class="subs">
-        <div class="sub rv"><div class="ic"><svg class="i"><use href="#i-rev"/></svg></div><div><h3>Sell the service after the install</h3><p>i3 offers cloud and subscription services, including i3Ai Cloud, i3 Concierge Services and the Smart Subscription Package. Ask the channel team how partners package them.</p></div></div>
-        <div class="sub rv"><div class="ic"><svg class="i"><use href="#i-chart"/></svg></div><div><h3>Show value at every review</h3><p>Alerts and reports give you something concrete to bring to each check-in: what was flagged, where, and what the customer did about it.</p></div></div>
-        <div class="sub rv"><div class="ic"><svg class="i"><use href="#i-link"/></svg></div><div><h3>Become part of how they run</h3><p>Once a customer's team works from your alerts every day, a cheaper camera quote is a much smaller threat.</p></div></div>
+        <div class="sub rv"><div class="ic"><svg class="i"><use href="#i-rev"/></svg></div><div><h3>Recurring subscriptions</h3><p>Offer i3Ai Cloud, i3Host cloud video and the Smart Subscription Package as services your customer uses every week and renews.</p></div></div>
+        <div class="sub rv"><div class="ic"><svg class="i"><use href="#i-up"/></svg></div><div><h3>Upsell the sites you already installed</h3><p>i3's integrated cloud analytics and AI features give you something new to add at every account review, without starting a new project.</p></div></div>
+        <div class="sub rv"><div class="ic"><svg class="i"><use href="#i-shield"/></svg></div><div><h3>Premium support customers keep</h3><p>i3 Concierge Services adds daily server and camera monitoring, remote configuration, end-user training and a quarterly monitoring report. Ask the channel team how partners package it.</p></div></div>
       </div>
       <div class="proof rv"><b>Outcomes over transactions</b><p>SIA's 2026 Security Megatrends lists the industry's move from selling transactions to delivering customer outcomes among the ten trends reshaping security.<sup><a href="#fn3">3</a></sup></p></div>
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS (mid-page CTA) -->
-<section class="band mist" id="how">
-  <div class="wrap">
-    <span class="eyebrow rv">How it works</span>
-    <h2 class="rv">Three steps to your first AI offer.</h2>
-    <div class="steps" id="steps">
-      <svg class="stepline" id="stepline" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2 H100" vector-effect="non-scaling-stroke"/></svg>
-      <div class="step rv"><span class="num">1</span><h3>Take the 3-minute check</h3><p>Answer 13 questions about how you sell, renew and support customers. Your results show up right away.</p></div>
-      <div class="step rv"><span class="num">2</span><h3>Talk it through with i3</h3><p>Someone from i3's channel team gets in touch the next business morning to walk through your strengths and gaps.</p></div>
-      <div class="step rv"><span class="num">3</span><h3>Launch your first AI offer</h3><p>Pick the problem your customers raise most and package the AI that answers it as a monthly service.</p></div>
-    </div>
-    <div class="howcta rv"><a class="btn navy" href="#start">Take the readiness check</a><a class="tel" href="tel:+18668400004" data-call style="color:var(--blue)">Or call 1.866.840.0004</a></div>
-  </div>
-</section>
-
-<!-- SOLUTIONS: two ways in -->
+<!-- SOLUTIONS: retail, commercial or both -->
 <section class="band paper" id="solutions">
   <div class="wrap">
-    <span class="eyebrow rv">Two ways in</span>
+    <span class="eyebrow rv">Retail, commercial or both</span>
     <h2 class="rv">Start with the customers you already serve.</h2>
-    <p class="lede rv">Pick the side of your business that brings in most of your work. You'll see the AI your customers are most likely to ask about, and the readiness check written for you.</p>
+    <p class="lede rv">Pick the side of your business that brings in most of your work, or both. You'll see the AI your customers are most likely to ask about. The readiness check asks the same question first and fits the rest to your answer.</p>
     <div class="tabs rv" role="tablist" aria-label="Choose your business type">
-      <button class="tab" role="tab" id="tab-commercial" aria-controls="panel-commercial" aria-selected="true" data-path="commercial">Mostly commercial</button>
-      <button class="tab" role="tab" id="tab-retail" aria-controls="panel-retail" aria-selected="false" data-path="retail" tabindex="-1">Mostly retail</button>
+      <button class="tab" role="tab" id="tab-retail" aria-controls="panel-retail" aria-selected="true" data-path="retail">Retail</button>
+      <button class="tab" role="tab" id="tab-commercial" aria-controls="panel-commercial" aria-selected="false" data-path="commercial" tabindex="-1">Commercial</button>
+      <button class="tab" role="tab" id="tab-both" aria-controls="panel-both" aria-selected="false" data-path="both" tabindex="-1">Both</button>
     </div>
 
-    <div class="panel" id="panel-commercial" role="tabpanel" aria-labelledby="tab-commercial" tabindex="0">
+    <div class="panel" id="panel-retail" role="tabpanel" aria-labelledby="tab-retail" tabindex="0">
       <div class="pgrid">
         <div>
-          <h3 style="font-size:clamp(24px,2.6vw,32px)">Your commercial customers think about access, safety and compliance.</h3>
-          <div class="ptag"><span>Manufacturing</span><span>Warehousing and distribution</span><span>K-12 education</span></div>
-          <div class="pcards" style="margin-top:20px">
-            <div class="pc"><span class="who">Manufacturing</span><h3>i3Ai Compliance and Safety Management</h3><p>Helps your customer keep the floor safe and see where procedures aren't being followed.</p></div>
-            <div class="pc"><span class="who">Plants and warehouses</span><h3>i3Ai Obstruction Detection and Slip, Trip, and Fall</h3><p>Flags blocked doors and exits, and captures slip and fall events on video.</p></div>
-            <div class="pc"><span class="who">Yards, gates and docks</span><h3>License Plate Recognition</h3><p>Records the vehicles coming and going at gates and docks.<sup><a href="#fn1">1</a></sup></p></div>
-            <div class="pc"><span class="who">Multi-site and campus</span><h3>Alert Center and Smart Sensor Integration</h3><p>Brings alerts from every site into one place, including vape and environmental sensors in schools.</p></div>
-          </div>
-        </div>
-        <div>
-          <div class="vid"><img src="assets/video/solutions-camera-poster.jpg" alt="" loading="lazy"><div><span class="play"><svg class="i" style="width:26px;height:26px"><use href="#i-play"/></svg></span><b>Commercial integrator interview</b><span>Video slot: file to come from the i3 interview library</span></div></div>
-          <div class="pcta"><b style="font-size:19px">AI readiness check for commercial integrators</b><p>Thirteen questions on how you sell, renew and support commercial customers. Results on screen.</p><a class="btn" href="survey.html?s=ai-commercial" data-start="ai-commercial">Take the commercial check</a></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" id="panel-retail" role="tabpanel" aria-labelledby="tab-retail" tabindex="0" hidden>
-      <div class="pgrid">
-        <div>
-          <h3 style="font-size:clamp(24px,2.6vw,32px)">Your retail customers think about the register, the floor and the drive-thru.</h3>
+          <h3 class="ph3">Your retail customers think about the register, the floor and the drive-thru.</h3>
           <div class="ptag"><span>Grocery</span><span>Convenience and fuel</span><span>Quick service restaurants</span><span>Specialty retail</span><span>Thrift</span></div>
           <div class="pcards" style="margin-top:20px">
             <div class="pc"><span class="who">POS dealers and LP integrators</span><h3>POS Integration and Exception Based Reporting (i3Ai Smart-ER)</h3><p>Runs AI exception detection on POS data and pairs each flagged exception with synchronized video from the camera covering that register.</p></div>
@@ -585,10 +664,156 @@ footer{background:var(--navy2);color:var(--faint);font-size:13.5px;padding:52px 
         </div>
         <div>
           <div class="vid"><img src="assets/video/solutions-camera-poster.jpg" alt="" loading="lazy"><div><span class="play"><svg class="i" style="width:26px;height:26px"><use href="#i-play"/></svg></span><b>Retail customer interview</b><span>Video slot: file to come from the i3 interview library</span></div></div>
-          <div class="pcta"><b style="font-size:19px">AI readiness check for retail integrators</b><p>Thirteen questions on how you sell, renew and support retail customers. Results on screen.</p><a class="btn" href="survey.html?s=ai-retail" data-start="ai-retail">Take the retail check</a></div>
+          <div class="pcta"><b style="font-size:19px">Is your retail business AI ready?</b><p>Three minutes on how you sell, renew and support retail customers. Results on screen.</p><a class="btn" href="survey.html?s=ai" data-start="ai">Take the AI readiness check</a></div>
         </div>
       </div>
     </div>
+
+    <div class="panel" id="panel-commercial" role="tabpanel" aria-labelledby="tab-commercial" tabindex="0" hidden>
+      <div class="pgrid">
+        <div>
+          <h3 class="ph3">Your commercial customers think about access, safety and compliance.</h3>
+          <div class="ptag"><span>Manufacturing</span><span>Warehousing and distribution</span><span>K-12 education</span></div>
+          <div class="pcards" style="margin-top:20px">
+            <div class="pc"><span class="who">Manufacturing</span><h3>i3Ai Compliance and Safety Management</h3><p>Helps your customer keep the floor safe and see where procedures aren't being followed.</p></div>
+            <div class="pc"><span class="who">Plants and warehouses</span><h3>i3Ai Obstruction Detection and Slip, Trip, and Fall</h3><p>Flags blocked doors and exits, and captures slip and fall events on video.</p></div>
+            <div class="pc"><span class="who">Yards, gates and docks</span><h3>License Plate Recognition</h3><p>Records the vehicles coming and going at gates and docks.<sup><a href="#fn1">1</a></sup></p></div>
+            <div class="pc"><span class="who">Multi-site and campus</span><h3>Alert Center and Smart Sensor Integration</h3><p>Brings alerts from every site into one place, including vape and environmental sensors in schools.</p></div>
+          </div>
+        </div>
+        <div>
+          <div class="vid"><img src="assets/video/solutions-camera-poster.jpg" alt="" loading="lazy"><div><span class="play"><svg class="i" style="width:26px;height:26px"><use href="#i-play"/></svg></span><b>Commercial integrator interview</b><span>Video slot: file to come from the i3 interview library</span></div></div>
+          <div class="pcta"><b style="font-size:19px">Is your commercial business AI ready?</b><p>Three minutes on how you sell, renew and support commercial customers. Results on screen.</p><a class="btn" href="survey.html?s=ai" data-start="ai">Take the AI readiness check</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-both" role="tabpanel" aria-labelledby="tab-both" tabindex="0" hidden>
+      <div class="pgrid">
+        <div>
+          <h3 class="ph3">Selling to both? Lead with what your multi-site customers share.</h3>
+          <div class="ptag"><span>Retail and commercial</span><span>Multi-site customers</span><span>One platform</span></div>
+          <div class="pcards" style="margin-top:20px">
+            <div class="pc"><span class="who">Every multi-site customer</span><h3>CMS, i3Host and Alert Center</h3><p>Manage every site from one cloud platform and see alerts from all of them in one place.</p></div>
+            <div class="pc"><span class="who">Retail registers</span><h3>Exception Based Reporting (i3Ai Smart-ER)</h3><p>Pairs each flagged POS exception with synchronized video from the camera covering that register.</p></div>
+            <div class="pc"><span class="who">Plants, warehouses and docks</span><h3>i3Ai Obstruction Detection and Slip, Trip, and Fall</h3><p>Flags blocked doors and exits, and captures slip and fall events on video.</p></div>
+            <div class="pc"><span class="who">Whichever side they sit on</span><h3>i3 Concierge Services</h3><p>Remote configuration, daily server and camera monitoring, and a quarterly monitoring report.</p></div>
+          </div>
+        </div>
+        <div>
+          <div class="pcta" style="margin-top:0"><b style="font-size:19px">Selling to both? The check covers your whole mix.</b><p>Answer "both" at the start and it asks how your work splits, then mixes retail and commercial questions. Results on screen.</p><a class="btn" href="survey.html?s=ai" data-start="ai">Take the AI readiness check</a></div>
+          <div class="pnote"><b>One login for both sides.</b> i3Host gives single sign-on to every i3 solution, with user access control and subscription tracking, so a mixed customer base still runs on one platform.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY i3: differentiators, growth, support, ease of doing business -->
+<section class="band dark" id="partner">
+  <div class="wrap">
+    <div class="split phead">
+      <div>
+        <span class="eyebrow rv">Why i3</span>
+        <h2 class="rv">A manufacturer that works like <span class="hl">a growth partner.</span></h2>
+        <p class="lede rv">i3 keeps its partner network selective on purpose. It looks for integrators who want to build something long term, then backs them with funded proofs of concept, marketing and people. As a family-run business, it treats partners like family.</p>
+      </div>
+      <div class="diffs">
+        <div class="diff rv"><b>35+ years</b><span>building video solutions, with offices in Toronto and Kennesaw, Georgia</span></div>
+        <div class="diff rv"><b>AI built in-house</b><span>Patented technology, including the Velocity Drive-thru Timer</span></div>
+        <div class="diff rv"><b>Hardware agnostic</b><span>Built to work with existing infrastructure, without a rip-and-replace</span></div>
+        <div class="diff rv"><b>One platform</b><span>Video, AI analytics, POS integration and access control, managed in the cloud</span></div>
+        <div class="diff rv"><b>SOC 2 Type 2</b><span>Compliant cloud platform for your customers' video and data</span></div>
+        <div class="diff rv"><b>Selective network</b><span>Fewer partners, each with real support behind them</span></div>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <article class="pill rv" id="growth">
+        <div class="phd"><span class="ic"><svg class="i"><use href="#i-target"/></svg></span><h3>Win new business</h3></div>
+        <p class="pl">Get in the door with something other than a price.</p>
+        <ul>
+          <li><b>Funded proofs of concept.</b> i3 offers semi- or fully funded POCs, so your customer sees results before they commit.</li>
+          <li><b>Co-branded marketing.</b> Materials, email campaigns and social content with your name on them, plus webinars, events and workshops.</li>
+          <li><b>Door-opening tools.</b> The readiness check and the security self-assessment on this page give you a reason to meet that isn't a price list.</li>
+          <li><b>Find a Partner.</b> i3's public <a href="https://support.i3international.com/partners/find-partner">partner directory</a> points end users to i3 partners.</li>
+        </ul>
+      </article>
+      <article class="pill rv">
+        <div class="phd"><span class="ic"><svg class="i"><use href="#i-up"/></svg></span><h3>Grow existing accounts</h3></div>
+        <p class="pl">Start with a few sites, then roll out.</p>
+        <ul>
+          <li><b>Pilot, then expand.</b> A regional c-store operator went from a 3-store deployment to a 45-location rollout of i3Ai Smart-ER and CMS.</li>
+          <li><b>More departments, more value.</b> At ZIPS Car Wash, i3 serves finance, sales and marketing, and operators, as well as asset protection.</li>
+          <li><b>Analysts on larger accounts.</b> i3's asset protection analyst team supports larger accounts, building cases with the customer in regular working sessions.</li>
+          <li><b>Upsell what's installed.</b> Add AI analytics and cloud services to systems you already look after.</li>
+        </ul>
+      </article>
+      <article class="pill rv" id="support">
+        <div class="phd"><span class="ic"><svg class="i"><use href="#i-users"/></svg></span><h3>Partner support</h3></div>
+        <p class="pl">Sales, technical, training and business development help.</p>
+        <ul>
+          <li><b>Sales.</b> Dedicated sales support, and a partner portal with sales tools, product documentation and demo kits.</li>
+          <li><b>Technical.</b> Support at <a href="tel:+18778777241">1.877.877.7241</a>, Monday to Friday, 8 AM to 8 PM ET, with after-hours callbacks.</li>
+          <li><b>Training.</b> Partner certifications, plus online documentation and training. i3 Concierge Services adds end-user training for your customers.</li>
+          <li><b>Business development.</b> Funded proofs of concept, co-branded campaigns, and webinars, events and workshops for your customers.</li>
+        </ul>
+      </article>
+      <article class="pill rv">
+        <div class="phd"><span class="ic"><svg class="i"><use href="#i-plug"/></svg></span><h3>Easy to work with</h3></div>
+        <p class="pl">Compatible, flexible and quick to start.</p>
+        <ul>
+          <li><b>Works with what's there.</b> i3 builds its platform to use existing infrastructure. The channel team confirms what works on each site.</li>
+          <li><b>One login.</b> i3Host gives single sign-on to every i3 solution, with user access control and subscription tracking.</li>
+          <li><b>Scales with the customer.</b> From a single location to multi-site enterprises, in retail, commercial and institutional settings.</li>
+          <li><b>Two ways to partner.</b> Deliver end-to-end projects as a Solution Integrator, or embed i3's cloud, AI and video analytics in your own platform as an Integrated Technology partner.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="pcta2 rv">
+      <a class="btn" href="#contact" data-contact>Talk to the channel team</a>
+      <a class="btn ghost" href="https://www.i3international.com/partners/become-partner/">Apply to the Partner Program</a>
+      <a class="tlink" href="https://docs.i3international.com/media/documents/pdf/en/Why_Partner_With_i3.pdf">Download the partner brochure (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER SUCCESS -->
+<section class="band paper" id="customers">
+  <div class="wrap">
+    <span class="eyebrow rv">Customer success</span>
+    <h2 class="rv">Real deployments. <span class="hl">Results customers can measure.</span></h2>
+    <p class="lede rv">From i3's published customer stories. Each one shows the kind of result that turns a project into a long-term account.</p>
+    <div class="stories">
+      <article class="story rv">
+        <b class="big">3 <i>&rarr;</i> <span data-count="45">45</span></b>
+        <span class="unit">Stores, from pilot to rollout</span>
+        <h3 class="who">Regional c-store and fuel operator</h3>
+        <p>i3Ai Smart-ER and CMS surfaced 20 cases at 3 stores in about six months, worth $33,500 in annualized risk. The operator committed to a 45-location rollout.</p>
+        <p class="note">Cases were built with i3's asset protection analysts, who support larger accounts.</p>
+        <a class="more" href="https://www.i3international.com/resources/success-stories/how-a-c-store-operator-uncovered-33500-in-annualized-risk-at-just-3-locations-and-100000-in-cumulative-loss-and-turned-it-into-a-45-store-rollout-20-cases-85-closed-1-per-week/">Read the c-store story <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="story rv">
+        <b class="big">70s <i>&rarr;</i> 90s</b>
+        <span class="unit">Donation tracking accuracy, %</span>
+        <h3 class="who">Goodwill of Central &amp; Southern Indiana</h3>
+        <p>Working with integration partner ERC, i3's AI cloud took donation tracking accuracy from the low 70s to the high 90s percent. Smart-ER also flagged line-item voids that closed an investigation in days.</p>
+        <a class="more" href="https://www.i3international.com/resources/success-stories/goodwill-enhancing-business-operations-and-eliminating-risks/">Read the Goodwill story <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="story rv">
+        <b class="big">+<span data-count="89">89</span></b>
+        <span class="unit">Locations after a one-site trial</span>
+        <h3 class="who">The Kent Companies, West Texas</h3>
+        <p>A trial of i3's AI at one Avis Lube outlet counted cars and service times. It led to a rollout across 14 more Avis Lube stores and 75 other locations.</p>
+        <a class="more" href="https://www.i3international.com/resources/success-stories/the-kent-companies/">Read the Kent story <span aria-hidden="true">&rarr;</span></a>
+      </article>
+    </div>
+    <div class="quotesrow" role="region" aria-label="Customer quotes" tabindex="0">
+      <figure class="qt rv"><blockquote>It's not just an asset protection thing. It works for finance, sales and marketing, and our operators.</blockquote><figcaption><b>Fred Brewster</b>Head of Asset Protection and Safety, ZIPS Car Wash</figcaption></figure>
+      <figure class="qt rv"><blockquote>We had comparable costs across the board, but i3 looked like it offered more.</blockquote><figcaption><b>Rochelle Schamehorn</b>Store Manager, Mission Thrift</figcaption></figure>
+      <figure class="qt rv"><blockquote>i3's level of service has been absolutely fantastic and their customer support is always on point.</blockquote><figcaption><b>Corey Freeman</b>Director of Loss Prevention, Cosentino's</figcaption></figure>
+    </div>
+    <p class="rv" style="margin-top:22px"><a class="tlink onlight" href="https://www.i3international.com/resources/success-stories/">See all i3 customer stories <span aria-hidden="true">&rarr;</span></a></p>
   </div>
 </section>
 
@@ -624,70 +849,62 @@ footer{background:var(--navy2);color:var(--faint);font-size:13.5px;padding:52px 
   </div>
 </section>
 
-<!-- RESEARCH -->
-<section class="band dark" id="research">
-  <div class="wrap">
-    <span class="eyebrow rv">What the research says</span>
-    <h2 class="rv">The industry is moving to AI. <span class="hl">Your customers will expect you to keep up.</span></h2>
-    <p class="lede rv">The Security Industry Association's 2026 Security Megatrends and Bloomberg Intelligence research point the same way: AI is moving into every layer of security, and buyers want results they can measure.</p>
-    <div class="stats">
-      <div class="stat rv"><b><span data-count="70" data-prefix="$" data-suffix="B">$70B</span></b><p>Projected global physical security equipment market in 2026, up from $60.1B in 2024.</p><p class="src">SIA, ASIS and Omdia, 2024<sup><a href="#fn4">4</a></sup></p></div>
-      <div class="stat rv"><b><span data-count="2.3" data-dec="1" data-prefix="$" data-suffix="T">$2.3T</span></b><p>Bloomberg Intelligence's forecast for the generative AI market by 2032, raised from its earlier $1.8T estimate.</p><p class="src">Bloomberg Intelligence, June 2026<sup><a href="#fn5">5</a></sup></p></div>
-      <div class="stat rv"><b><span data-count="3.37" data-dec="2" data-suffix="x">3.37x</span></b><p>In one Bloomberg Intelligence scenario, the market for AI chips on devices could reach 3.37 times the size of the cloud AI chip market by the end of 2032.</p><p class="src">Bloomberg Intelligence, March 2025<sup><a href="#fn6">6</a></sup></p></div>
-    </div>
-    <div class="rv" style="margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center"><a class="btn" href="#brief">Get the integrator trend brief</a><span class="src" style="margin:0">SIA's ten Megatrends, explained for integrators, are in the brief.</span></div>
-  </div>
-</section>
-
 <!-- FAQ -->
 <section class="band paper" id="faq">
   <div class="wrap">
     <span class="eyebrow rv">Questions integrators ask</span>
     <h2 class="rv">FAQ</h2>
     <div class="faq rv">
-      <details><summary>Why should a security integrator sell AI video analytics?</summary><p>Because cameras are easy to price-shop and results aren't. AI turns video into alerts, flagged exceptions and reports your customer uses, which gives them a reason to keep paying for service and a reason to keep you. <a href="#start">Take the readiness check</a> to see where it fits your business.</p></details>
-      <details><summary>How can an integrator add recurring monthly revenue with video?</summary><p>Sell what happens after the install: analytics, cloud video and managed services. i3 offers i3Ai Cloud, i3Host, i3 Concierge Services and the Smart Subscription Package, alongside cameras, servers, storage, encoders and access control. Call the channel team at <a href="tel:+18668400004" data-call>1.866.840.0004</a> to talk through how partners package them.</p></details>
-      <details><summary>Can AI video catch refund abuse and POS fraud?</summary><p>Exception Based Reporting (i3Ai Smart-ER) takes in POS data, runs AI exception detection on it, and pairs each flagged exception with synchronized video from the camera covering that register. Your customer's team reviews the exception and the video together.</p></details>
-      <details><summary>Will AI analytics work with my customer's existing cameras?</summary><p>It depends on the cameras and recorders on site. Tell the i3 channel team what's installed and they'll tell you plainly what will work and what won't.</p></details>
-      <details><summary>What happens after I take the AI readiness check?</summary><p>You see your results on screen right away. If you leave a phone number, someone from i3's channel team calls the next business morning to walk through them. If you don't, we email you to set up a time.</p></details>
+      <details><summary>Why should a security integrator sell AI video analytics?</summary><p>Because cameras are easy to price-shop and results aren't. AI turns video into alerts, flagged exceptions and reports your customer uses, which gives them a reason to keep paying for service and a reason to keep you. <a href="survey.html?s=ai" data-start="ai">Take the AI readiness check</a> to see where it fits your business.</p></details>
+      <details><summary>Why partner with i3 instead of another manufacturer?</summary><p>i3 keeps its partner network selective and invests in the partners it has: semi- or fully funded proofs of concept, co-branded marketing, dedicated sales support, certifications and a recurring revenue model. Its AI is built in-house, its cloud platform is SOC 2 Type 2 compliant, and it has been building video solutions for over 35 years. <a href="#partner">See what partners get</a>.</p></details>
+      <details><summary>What support do i3 partners get?</summary><p>Dedicated sales support; a partner portal with sales tools, product documentation and demo kits; partner certifications and online training; technical support at <a href="tel:+18778777241">1.877.877.7241</a>, Monday to Friday, 8 AM to 8 PM ET, with after-hours callbacks; and i3 Concierge Services for customers who want premium support.</p></details>
+      <details><summary>How can an integrator add recurring monthly revenue with video?</summary><p>Sell what happens after the install: analytics, cloud video and managed services. i3 offers i3Ai Cloud, i3Host, i3 Concierge Services and the Smart Subscription Package, alongside cameras, servers, storage, encoders and access control. <a href="#contact">Ask the channel team</a> how partners package them.</p></details>
+      <details><summary>Will AI analytics work with my customer's existing cameras?</summary><p>i3 builds its platform to be hardware agnostic, so many projects start from the infrastructure already on site. What works depends on the cameras and recorders installed. Tell the channel team what's there and they'll tell you plainly what will work and what won't.</p></details>
+      <details><summary>I sell to retail and commercial customers. Which readiness check do I take?</summary><p>There's one check. It asks whether you sell to retail, commercial or both, and builds the rest of the questions from your answer. If you do both, it asks how your work splits and mixes questions from each side, so your results cover your whole customer base.</p></details>
+      <details><summary>Do I have to take the readiness check to talk to someone?</summary><p>No. <a href="#contact">Request a demo, apply to the Partner Program or ask for a call</a> with the four-field form at the bottom of this page, or call <a href="tel:+18668400004" data-call>1.866.840.0004</a>. You can also submit the full <a href="https://www.i3international.com/partners/become-partner/">partner application</a> on i3's website.</p></details>
       <details><summary>Is the security self-assessment an audit, and are answers sent to i3?</summary><p>No to both. It's a voluntary, educational self-assessment that runs in your browser and gives you a private summary of your own answers. Nothing you answer is sent to i3 or stored. It isn't a rating, a certification or legal advice.</p></details>
-      <details><summary>Is i3's cloud platform secure?</summary><p>i3Host, the cloud platform for managing i3 applications, is SOC 2 compliant. Ask the channel team for details on how video and data are handled in your customer's deployment.</p></details>
-      <details><summary>How do I become an i3 partner?</summary><p>Apply through the <a href="https://www.i3international.com/partners/become-partner/">i3 Partner Program</a>, or call <a href="tel:+18668400004" data-call>1.866.840.0004</a> and ask for the channel team.</p></details>
     </div>
   </div>
 </section>
 
-<!-- FINAL CTA + GATED BRIEF -->
-<section class="band final" id="brief">
+<!-- FINAL CTA: direct contact, no assessment needed -->
+<section class="band final" id="contact">
   <div class="wrap fgrid">
     <div>
-      <span class="eyebrow rv">Find out where you stand</span>
-      <h2 class="rv">See where AI fits your business, <span class="hl">in three minutes.</span></h2>
-      <p class="lede rv">Pick your side of the business and take the readiness check. You'll see your strengths, your gaps and the AI your customers are most likely to buy.</p>
-      <div class="choose rv" style="margin-top:24px">
-        <p>Is your business mostly commercial or mostly retail?</p>
-        <div class="opts">
-          <a class="pathbtn" href="survey.html?s=ai-commercial" data-start="ai-commercial"><span class="go">Commercial<span aria-hidden="true">&rarr;</span></span><small>Take the commercial check</small></a>
-          <a class="pathbtn" href="survey.html?s=ai-retail" data-start="ai-retail"><span class="go">Retail<span aria-hidden="true">&rarr;</span></span><small>Take the retail check</small></a>
-        </div>
-        <div class="after"><a href="tel:+18668400004" data-call>Or call the channel team at 1.866.840.0004</a></div>
+      <span class="eyebrow rv">Get started</span>
+      <h2 class="rv">Talk to the channel team. <span class="hl">No assessment needed.</span></h2>
+      <p class="lede rv">Ask for a demo, apply to the Partner Program or ask a question. Someone from i3's channel team will get back to you.</p>
+      <ol class="start3">
+        <li class="rv"><div><b>Talk it through</b><span>Tell the channel team about your customers and the problems they raise most.</span></div></li>
+        <li class="rv"><div><b>Get set up</b><span>Partner application, certification, portal access and a demo kit.</span></div></li>
+        <li class="rv"><div><b>Prove it, then roll out</b><span>Run a proof of concept with a customer (i3 offers semi- or fully funded POCs), then expand across their sites.</span></div></li>
+      </ol>
+      <div class="alt rv">
+        <p>Rather see where you stand first?</p>
+        <div class="chips"><a href="survey.html?s=ai" data-start="ai">Take the AI readiness check <span class="arr" aria-hidden="true">&rarr;</span></a><a class="tel" href="tel:+18668400004" data-call>Or call 1.866.840.0004</a></div>
       </div>
     </div>
     <div class="formcard rv">
-      <h3>Get the integrator trend brief</h3>
-      <p class="lede">i3's plain-English summary of the latest SIA and Bloomberg Intelligence research on AI in security, written for integrators.</p>
-      <ul><li>SIA's ten 2026 Megatrends, and what each one means for you</li><li>What Bloomberg Intelligence expects from AI through 2032</li><li>Five moves to make in the next 12 months</li></ul>
-      <div id="briefwrap">
-        <form class="brief" id="briefform" novalidate>
+      <h3>How can we help?</h3>
+      <p class="lede">Four quick fields. Pick what you need and the channel team takes it from there.</p>
+      <div id="contactwrap">
+        <form class="cform" id="contactform" novalidate>
           <div class="f2"><label class="fld">First name<input name="firstname" autocomplete="given-name" required></label>
           <label class="fld">Work email<input name="email" type="email" autocomplete="email" required></label></div>
           <div class="f2"><label class="fld">Company<input name="company" autocomplete="organization" required></label>
-          <label class="fld">Your customers are mostly<select name="i3_integrator_segment" required><option value="">Choose one</option><option>Commercial</option><option>Retail</option><option>Both</option></select></label></div>
-          <p class="err" id="berr" role="alert"></p>
-          <button class="btn" type="submit">Send me the trend brief</button>
-          <p class="fine">i3 International will use these details to send the brief and follow up about it. See our <a href="https://www.i3international.com/privacy-policy">privacy policy</a>.</p>
+          <label class="fld">I'd like to<select name="i3_channel_request" id="creq" required>
+            <option value="">Choose one</option>
+            <option>Talk to the channel team</option>
+            <option>Request a demo</option>
+            <option>Become an i3 partner</option>
+            <option>Get the integrator trend brief</option>
+          </select></label></div>
+          <p class="err" id="cerr" role="alert"></p>
+          <button class="btn" type="submit" id="csend">Send to the channel team</button>
+          <p class="fine">i3 International will use these details to respond to your request and follow up about it. See our <a href="https://www.i3international.com/privacy-policy">privacy policy</a>.</p>
         </form>
       </div>
+      <p class="briefnote">The integrator trend brief covers SIA's ten 2026 Security Megatrends and what Bloomberg Intelligence expects from AI through 2032, written for integrators.</p>
     </div>
   </div>
 </section>
@@ -697,20 +914,19 @@ footer{background:var(--navy2);color:var(--faint);font-size:13.5px;padding:52px 
   <div class="wrap">
     <div class="fcols">
       <div><img src="assets/logos/i3-logo-white-primary.svg" alt="i3 International" width="70" height="30"><p style="margin-top:14px;max-width:260px">AI video solutions for loss prevention, safety and operations. Over 35 years in video.</p></div>
-      <div><h4>Solutions</h4><ul><li><a href="#solutions" data-path-link="commercial">Commercial</a></li><li><a href="#solutions" data-path-link="retail">Retail</a></li><li><a href="#revenue">Recurring revenue</a></li></ul></div>
-      <div><h4>Free tools</h4><ul><li><a href="survey.html?s=ai-retail">AI readiness check, retail</a></li><li><a href="survey.html?s=ai-commercial">AI readiness check, commercial</a></li><li><a href="#assessment">Security self-assessment</a></li><li><a href="#brief">Integrator trend brief</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="https://www.i3international.com/partners/">Partner Program</a></li><li><a href="tel:+18668400004" data-call>1.866.840.0004</a></li><li><a href="https://www.i3international.com/privacy-policy">Privacy</a></li><li><a href="https://www.i3international.com/terms-of-use">Terms</a></li></ul></div>
+      <div><h4>Solutions</h4><ul><li><a href="#solutions" data-path-link="retail">Retail</a></li><li><a href="#solutions" data-path-link="commercial">Commercial</a></li><li><a href="#solutions" data-path-link="both">Retail and commercial</a></li><li><a href="#revenue">Partner profitability</a></li></ul></div>
+      <div><h4>Partners</h4><ul><li><a href="#partner">Why i3</a></li><li><a href="#support">Partner support</a></li><li><a href="#customers">Customer stories</a></li><li><a href="https://www.i3international.com/partners/become-partner/">Apply to the Partner Program</a></li><li><a href="https://support.i3international.com/partners/find-partner">Find a Partner</a></li></ul></div>
+      <div><h4>Free tools</h4><ul><li><a href="survey.html?s=ai">AI readiness check</a></li><li><a href="#assessment">Security self-assessment</a></li><li><a href="#contact">Integrator trend brief</a></li><li><a href="https://docs.i3international.com/media/documents/pdf/en/Why_Partner_With_i3.pdf">Partner brochure (PDF)</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#contact" data-contact>Talk to the channel team</a></li><li><a href="tel:+18668400004" data-call>Sales 1.866.840.0004</a></li><li><a href="tel:+18778777241">Tech support 1.877.877.7241</a></li><li><a href="https://www.i3international.com/privacy-policy">Privacy</a></li><li><a href="https://www.i3international.com/terms-of-use">Terms</a></li></ul></div>
     </div>
     <div class="fnotes">
       <ol>
         <li id="fn1">License Plate Recognition use is regulated in some jurisdictions. Customers are responsible for confirming lawful use at their locations; i3 does not make that determination.</li>
         <li id="fn2">Security Industry Association, Security Market Index, May to June 2026: 15% reported a major and 62% a minor negative impact. <a href="https://www.securityindustry.org/wp-content/uploads/2026/06/SIA-SMI-May-June-2026.pdf">securityindustry.org</a>.</li>
         <li id="fn3">Security Industry Association, 2026 Security Megatrends, released December 18, 2025. Trends paraphrased by i3. <a href="https://www.securityindustry.org/2025/12/18/security-industry-association-announces-the-2026-security-megatrends/">securityindustry.org</a>.</li>
-        <li id="fn4">SIA, ASIS International and Omdia, Complexities in the Global Security Market: 2024 Through 2026, February 2024. <a href="https://www.securityindustry.org/report/complexities-in-the-global-security-market-2024-through-2026/">securityindustry.org</a>.</li>
-        <li id="fn5">Bloomberg Intelligence press release, June 4, 2026: generative AI market forecast of $2.3 trillion by 2032, about 22% of technology spending. <a href="https://www.bloomberg.com/company/press/generative-ai-market-poised-to-reach-2-3-trillion-by-2032-as-agentic-systems-proliferate-and-infrastructure-demand-surges-according-to-bloomberg-intelligence/">bloomberg.com</a>.</li>
-        <li id="fn6">Bloomberg Intelligence, Generative AI Deep Dive, March 2025, edge AI scenario. <a href="https://assets.bbhub.io/professional/sites/41/Bloomberg-Intelligence-Gen-AI-Deep-Dive-2025.pdf">bloomberg.com</a>.</li>
-        <li id="fn7">Security Sales &amp; Integration, Recurring Revenue Deep Dive, July 31, 2023: nearly 40% of respondents' revenue was recurring. 2023 data. <a href="https://www.securitysales.com/news/recurring-revenue-deep-dive-2023/152812/">securitysales.com</a>.</li>
+        <li id="fn4">Security Sales &amp; Integration, Recurring Revenue Deep Dive, July 31, 2023: nearly 40% of respondents' revenue was recurring. 2023 data. <a href="https://www.securitysales.com/news/recurring-revenue-deep-dive-2023/152812/">securitysales.com</a>.</li>
       </ol>
+      <p>Customer logos, results and quotes come from i3's published customer stories at <a href="https://www.i3international.com/resources/success-stories/">i3international.com</a>. Results are from individual deployments and will vary by site. Partner program details come from the i3 Partner Program page and brochure; ask the channel team which benefits apply to your business.</p>
       <p>The i3 Business Security Self-Assessment is a voluntary, educational resource. It is not a site inspection, audit, certification, compliance determination or legal advice, and no score establishes that a site is safe or secure. Hero alerts are illustrations, not customer data. The revenue calculator uses the numbers you enter and is not i3 pricing or a forecast. i3 is not affiliated with SIA, Bloomberg or Security Sales &amp; Integration, and none of them endorses this page.</p>
       <p>&copy; i3 International Inc.</p>
     </div>
@@ -725,7 +941,7 @@ document.documentElement.classList.add('js');
 document.addEventListener('DOMContentLoaded', function(){
 'use strict';
 var CONFIG = {
-  hubspot: { portalId:'43523281', briefFormGuid:'' },  // empty = prototype mode, nothing is sent
+  hubspot: { portalId:'43523281', contactFormGuid:'' }, // channel contact form; empty = prototype mode, nothing is sent
   gtmId: ''                                             // e.g. 'GTM-TVHPVRK' at launch
 };
 var $ = function(s, r){ return (r || document).querySelector(s); };
@@ -748,6 +964,7 @@ function loadGTM(){
 if (document.readyState === 'complete') loadGTM(); else window.addEventListener('load', loadGTM);
 $$('[data-call]').forEach(function(a){ a.addEventListener('click', function(){ track('click_to_call'); }); });
 $$('[data-start]').forEach(function(a){ a.addEventListener('click', function(){ track('readiness_click', { survey:a.getAttribute('data-start') }); }); });
+$$('[data-contact]').forEach(function(a){ a.addEventListener('click', function(){ track('contact_click'); }); });
 
 /* ---------- nav: solid on scroll, mobile menu, current section ---------- */
 var nav = $('#nav'), menubtn = $('#menubtn'), mnav = $('#mnav');
@@ -798,7 +1015,6 @@ tabs.forEach(function(t, i){
     setPath(n.getAttribute('data-path')); n.focus();
   });
 });
-$$('.pathbtn[data-path]').forEach(function(b){ b.addEventListener('click', function(e){ e.preventDefault(); setPath(b.getAttribute('data-path'), true); }); });
 $$('[data-path-link]').forEach(function(b){ b.addEventListener('click', function(){ setPath(b.getAttribute('data-path-link')); }); });
 
 /* ---------- revenue calculator (works without any library) ---------- */
@@ -821,27 +1037,38 @@ function calc(animate){
 });
 calc(false);
 
-/* ---------- gated brief form ---------- */
-var form = $('#briefform');
+/* ---------- channel contact form: demo, partner, call or trend brief. No assessment needed. ---------- */
+var form = $('#contactform'), creq = $('#creq'), csend = $('#csend');
+var SEND_LABEL = { 'Request a demo':'Request my demo', 'Become an i3 partner':'Start my partner application', 'Get the integrator trend brief':'Send me the trend brief' };
+creq.addEventListener('change', function(){ csend.textContent = SEND_LABEL[creq.value] || 'Send to the channel team'; });
+$$('[data-contact]').forEach(function(a){ a.addEventListener('click', function(){ setTimeout(function(){ if (form.isConnected) form.firstname.focus({ preventScroll:true }); }, reduce ? 50 : 800); }); });
 form.addEventListener('submit', function(e){
   e.preventDefault();
-  var err = $('#berr');
-  var d = { firstname:form.firstname.value.trim(), email:form.email.value.trim(), company:form.company.value.trim(), i3_integrator_segment:form.i3_integrator_segment.value };
-  if (!d.firstname || !d.company || !d.i3_integrator_segment || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { err.textContent = 'Please fill in all four fields with a valid work email.'; return; }
-  form.querySelector('button').disabled = true;
+  var err = $('#cerr');
+  var d = { firstname:form.firstname.value.trim(), email:form.email.value.trim(), company:form.company.value.trim(), i3_channel_request:creq.value };
+  if (!d.firstname || !d.company || !d.i3_channel_request || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { err.textContent = 'Please fill in all four fields with a valid work email.'; return; }
+  csend.disabled = true;
   send(d).then(function(res){
-    track('brief_submit', { segment:d.i3_integrator_segment });
-    var h = '<div class="done"><b style="font-size:19px">Your brief is ready, ' + esc(d.firstname) + '.</b><p>Open it now, print it or save it as a PDF. Next, take the readiness check to see where your business stands.</p><a class="btn" href="brief.html" target="_blank" rel="noopener">Open the integrator trend brief</a></div>';
+    track('contact_submit', { request:d.i3_channel_request });
+    var r = d.i3_channel_request, h = '<div class="done">';
+    if (r === 'Get the integrator trend brief') {
+      h += '<b style="font-size:19px">Your brief is ready, ' + esc(d.firstname) + '.</b><p>Open it now, print it or save it as a PDF. The channel team is here when you want to talk it through.</p><a class="btn" href="brief.html" target="_blank" rel="noopener">Open the integrator trend brief</a>';
+    } else if (r === 'Become an i3 partner') {
+      h += '<b style="font-size:19px">Thanks, ' + esc(d.firstname) + '. The channel team will be in touch about partnering with i3.</b><p>Want to move faster? Submit the full partner application on i3’s website.</p><a class="btn" href="https://www.i3international.com/partners/become-partner/">Open the partner application</a>';
+    } else {
+      h += '<b style="font-size:19px">Thanks, ' + esc(d.firstname) + '. The channel team will be in touch' + (r === 'Request a demo' ? ' to set up your demo.' : '.') + '</b><p>Need us sooner? Call <a href="tel:+18668400004" data-call>1.866.840.0004</a> and ask for the channel team.</p>';
+    }
+    h += '</div>';
     if (res.prototype) h += '<p class="proto">Prototype mode: the HubSpot form ID is not set, so these details were not sent anywhere.</p>';
-    else if (!res.ok) h += '<p class="proto">We couldn’t record your details just now, but the brief is yours. Call 1.866.840.0004 if you’d like to talk.</p>';
-    $('#briefwrap').innerHTML = h;
+    else if (!res.ok) h += '<p class="proto">We couldn’t record your details just now. Please call 1.866.840.0004 and ask for the channel team.</p>';
+    $('#contactwrap').innerHTML = h;
   });
 });
 function send(fields){
-  if (!CONFIG.hubspot.briefFormGuid) return Promise.resolve({ prototype:true });
+  if (!CONFIG.hubspot.contactFormGuid) return Promise.resolve({ prototype:true });
   var body = { fields: Object.keys(fields).map(function(k){ return { objectTypeId:'0-1', name:k, value:fields[k] }; }), context:{ pageUri:location.href, pageName:document.title } };
   var hutk = (document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/) || [])[1]; if (hutk) body.context.hutk = hutk;
-  return fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + CONFIG.hubspot.portalId + '/' + CONFIG.hubspot.briefFormGuid, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) })
+  return fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + CONFIG.hubspot.portalId + '/' + CONFIG.hubspot.contactFormGuid, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) })
     .then(function(r){ return { ok:r.ok }; }).catch(function(){ return { ok:false }; });
 }
 
@@ -849,6 +1076,10 @@ function send(fields){
 var clock = $('#clock');
 function tick(){ var d = new Date(); clock.textContent = d.toLocaleTimeString('en-US', { hour12:false }); }
 tick(); setInterval(tick, 1000);
+
+/* ---------- logo marquee: CSS animation, paused off screen and while a logo has focus ---------- */
+var marq = $('#marq');
+if (marq && 'IntersectionObserver' in window) new IntersectionObserver(function(es){ marq.classList.toggle('off', !es[0].isIntersecting); }).observe(marq);
 
 /* =====================================================================
    MOTION. Only runs when GSAP + ScrollTrigger loaded and the visitor
@@ -885,7 +1116,7 @@ intro.from('.hero .eyebrow', { autoAlpha:0, y:16, duration:.6 })
   .from('#h1 .wi', { yPercent:110, duration:.9, stagger:.045 }, '-=.3')
   .from('.hero .lede', { autoAlpha:0, y:18, duration:.7 }, '-=.55')
   .from('#start', { autoAlpha:0, y:24, duration:.8 }, '-=.5')
-  .from('#start .pathbtn', { autoAlpha:0, y:14, duration:.6, stagger:.1 }, '-=.5')
+  .from('#start .snote, #start .after', { autoAlpha:0, y:10, duration:.6, stagger:.1 }, '-=.45')
   .from('#frame', { autoAlpha:0, scale:.94, duration:1.1, ease:'expo.out' }, .35)
   .from('#feed .chip', { autoAlpha:0, x:-24, duration:.6, stagger:.12 }, .9);
 /* safety net: if animation frames stall (prerender, throttled tab), finish the intro anyway */
@@ -921,7 +1152,7 @@ rv.forEach(function(el){
 /* safety sweep: anything on screen that is still hidden gets shown (instant anchor jumps) */
 function sweep(){
   var h = window.innerHeight;
-  rv.forEach(function(el){ var r = el.getBoundingClientRect(); if (r.top < h && r.bottom > 0 && +G.getProperty(el, 'opacity') < 1 && !G.isTweening(el)) G.set(el, { autoAlpha:1, y:0 }); });
+  rv.concat($$('.pill li')).forEach(function(el){ var r = el.getBoundingClientRect(); if (r.top < h && r.bottom > 0 && +G.getProperty(el, 'opacity') < 1 && !G.isTweening(el)) G.set(el, { autoAlpha:1, y:0 }); });
 }
 setTimeout(sweep, 700);
 window.addEventListener('hashchange', function(){ setTimeout(sweep, 700); });
@@ -951,18 +1182,21 @@ ST.create({ trigger:'#calc', start:'top 75%', once:true, onEnter:function(){
   A.animate(shown, { year:target, duration:1400, ease:'outExpo', onUpdate:function(){ oYear.textContent = money(shown.year); } });
 } });
 
-/* how it works: the line draws across, then the numbers pop */
-ST.create({ trigger:'#steps', start:'top 75%', once:true, onEnter:function(){
-  if (!A) return;
-  var d = A.svg.createDrawable('#stepline path');
-  A.animate(d, { draw:['0 0', '0 1'], duration:1200, ease:'inOutQuad' });
-  A.animate('.step .num', { scale:[0.6,1], delay:A.stagger(260, { start:150 }), duration:700, ease:'outBack' });
-} });
-
-/* stat cards lift slightly with scroll */
-G.utils.toArray('.stat').forEach(function(s, i){
-  G.fromTo(s, { y:30 + i * 12 }, { y:0, ease:'none', scrollTrigger:{ trigger:'#research', start:'top bottom', end:'center center', scrub:.5 } });
+/* why i3: each card's points stagger in after the card itself */
+$$('.pill').forEach(function(card){
+  G.fromTo(card.querySelectorAll('li'), { autoAlpha:0, x:-14 }, { autoAlpha:1, x:0, duration:.6, ease:'power3.out', stagger:.09, delay:.3,
+    scrollTrigger:{ trigger:card, start:'top 90%', once:true } });
 });
+
+/* customer stories: the arrow nudges once the card is in view */
+$$('.story .big i').forEach(function(ar){
+  ST.create({ trigger:ar, start:'top 85%', once:true, onEnter:function(){ if (A) A.animate(ar, { translateX:[-10,0], opacity:[0,1], duration:700, delay:300, ease:'outBack' }); } });
+});
+
+/* get started: the numbered steps pop in sequence */
+ST.create({ trigger:'.start3', start:'top 80%', once:true, onEnter:function(){
+  if (A) A.animate('.start3 li', { scale:[.94,1], delay:A.stagger(160), duration:600, ease:'outBack' });
+} });
 
 /* ---------- anime.js: hero viewfinder + live feed ---------- */
 if (A) {
