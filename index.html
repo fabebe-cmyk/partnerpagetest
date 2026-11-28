@@ -570,50 +570,14 @@ footer{background:var(--navy2);color:var(--faint);font-size:16px;padding:56px 0 
     <span class="eyebrow rv">Industries</span>
     <h2 class="rv">Start with the customers <span class="hl">you already serve.</span></h2>
     <div class="tabs rv" role="tablist" aria-label="Choose an industry">
-      <button class="tab" role="tab" id="tab-commercial" aria-controls="panel-commercial" aria-selected="true" data-ind="commercial">Commercial</button>
-      <button class="tab" role="tab" id="tab-banking" aria-controls="panel-banking" aria-selected="false" data-ind="banking" tabindex="-1">Banking</button>
-      <button class="tab" role="tab" id="tab-retail" aria-controls="panel-retail" aria-selected="false" data-ind="retail" tabindex="-1">Retail</button>
+      <button class="tab" role="tab" id="tab-retail" aria-controls="panel-retail" aria-selected="true" data-ind="retail">Retail</button>
       <button class="tab" role="tab" id="tab-education" aria-controls="panel-education" aria-selected="false" data-ind="education" tabindex="-1">Education</button>
       <button class="tab" role="tab" id="tab-industrial" aria-controls="panel-industrial" aria-selected="false" data-ind="industrial" tabindex="-1">Industrial</button>
+      <button class="tab" role="tab" id="tab-banking" aria-controls="panel-banking" aria-selected="false" data-ind="banking" tabindex="-1">Banking</button>
+      <button class="tab" role="tab" id="tab-commercial" aria-controls="panel-commercial" aria-selected="false" data-ind="commercial" tabindex="-1">Commercial</button>
     </div>
 
-    <div class="panel" id="panel-commercial" role="tabpanel" aria-labelledby="tab-commercial" tabindex="0">
-      <div class="pgrid">
-        <div>
-          <h3 class="ph3">Commercial and corporate</h3>
-          <ul class="apps" aria-label="Applications"><li>Access control</li><li>Property protection</li><li>Workplace safety</li><li>Operational monitoring</li></ul>
-          <div class="pcards">
-            <div class="pc"><h4>CMS, i3Host and Alert Center</h4><p>Manage every site in one cloud platform, with alerts in one place.</p></div>
-            <div class="pc"><h4>One platform</h4><p>Video, AI analytics and access control, managed in the cloud.</p></div>
-          </div>
-        </div>
-        <div class="side">
-          <div class="logos" data-logos="commercial" hidden><h4>Commercial customers</h4><ul></ul></div>
-          <div class="pcta"><b>Selling to commercial customers?</b><p>See how ready your business is to sell AI.</p><a class="btn" href="survey.html?s=ai&amp;ind=commercial" data-start="ind-commercial">Discover Your AI Readiness Score</a></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" id="panel-banking" role="tabpanel" aria-labelledby="tab-banking" tabindex="0" hidden>
-      <div class="pgrid">
-        <div>
-          <h3 class="ph3">Banking and financial services</h3>
-          <ul class="apps" aria-label="Applications"><li>Branch security</li><li>ATM monitoring</li><li>Investigations</li><li>Employee safety</li></ul>
-          <div class="pcards">
-            <div class="pc"><h4>i3Ai Loitering Detection</h4><p>Flags people lingering at entrances and after-hours areas.</p></div>
-            <div class="pc"><h4>i3Ai Alarms &amp; Search</h4><p>Speeds up searches when something happens.</p></div>
-            <div class="pc"><h4>CMS and Alert Center</h4><p>Every branch in one view, with alerts in one place.</p></div>
-          </div>
-        </div>
-        <div class="side">
-          <div class="logos" data-logos="banking" hidden><h4>Banking customers</h4><ul></ul></div>
-          <p class="pnote">Ask the partner team which i3 solutions fit your banking customers' branches.</p>
-          <div class="pcta"><b>Selling to banks and credit unions?</b><p>See how ready your business is to sell AI.</p><a class="btn" href="survey.html?s=ai&amp;ind=banking" data-start="ind-banking">Discover Your AI Readiness Score</a></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" id="panel-retail" role="tabpanel" aria-labelledby="tab-retail" tabindex="0" hidden>
+    <div class="panel" id="panel-retail" role="tabpanel" aria-labelledby="tab-retail" tabindex="0">
       <div class="pgrid">
         <div>
           <h3 class="ph3">Retail, grocery and restaurants</h3>
@@ -663,6 +627,42 @@ footer{background:var(--navy2);color:var(--faint);font-size:16px;padding:56px 0 
         <div class="side">
           <div class="logos" data-logos="industrial" hidden><h4>Industrial customers</h4><ul></ul></div>
           <div class="pcta"><b>Selling to plants and warehouses?</b><p>See how ready your business is to sell AI.</p><a class="btn" href="survey.html?s=ai&amp;ind=industrial" data-start="ind-industrial">Discover Your AI Readiness Score</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-banking" role="tabpanel" aria-labelledby="tab-banking" tabindex="0" hidden>
+      <div class="pgrid">
+        <div>
+          <h3 class="ph3">Banking and financial services</h3>
+          <ul class="apps" aria-label="Applications"><li>Branch security</li><li>ATM monitoring</li><li>Investigations</li><li>Employee safety</li></ul>
+          <div class="pcards">
+            <div class="pc"><h4>i3Ai Loitering Detection</h4><p>Flags people lingering at entrances and after-hours areas.</p></div>
+            <div class="pc"><h4>i3Ai Alarms &amp; Search</h4><p>Speeds up searches when something happens.</p></div>
+            <div class="pc"><h4>CMS and Alert Center</h4><p>Every branch in one view, with alerts in one place.</p></div>
+          </div>
+        </div>
+        <div class="side">
+          <div class="logos" data-logos="banking" hidden><h4>Banking customers</h4><ul></ul></div>
+          <p class="pnote">Ask the partner team which i3 solutions fit your banking customers' branches.</p>
+          <div class="pcta"><b>Selling to banks and credit unions?</b><p>See how ready your business is to sell AI.</p><a class="btn" href="survey.html?s=ai&amp;ind=banking" data-start="ind-banking">Discover Your AI Readiness Score</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-commercial" role="tabpanel" aria-labelledby="tab-commercial" tabindex="0" hidden>
+      <div class="pgrid">
+        <div>
+          <h3 class="ph3">Commercial and corporate</h3>
+          <ul class="apps" aria-label="Applications"><li>Access control</li><li>Property protection</li><li>Workplace safety</li><li>Operational monitoring</li></ul>
+          <div class="pcards">
+            <div class="pc"><h4>CMS, i3Host and Alert Center</h4><p>Manage every site in one cloud platform, with alerts in one place.</p></div>
+            <div class="pc"><h4>One platform</h4><p>Video, AI analytics and access control, managed in the cloud.</p></div>
+          </div>
+        </div>
+        <div class="side">
+          <div class="logos" data-logos="commercial" hidden><h4>Commercial customers</h4><ul></ul></div>
+          <div class="pcta"><b>Selling to commercial customers?</b><p>See how ready your business is to sell AI.</p><a class="btn" href="survey.html?s=ai&amp;ind=commercial" data-start="ind-commercial">Discover Your AI Readiness Score</a></div>
         </div>
       </div>
     </div>

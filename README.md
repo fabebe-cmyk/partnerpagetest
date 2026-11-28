@@ -23,7 +23,7 @@ Look and feel follow the i3 brand kit (rev. 20260214).
 | 1 | Hero + AI readiness assessment | `#top` | "Is Your Business AI Ready for 2027?" plus the dominant "Discover Your AI Readiness Score" button. "Speak with our partner team" is secondary. The hero clip carries five illustrative alerts, one per industry. |
 | 2 | Recurring revenue calculator | `#revenue` | Sites × adoption rate × monthly revenue × 12 = annual **gross** recurring revenue, in USD. Defaults: 50 × 100% × $40 → $24,000 a year, $72,000 over three years. The formula is shown under the result. |
 | 3 | Business growth + Vision | `#growth` | A one-line "price decides" lead-in (the old problem section, shortened), then four benefit cards. Each card separates **Available now** from **In development** (Vision). |
-| 4 | Industries | `#industries` | Five tabs: Commercial, Banking, Retail, Education, Industrial. Each tab has its own applications, i3 solutions, approved logos and a readiness button that pre-ticks that industry. |
+| 4 | Industries | `#industries` | Five tabs, in this order: Retail (open by default), Education, Industrial, Banking, Commercial. Each tab has its own applications, i3 solutions, approved logos and a readiness button that pre-ticks that industry. |
 | 5 | Integrator videos | `#integrators` | A gallery of four cards. These are "Interview coming soon" placeholders until the footage arrives (see Videos). |
 | 6 | End user videos + verified results | `#results` | A second four-card gallery, then the three published customer results and three quotes, merged here from the old Customers section. |
 | 7 | Why partner with i3 | `#partner` | Technology, People and Support. |
