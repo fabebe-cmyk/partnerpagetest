@@ -11,7 +11,7 @@ Look and feel follow the i3 brand kit (rev. 20260214).
 
 | File | What it is |
 |---|---|
-| `index.html` | The landing page. It uses inline CSS and JS with no libraries, so nothing loads from a CDN. |
+| `index.html` | The landing page: inline CSS and JS, plus GSAP 3.13 (with ScrollTrigger) and anime.js v4 from CDNs for motion. |
 | `survey.html` | The AI readiness assessment and the two security self-assessments, chosen with `?s=` (see below). |
 | `brief.html` | The gated lead magnet: i3's integrator trend brief (SIA and Bloomberg sources). |
 | `assets/` | Logos, the 18 customer logos from the i3 homepage carousel, the hero camera clip, and the two assessment workbooks. |
@@ -34,7 +34,11 @@ Other changes from the brief:
 - **Navigation:** four links (Revenue, Industries, Partners, Resources), the phone number, and the readiness button.
 - **Mobile:** on phones, a sticky readiness bar sits at the bottom of the screen. It hides while the hero or final button is visible, so it never covers either one.
 - **Typography:** body text is 19px on desktop and 17px on mobile, with headings and white space increased. Copy is cut to two or three sentences per section. Only legal fine print is under 16px.
-- **Motion:** GSAP and anime.js are gone. Sections fade in once, and the hero clip pauses off screen. Visitors who ask for reduced motion get no fades and no autoplay.
+- **Motion (restored Nov 28):** GSAP 3.13 with ScrollTrigger, and anime.js v4, from CDNs. They drive:
+  - the hero: word-by-word headline intro, drifting background blobs, camera scan line, viewfinder draw, live clock, pointer parallax, and a rotating alert feed covering all five industries
+  - the rest of the page: staggered scroll reveals, count-ups (77%, ~40%, 45, 89), the calculator figure, industry-tab card transitions and story arrows
+
+  The page still works if the CDNs fail. Visitors who ask for reduced motion get the static page.
 - **Removed:** the scrolling logo band (logos now sit in the industry tabs as static grids, so no pause control is needed), the quote-card animation, the "three steps" list, and the SIA Megatrends callout. The SIA 77% stat stays in the growth lead-in, and the SSI ~40% stat stays next to the calculator.
 
 ### Logos by industry

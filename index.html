@@ -26,8 +26,10 @@
   LOGOS: each industry tab shows only approved logos for that segment. A tab with none hides the
   logo row. Commercial and banking have none yet; YMCA is left out until its segment is confirmed.
 
-  MOTION: no animation libraries. Sections fade in once (CSS + IntersectionObserver); the hero
-  clip plays muted. Reduced-motion visitors get no fades and a paused clip.
+  MOTION: GSAP 3.13 + ScrollTrigger (H1 word intro, ambient blobs, camera scan line, pointer
+  parallax, staggered scroll reveals) and anime.js v4 (viewfinder draw, live dot, rotating alert
+  feed, count-ups, calculator figure, industry tab cards, story arrows). Everything works if the
+  CDNs fail; visitors who ask for reduced motion get the static page.
 
   SEARCH-INTENT MAP (for ad groups and AEO prompt tracking):
    ai readiness assessment for security integrators / how can a security integrator add recurring
@@ -45,6 +47,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logos/site-icon-300x300.png">
 <link rel="preload" as="image" href="assets/video/solutions-camera-poster.jpg">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"i3 International Inc.","url":"https://www.i3international.com/","telephone":"+1-866-840-0004","description":"AI video solutions for loss prevention, safety and operations.","address":[{"@type":"PostalAddress","streetAddress":"251 Bartley Drive, Unit 3","addressLocality":"Toronto","addressRegion":"ON","postalCode":"M4A 2N7","addressCountry":"CA"},{"@type":"PostalAddress","streetAddress":"4001 Cobb International Boulevard NW","addressLocality":"Kennesaw","addressRegion":"GA","postalCode":"30152","addressCountry":"US"}]}
 </script>
@@ -138,7 +142,14 @@ sup{font-size:.65em;line-height:0}
 .mnav .sec{display:flex;justify-content:center;border:0;color:var(--muted)}
 
 /* ---------- 1. hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:calc(var(--navh) + 40px) 0 72px;background:radial-gradient(80% 70% at 0% 0%,#0A4F80,transparent 60%),radial-gradient(60% 60% at 100% 100%,#4A1030,transparent 60%),var(--navy);overflow:hidden}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:calc(var(--navh) + 40px) 0 72px;background:var(--navy);overflow:hidden;isolation:isolate}
+.hero .grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(70% 60% at 70% 45%,#000,transparent 75%);mask-image:radial-gradient(70% 60% at 70% 45%,#000,transparent 75%)}
+.blob{position:absolute;z-index:-2;border-radius:50%;filter:blur(80px);pointer-events:none}
+.blob.b1{width:52vw;height:52vw;left:-14vw;top:-12vw;background:radial-gradient(circle,#0A5C94,transparent 68%);opacity:.85}
+.blob.b2{width:40vw;height:40vw;right:-10vw;bottom:-14vw;background:radial-gradient(circle,#5A1238,transparent 68%);opacity:.8}
+.blob.b3{width:30vw;height:30vw;left:38vw;top:30vh;background:radial-gradient(circle,#00603B,transparent 70%);opacity:.35}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.wi{display:inline-block}
 .hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center}
 .hero .eyebrow{font-size:14px}
 .hero h1{font-size:clamp(42px,5.6vw,76px);margin-top:20px;line-height:1.02}
@@ -149,14 +160,20 @@ sup{font-size:.65em;line-height:0}
 .hcta .sec{margin-top:18px;font-size:18px;color:var(--faint)}
 .hcta .sec a{color:#fff;font-weight:700}
 .visual{position:relative}
-.frame{position:relative;border-radius:28px;overflow:hidden;border:var(--gborder);box-shadow:0 18px 50px rgba(0,0,0,.3);aspect-ratio:4/4.6;background:#0B2A44}
+.frame{position:relative;border-radius:28px;overflow:hidden;border:var(--gborder);box-shadow:0 18px 50px rgba(0,0,0,.3);aspect-ratio:4/4.5;background:#0B2A44}
 .frame video{width:100%;height:100%;object-fit:cover;object-position:72% 40%}
-.frame .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,24,48,.1) 0%,rgba(0,24,48,0) 30%,rgba(0,24,48,.85) 100%)}
-.illus{position:absolute;right:18px;top:18px;font-size:13px;color:var(--muted);background:rgba(0,24,48,.7);padding:5px 10px;border-radius:8px}
-.feed{position:absolute;left:16px;right:16px;bottom:16px;display:grid;gap:8px}
-.chip{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(0,24,48,.88);border:1px solid rgba(255,255,255,.2);font-size:15px;line-height:1.3}
+.frame .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,24,48,.15) 0%,rgba(0,24,48,0) 35%,rgba(0,24,48,.8) 100%)}
+.vf{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);overflow:visible}
+.vf path{fill:none;stroke:rgba(255,255,255,.85);stroke-width:2.5;stroke-linecap:round}
+.scan{position:absolute;left:18px;right:18px;top:0;height:70px;background:linear-gradient(180deg,rgba(255,193,7,0),rgba(255,193,7,.16));border-bottom:1.5px solid rgba(255,193,7,.75);pointer-events:none;opacity:0}
+.livetag{position:absolute;top:30px;left:32px;display:flex;align-items:center;gap:10px;font:700 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;border-radius:8px;background:rgba(0,24,48,.7);border:1px solid rgba(255,255,255,.2)}
+.livetag i{width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.livetag time{font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.illus{position:absolute;right:30px;top:36px;font-size:13px;color:var(--muted)}
+.feed{position:absolute;left:-30px;bottom:30px;width:330px;display:flex;flex-direction:column;gap:10px;z-index:3}
+.chip{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(0,24,48,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:15px;line-height:1.3}
 .chip b{display:block;font-size:16px}
-.chip span.d{display:none}
+.chip span.d{color:var(--faint)}
 .chip .dot{width:10px;height:10px;border-radius:50%;flex:none}
 .chip em{margin-left:auto;align-self:flex-start;font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--muted);padding:3px 7px;border-radius:5px;border:1px solid rgba(255,255,255,.25);white-space:nowrap}
 
@@ -338,9 +355,8 @@ footer{background:var(--navy2);color:var(--faint);font-size:16px;padding:56px 0 
 /* sticky mobile CTA (phones only; hidden while the hero or final CTA is on screen) */
 .mcta{display:none}
 
-/* gentle fade-in, only when JS is running and motion is allowed */
-.fx .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-.fx .rv.in{opacity:1;transform:none}
+/* motion: hidden states only apply once GSAP has loaded (.motion) */
+.motion .rv{opacity:0;visibility:hidden}
 
 @media (max-width:1100px){
   .navr .tel{display:none}
@@ -351,7 +367,8 @@ footer{background:var(--navy2);color:var(--faint);font-size:16px;padding:56px 0 
   .menu{display:inline-flex;align-items:center}
   .hgrid,.split,.pgrid,.fgrid,.rgrid{grid-template-columns:1fr}
   .hero{min-height:auto}
-  .frame{aspect-ratio:16/12}
+  .frame{aspect-ratio:16/11}
+  .feed{left:12px;bottom:12px;width:min(330px,calc(100% - 24px))}
   .pillars,.stories,.bcards{grid-template-columns:1fr}
   .quotesrow{grid-template-columns:1fr}
   .fcols{grid-template-columns:1fr 1fr}
@@ -363,8 +380,9 @@ footer{background:var(--navy2);color:var(--faint);font-size:16px;padding:56px 0 
   .btn.big{width:100%;padding:16px 20px;font-size:19px}
   .pcards,.opt2,.f2,.vgrid{grid-template-columns:1fr}
   .lead-in{grid-template-columns:1fr}
-  .feed .chip:nth-child(n+4){display:none}
-  .illus{font-size:12px}
+  .feed .chip:nth-child(n+3){display:none}
+  .chip{font-size:13.5px;padding:10px 12px}
+  .illus{display:none}
   .tab{flex:1 1 calc(50% - 8px);padding:10px 12px;font-size:16px}
   .peer{flex-direction:column;align-items:flex-start}
   .bcard dl div{grid-template-columns:1fr;gap:6px}
@@ -420,10 +438,11 @@ footer{background:var(--navy2);color:var(--faint);font-size:16px;padding:56px 0 
 <main id="main">
 <!-- 1. HERO + AI READINESS ASSESSMENT -->
 <section class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid"></div>
   <div class="wrap hgrid">
     <div>
       <span class="eyebrow">i3 International | Integrator Partner Program</span>
-      <h1>Is Your Business <span class="hl">AI Ready for 2027?</span></h1>
+      <h1 id="h1">Is Your Business <span class="hl">AI Ready for 2027?</span></h1>
       <p class="lede">Turn physical AI into new customers, greater profitability and recurring revenue.</p>
       <div class="hcta" id="start">
         <a class="btn big" href="survey.html?s=ai" data-start="hero">Discover Your AI Readiness Score <span class="arr" aria-hidden="true">&rarr;</span></a>
@@ -431,18 +450,21 @@ footer{background:var(--navy2);color:var(--faint);font-size:16px;padding:56px 0 
         <p class="sec">Prefer to talk first? <a href="#contact" data-contact>Speak with our partner team</a></p>
       </div>
     </div>
-    <div class="visual" aria-hidden="true">
-      <div class="frame">
+    <div class="visual" id="visual" aria-hidden="true">
+      <div class="frame" id="frame">
         <video id="herovid" muted loop playsinline preload="metadata" poster="assets/video/solutions-camera-poster.jpg"><source src="assets/video/solutions-camera.mp4" type="video/mp4"></video>
         <div class="shade"></div>
+        <div class="scan" id="scan"></div>
+        <svg class="vf" id="vf" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M0 14 V0 H14"/><path d="M86 0 H100 V14"/><path d="M100 86 V100 H86"/><path d="M14 100 H0 V86"/>
+        </svg>
+        <div class="livetag"><i id="livedot"></i>Live <time id="clock">--:--:--</time></div>
         <span class="illus">Illustrative alerts</span>
-        <div class="feed">
-          <div class="chip"><span class="dot" style="background:var(--pink)"></span><div><b>POS exception, register 3</b><span class="d">Refund with no receipt. Video attached.</span></div><em>Retail</em></div>
-          <div class="chip"><span class="dot" style="background:var(--yellow)"></span><div><b>Loitering, ATM vestibule</b><span class="d">After hours. Branch manager notified.</span></div><em>Banking</em></div>
-          <div class="chip"><span class="dot" style="background:var(--green)"></span><div><b>Blocked exit, dock door 2</b><span class="d">Obstruction detected. Supervisor alerted.</span></div><em>Industrial</em></div>
-          <div class="chip"><span class="dot" style="background:var(--pink)"></span><div><b>Vape sensor alert, east wing</b><span class="d">Staff notified.</span></div><em>Education</em></div>
-          <div class="chip"><span class="dot" style="background:var(--yellow)"></span><div><b>Alerts from 12 sites</b><span class="d">One view in Alert Center.</span></div><em>Commercial</em></div>
-        </div>
+      </div>
+      <div class="feed" id="feed">
+        <div class="chip"><span class="dot" style="background:var(--pink)"></span><div><b>POS exception, register 3</b><span class="d">Refund with no receipt. Video attached.</span></div><em>Retail</em></div>
+        <div class="chip"><span class="dot" style="background:var(--yellow)"></span><div><b>Loitering, ATM vestibule</b><span class="d">After hours. Branch manager notified.</span></div><em>Banking</em></div>
+        <div class="chip"><span class="dot" style="background:var(--green)"></span><div><b>Blocked exit, dock door 2</b><span class="d">Obstruction detected. Supervisor alerted.</span></div><em>Industrial</em></div>
       </div>
     </div>
   </div>
@@ -484,7 +506,7 @@ footer{background:var(--navy2);color:var(--faint);font-size:16px;padding:56px 0 
         <li><b>Upsells.</b> Add AI to systems you already look after.</li>
         <li><b>Managed services.</b> i3 Concierge Services for premium support.</li>
       </ul>
-      <div class="peer rv"><b>~40%</b><p>of revenue was already recurring for respondents to Security Sales &amp; Integration's 2023 survey.<sup><a href="#fn2">2</a></sup></p></div>
+      <div class="peer rv"><b><span data-count="40" data-prefix="~" data-suffix="%">~40%</span></b><p>of revenue was already recurring for respondents to Security Sales &amp; Integration's 2023 survey.<sup><a href="#fn2">2</a></sup></p></div>
     </div>
   </div>
 </section>
@@ -493,7 +515,7 @@ footer{background:var(--navy2);color:var(--faint);font-size:16px;padding:56px 0 
 <section class="band paper" id="growth">
   <div class="wrap">
     <div class="lead-in rv">
-      <b class="big">77%</b>
+      <b class="big"><span data-count="77" data-suffix="%">77%</span></b>
       <div>
         <h3>When every quote looks the same, price decides.</h3>
         <p>Rising hardware costs make camera-only quotes easy to undercut.<sup><a href="#fn1">1</a></sup> AI gives your customers results they can see, and a reason to stay.</p>
@@ -668,7 +690,7 @@ footer{background:var(--navy2);color:var(--faint);font-size:16px;padding:56px 0 
     <h3 class="subhead rv">Published results</h3>
     <div class="stories">
       <article class="story rv">
-        <b class="big">3 <i>&rarr;</i> 45</b>
+        <b class="big">3 <i>&rarr;</i> <span data-count="45">45</span></b>
         <span class="unit">Stores, pilot to rollout</span>
         <h4>Regional c-store and fuel operator</h4>
         <p>i3Ai Smart-ER and CMS surfaced $33,500 in annualized risk at 3 stores, leading to a 45-location rollout.</p>
@@ -682,7 +704,7 @@ footer{background:var(--navy2);color:var(--faint);font-size:16px;padding:56px 0 
         <a class="tlink more" href="https://www.i3international.com/resources/success-stories/goodwill-enhancing-business-operations-and-eliminating-risks/">Read the story <span aria-hidden="true">&rarr;</span></a>
       </article>
       <article class="story rv">
-        <b class="big">+89</b>
+        <b class="big">+<span data-count="89">89</span></b>
         <span class="unit">Locations after a one-site trial</span>
         <h4>The Kent Companies, West Texas</h4>
         <p>A trial at one Avis Lube outlet led to 14 more Avis Lube stores and 75 other locations.</p>
@@ -831,7 +853,11 @@ footer{background:var(--navy2);color:var(--faint);font-size:16px;padding:56px 0 
 
 <div class="mcta" id="mcta"><a class="btn" href="survey.html?s=ai" data-start="sticky">Discover Your AI Readiness Score</a></div>
 
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/animejs@4/lib/anime.iife.min.js"></script>
 <script>
+document.documentElement.classList.add('js');
 document.addEventListener('DOMContentLoaded', function(){
 'use strict';
 var CONFIG = {
@@ -874,6 +900,8 @@ var VIDEOS = {
 var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var A = window.anime, G = window.gsap, ST = window.ScrollTrigger;
+var MOTION = !reduce && !!G && !!ST;
 window.dataLayer = window.dataLayer || [];
 function track(ev, d){ window.dataLayer.push(Object.assign({ event:ev }, d || {})); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
@@ -927,19 +955,22 @@ if (vid && !reduce) {
 }
 
 /* ---------- revenue calculator: sites x adoption x monthly revenue x 12 ---------- */
-var sites = $('#sites'), adopt = $('#adopt'), price = $('#price');
+var sites = $('#sites'), adopt = $('#adopt'), price = $('#price'), oYear = $('#o-year');
+var shown = { year: 24000 };
 function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
 function fill(r){ r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); }
-function calc(){
+function calc(animate){
   var s = +sites.value, a = +adopt.value, pr = +price.value, year = s * (a / 100) * pr * 12;
   $('#o-sites').textContent = s; $('#o-adopt').textContent = a + '%'; $('#o-price').textContent = '$' + pr;
   [sites, adopt, price].forEach(fill);
-  $('#o-year').textContent = money(year);
   $('#o-3yr').textContent = money(year * 3);
   $('#o-formula').innerHTML = s + ' sites &times; ' + a + '% &times; $' + pr + ' &times; 12 months';
+  if (animate && MOTION && A) {
+    A.animate(shown, { year: year, duration: 700, ease: 'outExpo', onUpdate: function(){ oYear.textContent = money(shown.year); }, onComplete: function(){ oYear.textContent = money(year); } });
+  } else { shown.year = year; oYear.textContent = money(year); }
 }
 [sites, adopt, price].forEach(function(r){
-  r.addEventListener('input', calc);
+  r.addEventListener('input', function(){ calc(true); });
   r.addEventListener('change', function(){ track('calculator_use', { sites:+sites.value, adoption:+adopt.value, price:+price.value }); });
 });
 calc();
@@ -957,6 +988,8 @@ function setInd(ind){
     t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
     $('#' + t.getAttribute('aria-controls')).hidden = !on;
   });
+  var panel = $('#panel-' + ind);
+  if (MOTION && A) A.animate(panel.querySelectorAll('.apps li, .pc, .logos, .pnote, .pcta'), { opacity:[0,1], translateY:[18,0], delay:A.stagger(45), duration:600, ease:'outExpo' });
   track('industry_select', { industry:ind });
 }
 tabs.forEach(function(t, i){
@@ -1038,16 +1071,156 @@ if ('IntersectionObserver' in window) {
   ctaIO.observe($('#start')); ctaIO.observe($('#contact'));
 }
 
-/* ---------- gentle fade-in (skipped for reduced motion) ---------- */
-if (!reduce && 'IntersectionObserver' in window) {
-  document.documentElement.classList.add('fx');
-  var rvIO = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target); } });
-  }, { rootMargin:'0px 0px -8% 0px' });
-  $$('.rv').forEach(function(el){ rvIO.observe(el); });
-  /* anchor jumps: show anything already on screen */
-  setTimeout(function(){ $$('.rv').forEach(function(el){ var r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }); }, 400);
+/* ---------- live clock in the hero (real local time) ---------- */
+var clock = $('#clock');
+function tick(){ clock.textContent = new Date().toLocaleTimeString('en-US', { hour12:false }); }
+tick(); setInterval(tick, 1000);
+
+/* =====================================================================
+   MOTION. Only runs when GSAP + ScrollTrigger loaded and the visitor
+   has not asked for reduced motion. anime.js adds the micro-animations.
+   ===================================================================== */
+if (!MOTION) return;
+document.documentElement.classList.add('motion');
+G.registerPlugin(ST);
+
+/* split the H1 into words for the intro */
+function splitWords(root){
+  var texts = [];
+  (function walk(n){ Array.prototype.forEach.call(n.childNodes, function(c){ if (c.nodeType === 3) texts.push(c); else walk(c); }); })(root);
+  texts.forEach(function(t){
+    var frag = document.createDocumentFragment();
+    t.textContent.split(/(\s+)/).forEach(function(part){
+      if (!part) return;
+      if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+      var o = document.createElement('span'); o.className = 'w';
+      var i = document.createElement('span'); i.className = 'wi'; i.textContent = part;
+      o.appendChild(i); frag.appendChild(o);
+    });
+    t.parentNode.replaceChild(frag, t);
+  });
 }
+var h1 = $('#h1');
+h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+splitWords(h1);
+$$('.w', h1).forEach(function(w){ w.setAttribute('aria-hidden', 'true'); });
+
+/* hero intro timeline */
+var intro = G.timeline({ defaults:{ ease:'power3.out' } });
+intro.from('.hero .eyebrow', { autoAlpha:0, y:16, duration:.6 })
+  .from('#h1 .wi', { yPercent:110, duration:.9, stagger:.06 }, '-=.3')
+  .from('.hero .lede', { autoAlpha:0, y:18, duration:.7 }, '-=.55')
+  .from('#start', { autoAlpha:0, y:24, duration:.8 }, '-=.5')
+  .from('#start .snote, #start .sec', { autoAlpha:0, y:10, duration:.6, stagger:.1 }, '-=.45')
+  .from('#frame', { autoAlpha:0, scale:.94, duration:1.1, ease:'expo.out' }, .35)
+  .from('#feed .chip', { autoAlpha:0, x:-24, duration:.6, stagger:.12 }, .9);
+/* safety net: if animation frames stall (prerender, throttled tab), finish the intro anyway */
+setTimeout(function(){ if (intro.progress() < 1) intro.progress(1); }, 3200);
+
+/* ambient blobs drift */
+G.utils.toArray('.blob').forEach(function(b, i){
+  G.to(b, { x:'random(-70,70)', y:'random(-50,50)', duration:9 + i * 2, ease:'sine.inOut', repeat:-1, yoyo:true, repeatRefresh:true });
+});
+
+/* scan line sweep over the camera */
+var frame = $('#frame'), scan = $('#scan');
+G.set(scan, { autoAlpha:1 });
+var scanTw = G.fromTo(scan, { y:-70 }, { y:function(){ return frame.clientHeight; }, duration:3.4, ease:'none', repeat:-1, repeatDelay:.6, invalidateOnRefresh:true });
+
+/* pointer parallax on the hero visual (desktop pointers only) */
+if (window.matchMedia('(pointer:fine)').matches && window.innerWidth > 960) {
+  var fx = G.quickTo('#frame', 'x', { duration:.8, ease:'power3' }), fy = G.quickTo('#frame', 'y', { duration:.8, ease:'power3' });
+  var cx = G.quickTo('#feed', 'x', { duration:.9, ease:'power3' }), cy = G.quickTo('#feed', 'y', { duration:.9, ease:'power3' });
+  $('.hero').addEventListener('pointermove', function(e){
+    var nx = e.clientX / window.innerWidth - .5, ny = e.clientY / window.innerHeight - .5;
+    fx(nx * 14); fy(ny * 10); cx(nx * -22); cy(ny * -14);
+  });
+}
+
+/* generic reveals: one tween per element, staggered by sibling index */
+var rv = $$('.rv');
+rv.forEach(function(el){
+  var sibs = $$('.rv', el.parentNode).filter(function(s){ return s.parentNode === el.parentNode; });
+  G.fromTo(el, { autoAlpha:0, y:26 }, { autoAlpha:1, y:0, duration:.8, ease:'power3.out', delay:Math.min(sibs.indexOf(el), 5) * .07,
+    scrollTrigger:{ trigger:el, start:'top 90%', once:true } });
+});
+/* safety sweep: anything on screen that is still hidden gets shown (instant anchor jumps) */
+function sweep(){
+  var h = window.innerHeight;
+  rv.concat($$('.pill li, .bcard dl > div')).forEach(function(el){ var r = el.getBoundingClientRect(); if (r.top < h && r.bottom > 0 && +G.getProperty(el, 'opacity') < 1 && !G.isTweening(el)) G.set(el, { autoAlpha:1, y:0, x:0 }); });
+}
+setTimeout(sweep, 700);
+window.addEventListener('hashchange', function(){ setTimeout(sweep, 700); });
+$$('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(){ setTimeout(sweep, 900); }); });
+
+/* count-ups (anime.js) when each number scrolls into view */
+function countUp(el){
+  if (!A) return;
+  var end = parseFloat(el.getAttribute('data-count')), dec = +(el.getAttribute('data-dec') || 0);
+  var pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '', o = { v:0 };
+  A.animate(o, { v:end, duration:1600, ease:'outExpo', onUpdate:function(){ el.textContent = pre + o.v.toFixed(dec) + suf; }, onComplete:function(){ el.textContent = pre + end.toFixed(dec) + suf; } });
+}
+$$('[data-count]').forEach(function(el){ ST.create({ trigger:el, start:'top 92%', once:true, onEnter:function(){ countUp(el); } }); });
+
+/* calculator: the yearly figure counts up the first time it scrolls into view */
+ST.create({ trigger:'#calc', start:'top 75%', once:true, onEnter:function(){
+  if (!A) return;
+  var target = shown.year; shown.year = 0;
+  A.animate(shown, { year:target, duration:1400, ease:'outExpo', onUpdate:function(){ oYear.textContent = money(shown.year); }, onComplete:function(){ oYear.textContent = money(target); } });
+} });
+
+/* why i3 pillars and growth cards: each card's points stagger in after the card itself */
+$$('.pill').forEach(function(card){
+  G.fromTo(card.querySelectorAll('li'), { autoAlpha:0, x:-14 }, { autoAlpha:1, x:0, duration:.6, ease:'power3.out', stagger:.09, delay:.3,
+    scrollTrigger:{ trigger:card, start:'top 90%', once:true } });
+});
+$$('.bcard').forEach(function(card){
+  G.fromTo(card.querySelectorAll('dl > div'), { autoAlpha:0, x:-14 }, { autoAlpha:1, x:0, duration:.6, ease:'power3.out', stagger:.12, delay:.3,
+    scrollTrigger:{ trigger:card, start:'top 90%', once:true } });
+});
+
+/* customer results: the arrow nudges once the card is in view */
+$$('.story .big i').forEach(function(ar){
+  ST.create({ trigger:ar, start:'top 85%', once:true, onEnter:function(){ if (A) A.animate(ar, { translateX:[-10,0], opacity:[0,1], duration:700, delay:300, ease:'outBack' }); } });
+});
+
+/* ---------- anime.js: hero viewfinder, live dot and rotating alert feed ---------- */
+if (A) {
+  var vf = A.svg.createDrawable('#vf path');
+  A.animate(vf, { draw:['0 0', '0 1'], duration:900, delay:A.stagger(120, { start:500 }), ease:'inOutQuad' });
+  A.animate('#livedot', { opacity:[1, .25], duration:800, loop:true, alternate:true, ease:'inOutSine' });
+
+  var ALERTS = [
+    { tag:'Education', t:'Vape sensor alert, east wing', d:'Restroom alert. Staff notified.', c:'var(--pink)' },
+    { tag:'Commercial', t:'After-hours alert, site 12', d:'One view in Alert Center.', c:'var(--yellow)' },
+    { tag:'Retail', t:'POS exception, register 3', d:'Refund with no receipt. Video attached.', c:'var(--pink)' },
+    { tag:'Banking', t:'Loitering, ATM vestibule', d:'After hours. Branch manager notified.', c:'var(--yellow)' },
+    { tag:'Industrial', t:'Blocked exit, dock door 2', d:'Obstruction detected. Supervisor alerted.', c:'var(--green)' },
+    { tag:'Retail', t:'Drive-thru lane time', d:'Lane 1 running long at lunch.', c:'var(--yellow)' },
+    { tag:'Industrial', t:'Slip, trip or fall, aisle 7', d:'Event captured on video.', c:'var(--green)' }
+  ];
+  var feed = $('#feed'), ai = 0, live = true, MAX = window.innerWidth <= 640 ? 2 : 3;
+  function chip(a){
+    var d = document.createElement('div'); d.className = 'chip';
+    d.innerHTML = '<span class="dot" style="background:' + a.c + '"></span><div><b>' + a.t + '</b><span class="d">' + a.d + '</span></div><em>' + a.tag + '</em>';
+    return d;
+  }
+  function push(){
+    if (!live || document.hidden) return;
+    var before = $$('.chip', feed).map(function(c){ return c.getBoundingClientRect().top; });
+    var el = chip(ALERTS[ai++ % ALERTS.length]);
+    feed.insertBefore(el, feed.firstChild);
+    $$('.chip', feed).slice(1).forEach(function(c, i){ var dy = before[i] - c.getBoundingClientRect().top; if (dy) A.animate(c, { translateY:[dy, 0], duration:550, ease:'outExpo' }); });
+    A.animate(el, { opacity:[0,1], translateX:[-26,0], scale:[.96,1], duration:650, ease:'outExpo' });
+    var all = $$('.chip', feed);
+    all.slice(MAX + 1).forEach(function(x){ x.remove(); });   /* never let stalled fades pile up */
+    if (all.length > MAX) { var old = all[MAX]; A.animate(old, { opacity:0, translateY:12, duration:380, ease:'inQuad', onComplete:function(){ old.remove(); } }); }
+  }
+  setTimeout(function(){ setInterval(push, 2800); }, 2600);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ live = es[0].isIntersecting; scanTw.paused(!live); }, { threshold:.1 }).observe($('.hero'));
+}
+
+window.addEventListener('load', function(){ ST.refresh(); });
 });
 </script>
 </body>
