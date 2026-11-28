@@ -3,24 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Readiness and Security Self-Assessment for Integrators | i3 International</title>
-<meta name="description" content="Free checks from i3 International: an AI readiness check for retail and commercial security integrators, and a business security self-assessment you can use with your customers.">
+<title>AI Readiness Assessment and Security Self-Assessment | i3 International</title>
+<meta name="description" content="Free tools from i3 International: an AI readiness assessment for integrators, and a business security self-assessment you can use with your customers.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/logos/site-icon-300x300.png">
 <!--
   ONE PAGE, THREE SURVEYS. Pick one with ?s=
-    survey.html?s=ai               AI readiness check (scored, sends to HubSpot). Adaptive: opens
-                                   straight on "Who do you sell to?" (no intro screen) and builds the
-                                   rest from the answer.
-    survey.html?s=ai&seg=retail    ...same check with the segment already chosen; shows the intro so the
-                                   visitor can see and change it (also seg=commercial,
-                                   seg=both). The old ?s=ai-retail / ?s=ai-commercial links still work.
+    survey.html?s=ai               AI readiness assessment (Andrew's 2027 brief): 8 questions, five
+                                   scored categories on a 0-4 scale, score out of 100. Opens straight
+                                   on question 1. Contact details are asked before the results
+                                   (Nov 28 decision; see README). Sends to HubSpot.
+    survey.html?s=ai&ind=retail    ...same assessment with an industry pre-ticked on question 1
+                                   (also commercial, banking, education, industrial). Used by the
+                                   industry tabs on the landing page. Old ?s=ai-retail, ?s=ai-commercial
+                                   and &seg= links still work.
     survey.html?s=security-quick   Security self-assessment, Option A: 10 questions (browser only)
     survey.html?s=security-full    Security self-assessment, Option B: 20 questions in two modules (browser only)
 
   Privacy rule from i3_Business_Security_Survey.docx: security answers stay in the browser.
   No responses are transmitted or stored, and no tag manager, analytics or session replay
-  loads on the security checks. Keep it that way.
+  loads on the security checks. Keep it that way. The AI readiness assessment and the security
+  checks never share answers.
 -->
 <style>
 :root{
@@ -31,7 +34,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{min-height:100vh;background:radial-gradient(110% 70% at 0% 0%,#004A7A,transparent 55%),radial-gradient(80% 60% at 100% 100%,#3A0B26,transparent 55%),var(--navy);background-attachment:fixed;color:#fff;font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(110% 70% at 0% 0%,#004A7A,transparent 55%),radial-gradient(80% 60% at 100% 100%,#3A0B26,transparent 55%),var(--navy);background-attachment:fixed;color:#fff;font:400 19px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--yellow);color:var(--navy);padding:10px 16px;border-radius:10px;font-weight:700;z-index:9}
@@ -46,9 +49,9 @@ main{max-width:820px;margin:0 auto;padding:8px 20px 40px}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yellow)}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.06;letter-spacing:-.025em;margin:16px 0 12px}
 h2{font-size:clamp(22px,3.4vw,30px);line-height:1.15;letter-spacing:-.02em}
-h3{font-size:19px;letter-spacing:-.01em}
+h3{font-size:21px;letter-spacing:-.01em}
 .g{color:var(--yellow)}
-.lede{color:var(--muted);font-size:18px;max-width:620px}
+.lede{color:var(--muted);font-size:20px;max-width:640px}
 .meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
 .meta span{font-size:14px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px var(--sans);text-decoration:none;min-height:50px;padding:14px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:var(--yellow);color:var(--navy);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s}
@@ -66,13 +69,13 @@ h3{font-size:19px;letter-spacing:-.01em}
 .modules b{display:block}
 .modules small{color:var(--faint)}
 /* question */
-.prog{display:flex;justify-content:space-between;font-size:13px;color:var(--faint);margin-bottom:8px;letter-spacing:.04em}
+.prog{display:flex;justify-content:space-between;font-size:16px;color:var(--faint);margin-bottom:8px;letter-spacing:.04em}
 .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:26px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--yellow));border-radius:inherit;transition:width .35s ease}
-.dom{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:10px}
-.qhelp{color:var(--faint);font-size:15px;margin-top:8px}
+.dom{font:700 14px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:10px}
+.qhelp{color:var(--muted);font-size:17px;margin-top:8px}
 .opts{display:grid;gap:10px;margin-top:22px}
-.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:500 16px/1.35 var(--sans);color:#fff;min-height:56px;padding:14px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:500 18px/1.4 var(--sans);color:#fff;min-height:58px;padding:14px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
 .opt:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4)}
 .opt .k{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:700 13px var(--sans);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
 .opt[aria-pressed="true"],.opt[aria-checked="true"]{background:rgba(255,193,7,.16);border-color:var(--yellow)}
@@ -81,37 +84,45 @@ h3{font-size:19px;letter-spacing:-.01em}
 /* contact */
 form.contact{display:grid;gap:14px;margin-top:22px}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label.fld{display:grid;gap:6px;font-size:14px;color:var(--muted)}
-label.fld input{font:16px var(--sans);color:var(--navy);background:#fff;border:2px solid transparent;border-radius:12px;padding:13px 14px;min-height:50px;width:100%}
+label.fld{display:grid;gap:6px;font-size:17px;color:var(--muted)}
+label.fld input{font:18px var(--sans);color:var(--navy);background:#fff;border:2px solid transparent;border-radius:12px;padding:13px 14px;min-height:50px;width:100%}
 label.fld input:focus{border-color:var(--yellow);outline:none}
-.fine{font-size:13px;color:var(--faint)}
+.fine{font-size:15px;color:var(--faint)}
 .fine a{color:var(--muted)}
-.err{color:#FFB4C9;font-size:14px;min-height:20px}
+.err{color:#FFB4C9;font-size:16px;min-height:22px}
 /* results */
 .level{display:inline-flex;align-items:center;gap:10px;font:800 14px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border-radius:999px;background:var(--yellow);color:var(--navy)}
 .score{display:flex;align-items:baseline;gap:10px;margin:14px 0 6px}
 .score b{font-size:56px;line-height:1;letter-spacing:-.03em}
 .score span{color:var(--muted)}
 .dims{display:grid;gap:12px;margin:24px 0}
-.dim{display:grid;grid-template-columns:minmax(130px,190px) 1fr 44px;gap:12px;align-items:center;font-size:15px}
+.dim{display:grid;grid-template-columns:minmax(150px,240px) 1fr 84px;gap:12px;align-items:center;font-size:17px}
 .dim .t{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
 .dim .t i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--blue),var(--green))}
 .dim .t i.lo{background:linear-gradient(90deg,var(--pink),#FF7AA8)}
-.dim em{font-style:normal;color:var(--faint);text-align:right}
+.dim em{font-style:normal;color:var(--muted);text-align:right;white-space:nowrap}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
 .box{border-radius:16px;padding:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
 .box h3{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .box h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--green)}
 .box.gap h3::before{background:var(--pink)}
 .box p+p,.box p+h4{margin-top:10px}
-.box h4{font-size:15px}
-.box p{font-size:15px;color:var(--muted)}
+.box h4{font-size:18px}
+.box p{font-size:17px;color:var(--muted)}
 .fits{display:grid;gap:10px;margin-top:14px}
 .fit{padding:14px 16px;border-radius:14px;background:rgba(0,88,143,.35);border:1px solid rgba(255,255,255,.16)}
 .fit b{display:block;margin-bottom:2px}
 .fit span{font-size:15px;color:var(--muted)}
 .next{margin-top:26px;border-radius:18px;padding:22px;background:linear-gradient(135deg,rgba(255,193,7,.18),rgba(223,30,113,.12));border:1px solid rgba(255,193,7,.5)}
 .next p{color:var(--muted);margin-top:6px}
+.recs{display:grid;gap:12px;margin-top:14px}
+.rec{padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.rec h3{font-size:20px}
+.rec p{font-size:17px;color:var(--muted);margin-top:6px}
+.rec .status{display:inline-block;font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(223,30,113,.25);color:#FFC2D6;margin-left:6px;vertical-align:middle}
+.optin{display:flex;gap:12px;align-items:flex-start;font-size:17px;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px}
+.optin input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--yellow)}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
 table.counts{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
 table.counts th,table.counts td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.14);text-align:center}
 table.counts th:first-child,table.counts td:first-child{text-align:left}
@@ -123,15 +134,15 @@ table.counts thead th{font-size:12px;letter-spacing:.08em;text-transform:upperca
 .item .tag.u{background:rgba(255,193,7,.2);color:#FFE08A}
 .item p{font-size:15px;color:var(--muted);margin-top:4px}
 .item p b{color:#fff;font-weight:600}
-.notice{max-width:820px;margin:0 auto;padding:0 20px 40px;font-size:12.5px;color:var(--faint)}
+.notice{max-width:820px;margin:0 auto;padding:0 20px 40px;font-size:14px;color:var(--faint)}
 .notice a{color:var(--muted)}
-.proto{margin-top:12px;font-size:13px;color:#FFE08A}
+.proto{margin-top:12px;font-size:15px;color:#FFE08A}
 .dl{display:grid;gap:10px;margin-top:12px}
 .dl a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);text-decoration:none;min-height:52px}
 .dl a:hover{background:rgba(255,255,255,.12)}
 .dl a span{font-size:13px;color:var(--faint)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:640px){.f2,.cols{grid-template-columns:1fr}.dim{grid-template-columns:1fr 40px}.dim .t{grid-column:1/3;grid-row:2}}
+@media (max-width:640px){body{font-size:17px}.f2,.cols{grid-template-columns:1fr}.dim{grid-template-columns:1fr 84px}.dim .t{grid-column:1/3;grid-row:2}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
   body{background:#fff;color:#000}
@@ -167,105 +178,92 @@ table.counts thead th{font-size:12px;letter-spacing:.08em;text-transform:upperca
 var CONFIG = {
   // HubSpot form that receives AI readiness results. Empty formGuid = prototype mode, nothing is sent.
   hubspot: { portalId: '43523281', formGuid: '' },
-  // Google Tag Manager container, e.g. 'GTM-TVHPVRK'. Loads on AI readiness checks only, never on security checks.
+  // Google Tag Manager container, e.g. 'GTM-TVHPVRK'. Loads on the AI readiness assessment only, never on security checks.
   gtmId: '',
   channelRep: 'Andrew',
   phone: '1.866.840.0004', tel: '+18668400004',
   privacyUrl: 'https://www.i3international.com/privacy-policy'
 };
 
-/* ---------- SURVEY CONTENT ---------- */
-var SITES = ['1 to 25','26 to 100','101 to 500','More than 500'];
-var ROLES = ['Owner or CEO','Sales leader','Product or technical leader','Account manager or salesperson','Other'];
-
-function scored(id, dim, q, opts){ return { id:id, dim:dim, q:q, opts:opts }; }
-var OFTEN = [['Often',3],['Sometimes',2],['Rarely',1],['Never',0]];
-
-var SHARED_START = [
-  scored('rev_share','rev','Roughly how much of your revenue is recurring today?',[['More than half',3],['25 to 50 percent',2],['10 to 25 percent',1],['Under 10 percent',0]]),
-  scored('rev_renew','rev','When a customer contract comes up for renewal, what usually happens?',[['They renew without a rebid',3],['They renew after we negotiate on price',2],['It goes out to bid',1],['We rarely have ongoing contracts',0]]),
-  scored('diff_price','diff','In the last year, how often did you lose a deal on price alone?',[['Rarely',3],['Sometimes',2],['Often',1],['Most of our deals come down to price',0]]),
-  scored('diff_open','diff','How do you usually open a sales conversation?',[['With the customer’s business problem, such as loss, safety or operations',3],['With a site walk and a coverage plan',2],['With a quote for cameras and installation',1],['Customers come to us with a spec to price',0]]),
-  scored('svc_ai','svc','Do you sell AI video analytics today?',[['Yes, as a defined offer with recurring pricing',3],['Yes, on some projects',2],['Customers ask, but we don’t offer it yet',1],['Not yet',0]])
+/* ---------- AI READINESS ASSESSMENT (Andrew's brief, section 10) ----------
+   Eight questions. Five are scored on the same 0 to 4 maturity scale, one per category, each
+   weighted 20%. Each category is normalized to 100 (answer / 4 x 100) and the overall score is
+   the average of the categories answered. Skipped questions are left out, never counted as zero.
+   Industry, barrier and support questions are unscored. */
+var INDUSTRIES = [
+  ['commercial','Commercial and corporate'],
+  ['banking','Banking and financial services'],
+  ['retail','Retail, grocery and restaurants'],
+  ['education','Schools and education'],
+  ['industrial','Industrial and logistics']
 ];
-var SHARED_END = [
-  scored('svc_remote','svc','Do you manage customer systems remotely, such as health checks, firmware updates and user access?',[['Yes, for most customers',3],['For some customers',2],['Only when there’s a service call',1],['No',0]]),
-  scored('team_demo','team','Could your salespeople show a customer an AI result, such as an alert, a report or a flagged transaction, without an engineer in the room?',[['Yes',3],['With some preparation',2],['Only our technical team can',1],['No',0]]),
-  scored('team_cyber','team','When customers ask about the cybersecurity and privacy of their video system, how confident is your answer?',[['Very confident, and we have it in writing',3],['Confident, but informal',2],['We refer them to the manufacturer',1],['Not confident yet',0]])
+var CATS = {
+  adoption:  { name:'AI solution adoption' },
+  recurring: { name:'Recurring revenue strategy' },
+  leads:     { name:'Lead generation capability' },
+  sales:     { name:'Sales knowledge and training' },
+  tech:      { name:'Technical and service readiness' }
+};
+var CAT_ORDER = ['adoption','recurring','leads','sales','tech'];
+var SCALE_NOTE = 'Pick the closest fit, or skip if you’re not sure.';
+
+var QUESTIONS = [
+  { id:'industries', type:'multi', label:'About your business', q:'Which industries do you serve?', help:'About 3 minutes, 8 questions. Choose all that apply.',
+    opts:INDUSTRIES.map(function(i){ return i[1]; }).concat(['Other']) },
+  { id:'adoption', type:'scored', cat:'adoption', q:'Are you actively selling AI solutions?', opts:[
+    ['Yes, a defined AI offer with recurring pricing',4],
+    ['Yes, on many projects',3],
+    ['On a few projects',2],
+    ['Customers ask, but we don’t offer it yet',1],
+    ['Not yet',0] ] },
+  { id:'recurring', type:'scored', cat:'recurring', q:'What proportion of your revenue is recurring?', opts:[
+    ['More than 50%',4],
+    ['26 to 50%',3],
+    ['11 to 25%',2],
+    ['1 to 10%',1],
+    ['None',0] ] },
+  { id:'leads', type:'scored', cat:'leads', q:'How consistently do you generate qualified leads?', opts:[
+    ['Every week, from a repeatable program',4],
+    ['Most months',3],
+    ['Some months, mostly referrals',2],
+    ['Rarely',1],
+    ['We don’t have a lead generation process',0] ] },
+  { id:'sales', type:'scored', cat:'sales', q:'How prepared is your sales team to sell AI?', opts:[
+    ['Fully: they demo and price AI on their own',4],
+    ['Mostly, with occasional engineering help',3],
+    ['Somewhat: engineers join most AI conversations',2],
+    ['Barely: only one or two people can',1],
+    ['Not prepared yet',0] ] },
+  { id:'tech', type:'scored', cat:'tech', q:'How prepared is your technical team to deploy and support AI?', opts:[
+    ['Fully: we deploy, tune and support AI remotely',4],
+    ['Mostly, with some manufacturer help',3],
+    ['Somewhat: we’ve done a few deployments',2],
+    ['Barely: we rely on the manufacturer',1],
+    ['Not prepared yet',0] ] },
+  { id:'barrier', type:'single', label:'Your growth', q:'What is your biggest barrier to growth?', opts:[
+    'Finding qualified leads','Sales team knowledge of AI','Technical skills and staffing','Building recurring revenue','Customer budgets','Time and resources','Something else' ] },
+  { id:'support', type:'multi', label:'Your growth', q:'Which areas of i3 support would be most valuable?', help:'Choose all that apply.', opts:[
+    'Lead generation and campaigns','Sales training and coaching','Demonstrations and proofs of concept','Technical training','Recurring revenue packaging','Co-branded marketing' ] }
+];
+var BARRIER_CAT = { 'Finding qualified leads':'leads', 'Sales team knowledge of AI':'sales', 'Technical skills and staffing':'tech', 'Building recurring revenue':'recurring' };
+
+/* Recommendations for the weakest categories, each tied to i3 support. Vision items are marked
+   "in development" and never promised as available. */
+var RECS = {
+  adoption:  { t:'Package one AI offer', p:'Start with one AI service for the industry you serve most. i3’s semi- or fully funded proofs of concept let a customer see results before they commit.' },
+  recurring: { t:'Sell the service, not just the install', p:'Bundle i3Ai Cloud, i3Host or the Smart Subscription Package into a monthly plan. Use the revenue calculator on the partner page to set a target.', link:['index.html#revenue','Open the revenue calculator'] },
+  leads:     { t:'Build a steady lead flow', p:'Use i3’s co-branded campaigns, webinars and events today.', dev:'Vision AI prospect research and lead generation' },
+  sales:     { t:'Get your sales team AI ready', p:'Partner certifications, online training and demo kits help salespeople show results without an engineer.', dev:'Vision AI sales coaching' },
+  tech:      { t:'Strengthen deployment and support', p:'Use i3 technical support, documentation and training. i3 Concierge Services adds remote configuration and daily system monitoring.' }
+};
+var LEAD_REC = { t:'Pick your first proof of concept', p:'You’re well placed. Choose a multi-site customer for a funded proof of concept and plan the rollout from there.' };
+var LEVELS = [
+  [70, 'Ready to lead', 'You have the foundations in place. The next step is scaling AI across more customers.'],
+  [40, 'Building momentum', 'You have real strengths and a few gaps. Closing them turns AI into a repeatable revenue line.'],
+  [0,  'Getting started', 'AI is a big opportunity for your business. Start with one offer for the customers you already serve.']
 ];
 
-var DIMS = {
-  rev: { name:'Recurring revenue',
-    good:'You already earn recurring revenue. AI analytics add another service your customers can see working every month, inside the plans you sell today.',
-    gap:'Most of your revenue starts again at zero after each install. Analytics, cloud video and managed services are sold as ongoing services, which gives you a reason to stay on site and a revenue line that renews.' },
-  diff: { name:'Winning on value',
-    good:'You already sell on value. AI gives you evidence to bring to every review: alerts, flagged exceptions and reports your customer can see.',
-    gap:'When the quote is cameras and labour, the lowest bid wins. Open with the problem your customer pays to solve, and the comparison stops being your price against someone else’s.' },
-  svc: { name:'Service model',
-    good:'You already look after systems after the install. That is the hardest part of a managed AI offer, and you have it.',
-    gap:'AI works best when someone looks after it. A defined AI offer plus remote health checks turns one-time projects into accounts you manage.' },
-  opp: { name:'Customer opportunity',
-    good:'Your customers are already asking for what AI does. Put a named AI offer in front of them before another integrator does.',
-    gap:'Your customers aren’t asking yet, which means the first integrator to show them a result sets the agenda. Start with the problem they mention most.' },
-  team: { name:'Team readiness',
-    good:'Your team can show results and answer security questions, so you can move quickly when a customer is ready.',
-    gap:'If only your engineers can show an AI result, every deal waits for them. Sales-ready demos and clear answers on cybersecurity and privacy shorten that wait. The i3 security self-assessment is one way to start those conversations.' }
-};
-
-var FITS = {
-  'Grocery': ['POS Integration and Exception Based Reporting (i3Ai Smart-ER)','flags exceptions in POS data and pairs each one with synchronized video from the camera covering that register. Add People Counting and Heat Mapping for staffing and checkout flow.'],
-  'Convenience and fuel': ['i3Ai Loitering Detection and i3Ai Alarms & Search','for activity at entrances, pumps and parking lots, and faster searches when something happens. Pair with Exception Based Reporting (i3Ai Smart-ER) at the register.'],
-  'Quick service restaurants': ['Velocity Drive-thru Timer','measures lane times so operators can see drive-thru speed across locations. Add Employee Engagement for service consistency.'],
-  'Specialty retail': ['Exception Based Reporting (i3Ai Smart-ER), People Counting and Heat Mapping','for loss prevention at the register and traffic patterns on the floor. Trajectory Anomaly flags unusual movement in the store.'],
-  'Thrift': ['CMS, i3Host and Alert Center','for centralized management across stores, with alerts in one place.'],
-  'Manufacturing': ['i3Ai Compliance and Safety Management','for safety and compliance on the floor. Add i3Ai Obstruction Detection for blocked doors and Slip, Trip, and Fall.'],
-  'Warehousing and distribution': ['License Plate Recognition, i3Ai Loitering Detection and Alert Center','for yards, gates and docks, with alerts from every site in one place. LPR use is regulated in some places.'],
-  'K-12 education': ['Smart Sensor Integration and Alert Center','for vape and environmental sensor alerts, with real-time alerts across a campus.'],
-  'Other commercial': ['A conversation with our channel team','i3’s commercial solutions focus on manufacturing, warehousing and distribution today. Tell us about your customers and we’ll be straight with you about fit.']
-};
-
-/* ONE adaptive readiness check. The first question asks who the integrator sells to (retail,
-   commercial or both) and the rest of the check is built from that answer:
-   - Retail: retail verticals + POS and shrink questions
-   - Commercial: commercial verticals + safety and multi-site questions
-   - Both: every vertical, a work-split question (unscored), one retail and one commercial
-     opportunity question. Still ten scored questions, so every result is out of 30.
-   survey.html?s=ai&seg=retail|commercial|both skips the first question. The landing page never
-   uses it (one CTA, the check asks); keep it for ads or emails aimed at one segment.
-   The old ?s=ai-retail and ?s=ai-commercial links still work. */
-var RETAIL_V = ['Grocery','Convenience and fuel','Quick service restaurants','Specialty retail','Thrift'];
-var COMMERCIAL_V = ['Manufacturing','Warehousing and distribution','K-12 education','Other commercial'];
-var Q_POS = scored('opp_pos','opp','Do you install or support POS systems for your retail customers?',[['Yes, POS is a core line for us',3],['For some customers',2],['We work alongside their POS provider',1],['No',0]]);
-var Q_SHRINK = scored('opp_shrink','opp','How often do retail customers ask you for help with shrink, refund abuse or discount abuse at the register?',OFTEN);
-var Q_SAFETY = scored('opp_safety','opp','How often do customers ask about workplace safety, such as blocked exits, slips and falls, or people in restricted areas?',OFTEN);
-var Q_SAFETY_BOTH = scored('opp_safety','opp','How often do commercial customers ask about workplace safety, such as blocked exits, slips and falls, or people in restricted areas?',OFTEN);
-var Q_MULTI = scored('opp_multi','opp','How many of your customers run more than one site?',[['Most of them',3],['About half',2],['A few',1],['None',0]]);
-
-var SEGS = {
-  retail: { key:'retail', label:'Retail', name:'Retail', who:'Retail integrators', cust:'retail customers',
-    vq:'Which retail customers do you serve most?', verticals:RETAIL_V, extra:[], middle:[Q_POS, Q_SHRINK],
-    title:'Is your business ready to sell AI to retail customers?' },
-  commercial: { key:'commercial', label:'Commercial', name:'Commercial', who:'Commercial integrators', cust:'commercial customers',
-    vq:'Which commercial customers do you serve most?', verticals:COMMERCIAL_V, extra:[], middle:[Q_SAFETY, Q_MULTI],
-    title:'Is your business ready to sell AI to commercial customers?' },
-  both: { key:'both', label:'Both', name:'Retail and commercial', who:'Retail and commercial integrators', cust:'retail and commercial customers',
-    vq:'Which customers do you serve most?', verticals:RETAIL_V.concat(COMMERCIAL_V),
-    extra:[{ id:'mix', type:'single', q:'How does your work split between retail and commercial customers?', opts:['Mostly retail','About even','Mostly commercial'] }],
-    middle:[Q_SHRINK, Q_SAFETY_BOTH],
-    title:'Is your business ready to sell AI to retail and commercial customers?' }
-};
-var SEG_Q = { q:'Who do you sell to?', help:'About 3 minutes. Pick the closest fit and the rest of the check adapts to your answer. At the end you’ll see your readiness level, your strongest areas and your biggest gaps.', opts:[
-  ['retail','Retail customers','Grocery, convenience and fuel, quick service restaurants, specialty retail, thrift'],
-  ['commercial','Commercial customers','Manufacturing, warehousing and distribution, K-12 education'],
-  ['both','Both retail and commercial','A mix of the two. You’ll get questions from each side.']
-] };
-/* questions in the check: segment question (unless preset) + verticals, sites, role + 10 scored + any extra */
-function qCount(seg, preset){ return (preset ? 0 : 1) + 3 + 10 + (seg ? seg.extra.length : 0); }
-
-var SURVEYS = {
-  'ai': { kind:'readiness' }
-};
-var ALIAS = { 'ai-retail':'retail', 'ai-commercial':'commercial', 'ai-both':'both' };
+var SURVEYS = { 'ai': { kind:'readiness' } };
 
 /* Security self-assessment: question bank from i3_Business_Security_Survey.docx, 2026 edition.
    Area names, risks and recommendations from the two i3 workbooks. */
@@ -315,38 +313,39 @@ var NOTICE = 'This resource is provided by i3 International for general educatio
 /* ---------- STATE ---------- */
 var params = new URLSearchParams(location.search);
 var key = (params.get('s') || '').toLowerCase();
-var PRESET = null;                                   // segment chosen before arriving (landing page buttons)
-if (ALIAS[key]) { PRESET = ALIAS[key]; key = 'ai'; }
-else if (key === 'ai' && SEGS[(params.get('seg') || '').toLowerCase()]) PRESET = params.get('seg').toLowerCase();
+/* old links: ?s=ai-retail, ?s=ai-commercial, ?s=ai-both and &seg= map to the new industry preset */
+var OLD = { 'ai-retail':'retail', 'ai-commercial':'commercial', 'ai-both':'' };
+var indKey = (params.get('ind') || '').toLowerCase();
+if (key in OLD) { indKey = indKey || OLD[key]; key = 'ai'; }
+var seg = (params.get('seg') || '').toLowerCase();
+if (!indKey && (seg === 'retail' || seg === 'commercial')) indKey = seg;
 var S = SURVEYS[key];
-var SEG = PRESET ? SEGS[PRESET] : null;              // current segment; set by the first question when not preset
 var app = document.getElementById('app');
-var steps = [], answers = {}, idx = 0, contact = null, sent = null;
-var introShown = false;                              // the readiness check opens on question 1 unless a segment was preset
+var steps = [], answers = {}, idx = 0, contact = null, sent = null, growthPlan = false, submitting = false;
+var presetInd = INDUSTRIES.filter(function(i){ return i[0] === indKey; })[0];
+if (presetInd) answers.industries = [presetInd[1]];
 
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function track(ev, data){ if (window.dataLayer) window.dataLayer.push(Object.assign({ event: ev }, data || {})); }
 function focusTop(){ app.focus({ preventScroll:true }); window.scrollTo({ top:0, behavior:'auto' }); }
 
-document.getElementById('notice').innerHTML = esc(NOTICE) + ' <a href="' + CONFIG.privacyUrl + '">Privacy policy</a>.';
+document.getElementById('notice').innerHTML = (S && S.kind === 'readiness')
+  ? 'The AI readiness score is a self-assessment for planning purposes, not a validated benchmark or a guarantee of results. <a href="' + CONFIG.privacyUrl + '">Privacy policy</a>.'
+  : esc(NOTICE) + ' <a href="' + CONFIG.privacyUrl + '">Privacy policy</a>.';
 
 if (!S) { renderPicker(); return; }
-document.title = (S.kind === 'readiness' ? (SEG ? SEG.title : 'Is your business ready to sell AI?') : S.title) + ' | i3 International';
-if (S.kind === 'readiness') loadGTM();
+document.title = (S.kind === 'readiness' ? 'Is your business AI ready for 2027?' : S.title) + ' | i3 International';
+if (S.kind === 'readiness') { window.dataLayer = window.dataLayer || []; loadGTM(); }
 begin();
 
-/* The readiness check skips its intro screen and opens on "Who do you sell to?" (user call,
-   Nov 27: fewer clicks between the landing page button and the first question). Links with
-   &seg= still show the intro, so the visitor can see and change the preset segment. */
+/* The readiness assessment opens straight on question 1 (no intro screen). */
 function begin(){
-  if (S.kind === 'readiness' && !PRESET) { introShown = false; SEG = null; start(); }
-  else renderIntro();
+  if (S.kind === 'readiness') start(); else renderIntro();
 }
 
 /* ---------- TAG MANAGER (readiness only) ---------- */
 function loadGTM(){
   if (!CONFIG.gtmId) return;
-  window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ 'gtm.start': Date.now(), event:'gtm.js' });
   var s = document.createElement('script'); s.async = true;
   s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(CONFIG.gtmId);
@@ -357,82 +356,42 @@ function loadGTM(){
 function renderPicker(){
   app.innerHTML = '<span class="eyebrow">Free tools for integrators</span><h1>Choose a check</h1>' +
     '<div class="opts">' +
-    pick('ai','AI readiness check for integrators','Retail, commercial or both: the questions adapt. About 3 minutes') +
-    pick('security-quick','Security self-assessment, quick check (Option A)','10 questions, answers stay in your browser') +
-    pick('security-full','Security self-assessment, full (Option B)','20 questions in two modules, answers stay in your browser') +
+    pick('ai','AI readiness assessment','8 questions, about 3 minutes, score out of 100') +
+    pick('security-quick','Security self-assessment, quick check','10 questions, answers stay in your browser') +
+    pick('security-full','Security self-assessment, full','20 questions in two modules, answers stay in your browser') +
     '</div>';
   function pick(k, t, d){ return '<a class="opt" style="text-decoration:none" href="?s=' + k + '"><span class="k" aria-hidden="true">&rarr;</span><span><b>' + t + '</b><br><span class="fine">' + d + '</span></span></a>'; }
 }
 
+/* intro screen: security checks only */
 function renderIntro(){
-  var h;
-  introShown = true;
-  if (S.kind === 'readiness') {
-    var n = SEG ? qCount(SEG, PRESET) : qCount(null, null) + '–' + (qCount(null, null) + 1);
-    var NUM = { 13:'Thirteen', 14:'Fourteen', 15:'Fifteen' };
-    h = '<span class="eyebrow">AI readiness check · ' + esc(SEG ? SEG.who : 'Integrators') + '</span>' +
-      '<h1>' + esc(SEG ? SEG.title : 'Is your business ready to sell AI?') + '</h1>' +
-      '<p class="lede">' + (SEG
-        ? esc((NUM[n] || n) + ' quick questions about how you sell, renew and support ' + SEG.cust + '. You’ll see your readiness level, your strongest areas, your biggest gaps, and where AI fits the customers you already serve.')
-        : esc('About 3 minutes. The first question asks whether you sell to retail customers, commercial customers or both, and the rest of the check adapts to your answer. You’ll see your readiness level, your strongest areas, your biggest gaps, and where AI fits the customers you already serve.')) + '</p>' +
-      '<div class="meta"><span>' + n + ' questions</span><span>About 3 minutes</span><span>Results on screen, plus a call to walk through them</span></div>' +
-      '<div class="row"><button class="btn" id="go">Start the check</button>' +
-      (PRESET ? '<button class="linkbtn" id="chg">Change who you sell to (now: ' + esc(SEG.name.toLowerCase()) + ')</button>' : '') + '</div>';
-    app.innerHTML = h;
-    document.getElementById('go').addEventListener('click', start);
-    var chg = document.getElementById('chg');
-    if (chg) chg.addEventListener('click', function(){ PRESET = null; SEG = null; answers = {}; renderIntro(); focusTop(); });
-    return;
+  var h = '<span class="eyebrow">' + S.eyebrow + '</span><h1>' + esc(S.title) + '</h1><p class="lede">' + esc(S.intro) + '</p>';
+  h += '<p class="lede" style="margin-top:12px;font-size:17px">' + esc(INTRO_SEC) + '</p>';
+  if (!S.ids) {
+    h += '<fieldset class="modules"><legend class="sr">Choose modules</legend>' +
+      '<label><input type="checkbox" name="mod" value="phys" checked><span><b>Physical security and safety</b><small>10 questions</small></span></label>' +
+      '<label><input type="checkbox" name="mod" value="cyber" checked><span><b>Cybersecurity and privacy</b><small>10 questions</small></span></label></fieldset>';
   } else {
-    h = '<span class="eyebrow">' + S.eyebrow + '</span><h1>' + esc(S.title) + '</h1><p class="lede">' + esc(S.intro) + '</p>';
-    h += '<p class="lede" style="margin-top:12px;font-size:16px">' + esc(INTRO_SEC) + '</p>';
-    if (!S.ids) {
-      h += '<fieldset class="modules"><legend class="sr">Choose modules</legend>' +
-        '<label><input type="checkbox" name="mod" value="phys" checked><span><b>Physical security and safety</b><small>10 questions</small></span></label>' +
-        '<label><input type="checkbox" name="mod" value="cyber" checked><span><b>Cybersecurity and privacy</b><small>10 questions</small></span></label></fieldset>';
-    } else {
-      h += '<div class="meta"><span>10 questions</span><span>About 4 minutes</span><span>Private summary, no score</span></div>';
-    }
-    h += '<label class="ack"><input type="checkbox" id="ack"><span>' + esc(ACK) + '</span></label>' +
-      '<div class="row"><button class="btn" id="go" disabled>Start the assessment</button></div>' +
-      '<p class="fine" style="margin-top:14px">Nothing you answer is sent to i3 or stored. Close the tab and it is gone.</p>';
+    h += '<div class="meta"><span>10 questions</span><span>About 4 minutes</span><span>Private summary, no score</span></div>';
   }
+  h += '<label class="ack"><input type="checkbox" id="ack"><span>' + esc(ACK) + '</span></label>' +
+    '<div class="row"><button class="btn" id="go" disabled>Start the assessment</button></div>' +
+    '<p class="fine" style="margin-top:14px">Nothing you answer is sent to i3 or stored. Close the tab and it is gone.</p>';
   app.innerHTML = h;
   var go = document.getElementById('go'), ack = document.getElementById('ack');
   function sync(){
     var modsOk = S.ids || app.querySelectorAll('input[name=mod]:checked').length > 0;
     go.disabled = !(ack.checked && modsOk);
   }
-  if (ack) { ack.addEventListener('change', sync); app.querySelectorAll('input[name=mod]').forEach(function(m){ m.addEventListener('change', sync); }); }
+  ack.addEventListener('change', sync); app.querySelectorAll('input[name=mod]').forEach(function(m){ m.addEventListener('change', sync); });
   go.addEventListener('click', start);
-}
-
-/* Build the readiness steps for the current segment. Before the segment is known, the only
-   step is the "who do you sell to?" question; answering it rebuilds the list behind it. */
-function buildReadinessSteps(){
-  steps = [];
-  if (!PRESET) steps.push({ t:'seg', p:{ id:'segment', q:SEG_Q.q } });
-  if (!SEG) return;
-  steps.push({ t:'multi', p:{ id:'verticals', q:SEG.vq, help:'Choose all that apply.', opts:SEG.verticals } });
-  SEG.extra.forEach(function(p){ steps.push({ t:p.type, p:p }); });
-  steps.push({ t:'single', p:{ id:'sites', q:'How many customer sites do you support today?', opts:SITES } });
-  steps.push({ t:'single', p:{ id:'role', q:'What’s your role?', opts:ROLES } });
-  SHARED_START.concat(SEG.middle, SHARED_END).forEach(function(q){ steps.push({ t:'scored', p:q }); });
-}
-function setSegment(k){
-  if (SEG && SEG.key === k) return;
-  SEG = SEGS[k];
-  delete answers.verticals; delete answers.mix;       // lists differ by segment
-  ['opp_pos','opp_shrink','opp_safety','opp_multi'].forEach(function(id){ delete answers[id]; });
-  buildReadinessSteps();
-  track('readiness_segment', { segment:SEG.label });
 }
 
 function start(){
   steps = [];
   if (S.kind === 'readiness') {
-    buildReadinessSteps();
-    track('readiness_start', { survey:key, segment: SEG ? SEG.label : 'not chosen yet' });
+    QUESTIONS.forEach(function(q){ steps.push({ t:q.type, p:q }); });
+    track('readiness_start', { preset_industry: presetInd ? presetInd[1] : '' });
   } else {
     var ids = S.ids;
     if (!ids) {
@@ -445,34 +404,30 @@ function start(){
 }
 
 function renderStep(){
-  var st = steps[idx], n = (S.kind === 'readiness' && !SEG) ? qCount(null, PRESET) : steps.length, pct = Math.round(idx / n * 100);
-  var h = '<h1 class="sr">' + esc(S.kind === 'readiness' ? 'AI readiness check for integrators' : S.title) + '</h1>' +
+  var st = steps[idx], n = steps.length, pct = Math.round(idx / n * 100);
+  var h = '<h1 class="sr">' + esc(S.kind === 'readiness' ? 'AI readiness assessment' : S.title) + '</h1>' +
     '<div class="prog"><span>Question ' + (idx + 1) + ' of ' + n + '</span><span>' + pct + '% done</span></div><div class="bar"><i style="width:' + pct + '%"></i></div>';
   var label, q, help = '', opts = '';
-  if (st.t === 'seg') {
-    label = 'AI readiness check'; q = SEG_Q.q; help = SEG_Q.help;
-    SEG_Q.opts.forEach(function(o, i){
-      opts += '<button type="button" class="opt" aria-pressed="' + !!(SEG && SEG.key === o[0]) + '" data-v="' + o[0] + '"><span class="k" aria-hidden="true">' + String.fromCharCode(65 + i) + '</span><span><b>' + esc(o[1]) + '</b><br><span class="fine">' + esc(o[2]) + '</span></span></button>';
-    });
-  } else if (st.t === 'sec') {
+  if (st.t === 'sec') {
     label = DOMAINS[st.p[1]] + ' · ' + st.p[2]; q = st.p[3];
     RESP.forEach(function(r, i){ opts += optBtn(r[0], r[1], i, answers[st.p[0]] === r[0]); });
   } else if (st.t === 'scored') {
-    label = DIMS[st.p.dim].name; q = st.p.q;
-    st.p.opts.forEach(function(o, i){ opts += optBtn(String(i), o[0], i, answers[st.p.id] === i); });
+    label = CATS[st.p.cat].name; q = st.p.q; help = SCALE_NOTE;
+    st.p.opts.forEach(function(o, i){ opts += optBtn(String(o[1]), o[0], i, answers[st.p.id] === o[1]); });
   } else if (st.t === 'single') {
-    label = 'About you'; q = st.p.q;
+    label = st.p.label; q = st.p.q;
     st.p.opts.forEach(function(o, i){ opts += optBtn(String(i), o, i, answers[st.p.id] === o); });
   } else {
-    label = 'About you'; q = st.p.q; help = st.p.help;
+    label = st.p.label; q = st.p.q; help = st.p.help;
     var sel = answers[st.p.id] || [];
-    st.p.opts.forEach(function(o, i){ opts += '<button type="button" class="opt multi" role="checkbox" aria-checked="' + (sel.indexOf(o) > -1) + '" data-v="' + esc(o) + '"><span class="k" aria-hidden="true">' + (sel.indexOf(o) > -1 ? '&#10003;' : '') + '</span>' + esc(o) + '</button>'; });
+    st.p.opts.forEach(function(o){ opts += '<button type="button" class="opt multi" role="checkbox" aria-checked="' + (sel.indexOf(o) > -1) + '" data-v="' + esc(o) + '"><span class="k" aria-hidden="true">' + (sel.indexOf(o) > -1 ? '&#10003;' : '') + '</span>' + esc(o) + '</button>'; });
   }
   h += '<p class="dom">' + esc(label) + '</p><h2 id="qh">' + esc(q) + '</h2>' + (help ? '<p class="qhelp">' + esc(help) + '</p>' : '') +
-    '<div class="opts" role="' + (st.t === 'multi' ? 'group' : 'group') + '" aria-labelledby="qh">' + opts + '</div><div class="row">';
-  if (st.t === 'multi') h += '<button class="btn" id="next"' + ((answers[st.p.id] || []).length ? '' : ' disabled') + '>Next</button>';
+    '<div class="opts" role="group" aria-labelledby="qh">' + opts + '</div><div class="row">';
+  if (st.t === 'multi') h += '<button class="btn" id="next">' + ((answers[st.p.id] || []).length ? 'Next' : 'Skip') + '</button>';
+  else if (S.kind === 'readiness') h += '<button class="linkbtn" id="skip">' + (answers[st.p.id] !== undefined ? 'Next' : 'Skip this question') + '</button>';
   if (idx > 0) h += '<button class="linkbtn" id="prev">Back</button>';
-  else if (introShown) h += '<button class="linkbtn" id="prev">Back to the start</button>';
+  else if (S.kind !== 'readiness') h += '<button class="linkbtn" id="prev">Back to the start</button>';
   h += '</div>';
   app.innerHTML = h;
 
@@ -484,12 +439,11 @@ function renderStep(){
         answers[st.p.id] = arr;
         var on = arr.indexOf(v) > -1;
         b.setAttribute('aria-checked', on); b.querySelector('.k').innerHTML = on ? '&#10003;' : '';
-        document.getElementById('next').disabled = !arr.length;
+        document.getElementById('next').textContent = arr.length ? 'Next' : 'Skip';
         return;
       }
       var v2 = b.getAttribute('data-v');
-      if (st.t === 'seg') { answers.segment = v2; setSegment(v2); }
-      else if (st.t === 'sec') answers[st.p[0]] = v2;
+      if (st.t === 'sec') answers[st.p[0]] = v2;
       else if (st.t === 'scored') answers[st.p.id] = +v2;
       else answers[st.p.id] = st.p.opts[+v2];
       app.querySelectorAll('.opt').forEach(function(o){ o.setAttribute('aria-pressed', o === b); });
@@ -497,8 +451,9 @@ function renderStep(){
     });
   });
   var nx = document.getElementById('next'); if (nx) nx.addEventListener('click', advance);
+  var sk = document.getElementById('skip'); if (sk) sk.addEventListener('click', advance);
   var pv = document.getElementById('prev');
-  if (pv) pv.addEventListener('click', function(){ if (idx > 0) { idx--; renderStep(); focusTop(); } else renderIntro(); });
+  if (pv) pv.addEventListener('click', function(){ if (idx > 0) { idx--; renderStep(); } else renderIntro(); });
   focusTop();
 }
 function optBtn(v, label, i, on){
@@ -506,52 +461,96 @@ function optBtn(v, label, i, on){
 }
 function advance(){
   if (idx < steps.length - 1) { idx++; renderStep(); return; }
-  if (S.kind === 'readiness') renderContact(); else renderSecurityResults();
+  if (S.kind !== 'readiness') { renderSecurityResults(); return; }
+  var r = computeReadiness();
+  if (r.total === null) { renderNeedAnswers(); return; }
+  if (contact) { submitAndShow(r); return; }          // revised answers: contact already known
+  renderContact();
 }
 
-/* ---------- READINESS: contact step ---------- */
+/* ---------- READINESS: scoring ---------- */
+function computeReadiness(){
+  var cats = {}, sum = 0, n = 0;
+  CAT_ORDER.forEach(function(k){
+    var q = QUESTIONS.filter(function(x){ return x.cat === k; })[0], a = answers[q.id];
+    cats[k] = (typeof a === 'number') ? Math.round(a / 4 * 100) : null;   // skipped = not scored, never zero
+    if (cats[k] !== null) { sum += cats[k]; n++; }
+  });
+  var total = n ? Math.round(sum / n) : null;
+  var lv = total === null ? null : LEVELS.filter(function(l){ return total >= l[0]; })[0];
+  return { cats:cats, total:total, answered:n, level: lv ? { name:lv[1], text:lv[2] } : null };
+}
+
+function renderNeedAnswers(){
+  app.innerHTML = '<p class="dom">Almost there</p><h2>Answer at least one scored question to see your score.</h2>' +
+    '<p class="lede" style="margin-top:10px">Questions 2 to 6 make up your score. Skipped questions are left out, not counted as zero.</p>' +
+    '<div class="row"><button class="btn" id="back2">Go to question 2</button></div>';
+  document.getElementById('back2').addEventListener('click', function(){ idx = 1; renderStep(); });
+  focusTop();
+}
+
+/* ---------- READINESS: contact step (before results, per the Nov 28 decision; see README) ---------- */
 function renderContact(){
   app.innerHTML = '<div class="prog"><span>Last step</span><span>100% done</span></div><div class="bar"><i style="width:100%"></i></div>' +
-    '<p class="dom">Your results are ready</p><h2>Where should we send your results?</h2>' +
-    '<p class="lede" style="font-size:16px;margin-top:8px">You’ll see them on the next screen. ' + esc(CONFIG.channelRep) + ' from i3’s channel team will follow up to walk you through them.</p>' +
+    '<p class="dom">Your score is ready</p><h2>Where should we send your results?</h2>' +
+    '<p class="lede" style="font-size:18px;margin-top:8px">Your score shows on the next screen.</p>' +
     '<form class="contact" id="cf" novalidate>' +
       '<div class="f2"><label class="fld">First name<input name="firstname" autocomplete="given-name" required></label>' +
       '<label class="fld">Work email<input name="email" type="email" autocomplete="email" required></label></div>' +
       '<div class="f2"><label class="fld">Company<input name="company" autocomplete="organization" required></label>' +
-      '<label class="fld">Phone (optional, for a call about your results)<input name="phone" type="tel" autocomplete="tel"></label></div>' +
+      '<label class="fld">Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label></div>' +
+      '<label class="optin"><input type="checkbox" name="plan"><span>Yes, I’d like a free personalized growth plan from ' + esc(CONFIG.channelRep) + ' on i3’s partner team.</span></label>' +
+      '<label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>' +
       '<p class="err" id="ferr" role="alert"></p>' +
-      '<div class="row" style="margin-top:0"><button class="btn" type="submit">Show my results</button><button class="linkbtn" type="button" id="prev">Back</button></div>' +
-      '<p class="fine">i3 International will use these details to send your results and follow up about them. See our <a href="' + CONFIG.privacyUrl + '">privacy policy</a>.</p>' +
+      '<div class="row" style="margin-top:0"><button class="btn" type="submit">Show my score</button><button class="linkbtn" type="button" id="prev">Back</button></div>' +
+      '<p class="fine">i3 International will use these details to send your results and, if you ask, to prepare your growth plan. We won’t add you to marketing emails without your consent. See our <a href="' + CONFIG.privacyUrl + '">privacy policy</a>.</p>' +
     '</form>';
   document.getElementById('prev').addEventListener('click', function(){ idx = steps.length - 1; renderStep(); });
   document.getElementById('cf').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target, err = document.getElementById('ferr');
+    if (f.website.value) return;                       // honeypot
     var d = { firstname:f.firstname.value.trim(), email:f.email.value.trim(), company:f.company.value.trim(), phone:f.phone.value.trim() };
     if (!d.firstname || !d.company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { err.textContent = 'Please add your first name, a valid work email and your company.'; return; }
-    contact = d;
-    var r = computeReadiness();
-    var fields = Object.assign({}, d, {
-      i3_integrator_segment: SEG.label,
-      i3_customer_verticals: (answers.verticals || []).join(';'),
-      i3_customer_sites: answers.sites || '',
-      i3_integrator_role: answers.role || '',
-      i3_ai_readiness_score: r.total,
-      i3_ai_readiness_level: r.level.name,
-      i3_ai_readiness_answers: answerText()
-    });
-    if (!fields.phone) delete fields.phone;
+    contact = d; growthPlan = f.plan.checked;
     f.querySelector('button[type=submit]').disabled = true;
-    submitHubSpot(fields).then(function(res){ sent = res; track('readiness_submit', { survey:key, segment:SEG.label, level:r.level.name, score:r.total }); renderReadinessResults(r); });
+    submitAndShow(computeReadiness());
   });
   focusTop();
+}
+
+function hubspotFields(r){
+  var f = Object.assign({}, contact, {
+    i3_integrator_industries: (answers.industries || []).join(';'),
+    i3_ai_readiness_score: r.total,
+    i3_ai_readiness_level: r.level.name,
+    i3_score_ai_adoption: r.cats.adoption === null ? '' : r.cats.adoption,
+    i3_score_recurring_revenue: r.cats.recurring === null ? '' : r.cats.recurring,
+    i3_score_lead_generation: r.cats.leads === null ? '' : r.cats.leads,
+    i3_score_sales_readiness: r.cats.sales === null ? '' : r.cats.sales,
+    i3_score_technical_readiness: r.cats.tech === null ? '' : r.cats.tech,
+    i3_growth_barrier: answers.barrier || '',
+    i3_support_interests: (answers.support || []).join(';'),
+    i3_growth_plan_request: growthPlan ? 'Yes' : 'No',
+    i3_ai_readiness_answers: answerText(r)
+  });
+  Object.keys(f).forEach(function(k){ if (f[k] === '') delete f[k]; });
+  return f;
+}
+function submitAndShow(r){
+  if (submitting) return; submitting = true;
+  submitHubSpot(hubspotFields(r)).then(function(res){
+    submitting = false; sent = res;
+    track('readiness_submit', { score:r.total, level:r.level.name, categories_answered:r.answered, growth_plan:growthPlan });
+    renderReadinessResults(r);
+  });
 }
 
 function submitHubSpot(fields){
   if (!CONFIG.hubspot.formGuid) return Promise.resolve({ prototype:true });
   var body = {
     fields: Object.keys(fields).map(function(k){ return { objectTypeId:'0-1', name:k, value:String(fields[k]) }; }),
-    context: { pageUri: location.href, pageName: document.title }
+    context: { pageUri: location.href, pageName: document.title }       // pageUri carries utm_* for attribution
   };
   var hutk = (document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/) || [])[1];
   if (hutk) body.context.hutk = hutk;
@@ -560,70 +559,75 @@ function submitHubSpot(fields){
   }).then(function(r){ return { ok:r.ok }; }).catch(function(){ return { ok:false }; });
 }
 
-function answerText(){
-  var lines = ['Who they sell to = ' + SEG.name + (PRESET ? ' (chosen on the landing page)' : '')];
-  steps.forEach(function(st){
-    var p = st.p, a = answers[p.id];
-    if (st.t === 'seg') return;
-    if (st.t === 'scored') lines.push(p.q + ' = ' + p.opts[a][0] + ' (' + p.opts[a][1] + '/3)');
-    else lines.push(p.q + ' = ' + (Array.isArray(a) ? a.join(', ') : a));
+function answerText(r){
+  var lines = [];
+  QUESTIONS.forEach(function(q){
+    var a = answers[q.id];
+    if (q.type === 'scored') {
+      var o = q.opts.filter(function(x){ return x[1] === a; })[0];
+      lines.push(q.q + ' = ' + (o ? o[0] + ' (' + a + '/4)' : 'Skipped'));
+    } else lines.push(q.q + ' = ' + (a === undefined || (Array.isArray(a) && !a.length) ? 'Skipped' : (Array.isArray(a) ? a.join(', ') : a)));
   });
+  lines.push('Overall = ' + r.total + '/100 from ' + r.answered + ' of 5 categories');
   return lines.join('\n');
 }
 
-function computeReadiness(){
-  var dims = {}, total = 0;
-  Object.keys(DIMS).forEach(function(k){ dims[k] = 0; });
-  steps.forEach(function(st){ if (st.t === 'scored') { var pts = st.p.opts[answers[st.p.id]][1]; dims[st.p.dim] += pts; total += pts; } });
-  var level = total >= 21 ? { name:'Ready to lead', text:'You have the pieces in place. The question now is which AI offer to put in front of your customers first.' }
-    : total >= 12 ? { name:'Building momentum', text:'You have real strengths and a few gaps. Closing them is how AI becomes a revenue line you can repeat across customers.' }
-    : { name:'Getting started', text:'AI is a big opening for your business. Start with one offer for the customers you already serve, and build from there.' };
-  return { dims:dims, total:total, level:level };
-}
-
+/* ---------- READINESS: results ---------- */
 function renderReadinessResults(r){
-  var order = Object.keys(r.dims).sort(function(a, b){ return r.dims[b] - r.dims[a]; });
-  var strengths = order.filter(function(k){ return r.dims[k] >= 4; }).slice(0, 2);
-  if (!strengths.length) strengths = [order[0]];
-  var gaps = order.slice().reverse().filter(function(k){ return r.dims[k] <= 3 && strengths.indexOf(k) < 0; }).slice(0, 2);
-  var oppName = SEG.key === 'both' ? 'Customer opportunity' : SEG.name + ' opportunity';
+  var weak = CAT_ORDER.filter(function(k){ return r.cats[k] !== null && r.cats[k] < 75; })
+    .sort(function(a, b){ return r.cats[a] - r.cats[b]; }).slice(0, 3);
+  var bc = BARRIER_CAT[answers.barrier];
+  if (bc && weak.indexOf(bc) < 0 && r.cats[bc] !== null) { if (weak.length >= 3) weak.pop(); weak.push(bc); }
 
-  var h = '<span class="eyebrow">Your results · ' + esc(SEG.who) + '</span>' +
+  var h = '<span class="eyebrow">Your AI readiness score</span>' +
     '<h1>' + esc(contact.firstname) + ', here’s where <span class="g">' + esc(contact.company) + '</span> stands.</h1>' +
     '<span class="level">' + r.level.name + '</span>' +
-    '<div class="score"><b>' + r.total + '</b><span>out of 30</span></div><p class="lede">' + r.level.text + '</p>' +
-    '<div class="dims" aria-label="Score by area">';
-  order.forEach(function(k){
-    var v = r.dims[k], w = Math.round(v / 6 * 100), nm = k === 'opp' ? oppName : DIMS[k].name;
-    h += '<div class="dim"><span>' + esc(nm) + '</span><span class="t"><i class="' + (v <= 2 ? 'lo' : '') + '" style="width:' + Math.max(w, 4) + '%"></i></span><em>' + v + '/6</em></div>';
+    '<div class="score"><b>' + r.total + '</b><span>out of 100</span></div><p class="lede">' + r.level.text + '</p>' +
+    (r.answered < 5 ? '<p class="fine" style="margin-top:8px">Based on the ' + r.answered + ' of 5 categories you answered. Skipped questions aren’t counted.</p>' : '') +
+    '<div class="dims" aria-label="Score by category">';
+  CAT_ORDER.forEach(function(k){
+    var v = r.cats[k];
+    h += '<div class="dim"><span>' + esc(CATS[k].name) + '</span><span class="t"><i class="' + (v !== null && v < 50 ? 'lo' : '') + '" style="width:' + (v === null ? 0 : Math.max(v, 4)) + '%"></i></span><em>' + (v === null ? 'Skipped' : v + '/100') + '</em></div>';
   });
-  h += '</div><div class="cols"><div class="box"><h3>Your strengths</h3>';
-  strengths.forEach(function(k){ h += '<h4>' + esc(k === 'opp' ? oppName : DIMS[k].name) + '</h4><p>' + esc(DIMS[k].good) + '</p>'; });
-  h += '</div><div class="box gap"><h3>Where to focus</h3>';
-  if (gaps.length) gaps.forEach(function(k){ h += '<h4>' + esc(k === 'opp' ? oppName : DIMS[k].name) + '</h4><p>' + esc(DIMS[k].gap) + '</p>'; });
-  else h += '<p>No major gaps. Your next step is choosing the first AI offer to package for your ' + esc(SEG.cust) + '.</p>';
-  h += '</div></div>';
-
-  var vs = answers.verticals || [];
-  if (vs.length) {
-    h += '<h2 style="margin-top:30px">Where AI fits the customers you already serve</h2><div class="fits">';
-    vs.forEach(function(v){ var f = FITS[v]; if (f) h += '<div class="fit"><b>' + esc(v) + ': ' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span></div>'; });
-    h += '</div>';
-  }
+  h += '</div><h2>Your next steps</h2><div class="recs">';
+  var recs = weak.map(function(k){ return RECS[k]; });
+  if (recs.length < 2) recs.push(LEAD_REC);
+  recs.forEach(function(x){
+    h += '<div class="rec"><h3>' + esc(x.t) + '</h3><p>' + esc(x.p) + '</p>' +
+      (x.dev ? '<p>Coming with Vision: ' + esc(x.dev) + ' <span class="status">In development</span></p>' : '') +
+      (x.link ? '<p><a href="' + x.link[0] + '">' + esc(x.link[1]) + '</a></p>' : '') + '</div>';
+  });
+  h += '</div>';
 
   var who = esc(CONFIG.channelRep);
-  h += '<div class="next"><h2>What happens next</h2>' +
-    (contact.phone ? '<p>' + who + ' from i3’s channel team will call you the next business morning to walk through these results and the AI offers that fit your ' + esc(SEG.cust) + '.</p>'
-                   : '<p>' + who + ' from i3’s channel team will email you the next business morning to set up a short call about these results.</p>') +
-    '<p>Want to talk sooner? Call <a href="tel:' + CONFIG.tel + '">' + CONFIG.phone + '</a>.</p>' +
-    '<div class="row"><a class="btn" href="index.html#contact">Get the integrator trend brief</a><button class="btn ghost" id="pr">Print or save my results</button></div>';
-  if (sent && sent.prototype) h += '<p class="proto">Prototype mode: the HubSpot form ID is not set, so these details were not sent anywhere.</p>';
-  else if (sent && !sent.ok) h += '<p class="proto">We couldn’t send your details just now. Please call <a href="tel:' + CONFIG.tel + '">' + CONFIG.phone + '</a> and we’ll walk you through your results.</p>';
-  h += '</div><div class="row"><button class="linkbtn" id="again">Start over</button></div>';
+  h += '<div class="next" id="nextbox">' + nextBox() + '</div>' +
+    '<div class="row"><button class="btn ghost" id="pr">Print or save my results</button><button class="linkbtn" id="edit">Change my answers</button><button class="linkbtn" id="again">Start over</button></div>';
   app.innerHTML = h;
+  bindNext();
   document.getElementById('pr').addEventListener('click', function(){ window.print(); });
-  document.getElementById('again').addEventListener('click', function(){ answers = {}; contact = null; begin(); });
+  document.getElementById('edit').addEventListener('click', function(){ idx = 0; renderStep(); });
+  document.getElementById('again').addEventListener('click', function(){ answers = {}; contact = null; growthPlan = false; begin(); });
   focusTop();
+
+  function nextBox(){
+    var b = '<h2>What happens next</h2>';
+    if (growthPlan) b += '<p>' + who + ' from i3’s partner team will be in touch to prepare your personalized growth plan.</p>';
+    else b += '<p>Want a personalized growth plan based on these results? ' + who + ' from i3’s partner team can walk you through it.</p><div class="row"><button class="btn" id="plan">Get my growth plan</button></div>';
+    b += '<p>Prefer to talk now? Call <a href="tel:' + CONFIG.tel + '">' + CONFIG.phone + '</a>.</p>';
+    if (sent && sent.prototype) b += '<p class="proto">Prototype mode: the HubSpot form ID is not set, so these details were not sent anywhere.</p>';
+    else if (sent && !sent.ok) b += '<p class="proto">We couldn’t send your details just now. Please call <a href="tel:' + CONFIG.tel + '">' + CONFIG.phone + '</a>.</p>';
+    return b;
+  }
+  function bindNext(){
+    var pb = document.getElementById('plan');
+    if (pb) pb.addEventListener('click', function(){
+      pb.disabled = true; growthPlan = true;
+      submitHubSpot(hubspotFields(r)).then(function(res){
+        sent = res; track('growth_plan_request', { score:r.total });
+        document.getElementById('nextbox').innerHTML = nextBox(); bindNext();
+      });
+    });
+  }
 }
 
 /* ---------- SECURITY: private results ---------- */

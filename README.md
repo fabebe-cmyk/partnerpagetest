@@ -1,193 +1,208 @@
-# i3 integrator landing page (prototype, Nov 27 2026)
+# i3 integrator landing page: 2027 growth redesign (Nov 28 2026)
 
-Landing page for security, POS, network and managed service integrators, built from the
-Nov 26 meeting: "Why should an integrator look at AI?", a commercial or retail split,
-an AI readiness survey that sends the lead to Andrew in HubSpot, and the security
-assessment as a tool integrators can use with their own customers. Look and feel follows
-the FMI APGR page (i3 brand kit rev. 20260214).
+This is the landing page for security, POS, network and managed service integrators. It was rebuilt
+from Andrew's brief, *Integrator landing page: 2027 growth strategy* (call with Andrew Ezechiels,
+Nov 27 2026). The page now sells business growth, not products. Its first action is the AI
+readiness assessment; talking to the partner team comes second.
+
+Look and feel follow the i3 brand kit (rev. 20260214).
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | The landing page: inline CSS and JS, plus GSAP 3.13 (with ScrollTrigger) and anime.js v4 from CDNs. Sections: hero (readiness check: retail, commercial or both, plus "talk to the channel team"), customer logo band, problem, revenue calculator with partner profitability, retail/commercial/both, Why i3 (differentiators, winning new business, growing accounts, partner support, ease of doing business), customer stories, security assessment, FAQ, and a four-field contact form that needs no assessment. Everything still works if the CDNs fail, and visitors who ask for reduced motion get the static page. |
-| `survey.html` | The adaptive AI readiness check and the two security checks in one page, picked with `?s=` (below). |
-| `brief.html` | The gated lead magnet: i3's integrator trend brief, written from SIA and Bloomberg sources. |
-| `assets/` | Logos, the 18 customer logos from the i3 homepage carousel (`assets/logos/customers/`), the rotating camera clip (from APGR), and the two assessment workbooks. |
+| `index.html` | The landing page. It uses inline CSS and JS with no libraries, so nothing loads from a CDN. |
+| `survey.html` | The AI readiness assessment and the two security self-assessments, chosen with `?s=` (see below). |
+| `brief.html` | The gated lead magnet: i3's integrator trend brief (SIA and Bloomberg sources). |
+| `assets/` | Logos, the 18 customer logos from the i3 homepage carousel, the hero camera clip, and the two assessment workbooks. |
 
-### The surveys
+## Page sequence (brief section 04)
+
+| # | Section | Anchor | Notes |
+|---|---|---|---|
+| 1 | Hero + AI readiness assessment | `#top` | "Is Your Business AI Ready for 2027?" plus the dominant "Discover Your AI Readiness Score" button. "Speak with our partner team" is secondary. The hero clip carries five illustrative alerts, one per industry. |
+| 2 | Recurring revenue calculator | `#revenue` | Sites × adoption rate × monthly revenue × 12 = annual **gross** recurring revenue, in USD. Defaults: 50 × 100% × $40 → $24,000 a year, $72,000 over three years. The formula is shown under the result. |
+| 3 | Business growth + Vision | `#growth` | A one-line "price decides" lead-in (the old problem section, shortened), then four benefit cards. Each card separates **Available now** from **In development** (Vision). |
+| 4 | Industries | `#industries` | Five tabs: Commercial, Banking, Retail, Education, Industrial. Each tab has its own applications, i3 solutions, approved logos and a readiness button that pre-ticks that industry. |
+| 5 | Integrator videos | `#integrators` | A gallery of four cards. These are "Interview coming soon" placeholders until the footage arrives (see Videos). |
+| 6 | End user videos + verified results | `#results` | A second four-card gallery, then the three published customer results and three quotes, merged here from the old Customers section. |
+| 7 | Why partner with i3 | `#partner` | Technology, People and Support. |
+| 8 | Secondary resources + FAQ | `#resources` | The security self-assessment (quick and full), both workbooks, the partner brochure, the trend brief, and a five-question FAQ accordion. |
+| 9 | Final assessment + consultation | `#contact` | The readiness button again, plus a four-field "Speak with our partner team" form that needs no assessment. |
+
+Other changes from the brief:
+- **Navigation:** four links (Revenue, Industries, Partners, Resources), the phone number, and the readiness button.
+- **Mobile:** on phones, a sticky readiness bar sits at the bottom of the screen. It hides while the hero or final button is visible, so it never covers either one.
+- **Typography:** body text is 19px on desktop and 17px on mobile, with headings and white space increased. Copy is cut to two or three sentences per section. Only legal fine print is under 16px.
+- **Motion:** GSAP and anime.js are gone. Sections fade in once, and the hero clip pauses off screen. Visitors who ask for reduced motion get no fades and no autoplay.
+- **Removed:** the scrolling logo band (logos now sit in the industry tabs as static grids, so no pause control is needed), the quote-card animation, the "three steps" list, and the SIA Megatrends callout. The SIA 77% stat stays in the growth lead-in, and the SSI ~40% stat stays next to the calculator.
+
+### Logos by industry
+
+| Tab | Logos |
+|---|---|
+| Retail, grocery and restaurants | Goodwill, Kroger, Whole Foods, ShopRite, Weis, Cosentino's, Vallarta, Five Below, Parkland, Minit Mart, Burger King, Popeyes, Wendy's, Tim Hortons, Bojangles |
+| Schools and education | York Region District School Board |
+| Industrial and logistics | Cascades |
+| Commercial and corporate | none yet, so the row is hidden |
+| Banking and financial services | none yet, so the row is hidden |
+
+The YMCA logo is **left out** until its segment is confirmed. To add logos, put the file in
+`assets/logos/customers/` and add it to `LOGOS` in the `index.html` script. The row appears by
+itself once the list isn't empty.
+
+### Videos
+
+Both galleries are built from `VIDEOS` in the `index.html` script. Each card shows an "Interview
+coming soon" placeholder until you give it a `src`:
+
+```js
+{ title:'Why they partner with i3', desc:'…', src:'assets/video/integrator-1.mp4',
+  poster:'assets/video/integrator-1.jpg', captions:'assets/video/integrator-1.vtt',
+  who:'Name, Company', length:'1:45' }
+```
+
+Captions (`.vtt`) are expected for every video. Use only approved footage, and never publish a
+placeholder testimonial as real customer evidence. **Before launch, swap or remove every "coming
+soon" card.**
+
+## The AI readiness assessment (`survey.html?s=ai`)
+
+It follows brief section 10: eight questions, about 3 minutes, opening straight on question 1.
+
+| # | Question | Scored? |
+|---|---|---|
+| 1 | Which industries do you serve? (multi: the five industries + Other) | no |
+| 2 | Are you actively selling AI solutions? | **AI solution adoption** (20%) |
+| 3 | What proportion of your revenue is recurring? | **Recurring revenue strategy** (20%) |
+| 4 | How consistently do you generate qualified leads? | **Lead generation capability** (20%) |
+| 5 | How prepared is your sales team to sell AI? | **Sales knowledge and training** (20%) |
+| 6 | How prepared is your technical team to deploy and support AI? | **Technical and service readiness** (20%) |
+| 7 | What is your biggest barrier to growth? | no |
+| 8 | Which areas of i3 support would be most valuable? (multi) | no |
+
+**Scoring:**
+- Each scored question uses the same 0 to 4 maturity scale.
+- Each category is normalized to 100 (answer ÷ 4 × 100), and the overall score is the average of the categories answered.
+- Every question can be skipped. Skipped categories are left out of the average, not counted as zero, and the results say how many of the five categories were answered. If all five are skipped, the assessment asks for at least one answer.
+
+Levels are 0–39 *Getting started*, 40–69 *Building momentum* and 70–100 *Ready to lead*.
+
+**Results:** the score out of 100, the five category bars, and two or three recommendations. The recommendations target the weakest categories (under 75), plus the category matching the stated barrier. Each one points to i3 support that exists today; Vision items are tagged *In development*. Visitors can print their results, change their answers (the contact form isn't shown again, and the updated scores are resubmitted) or start over.
+
+**Pre-ticked industry:** `survey.html?s=ai&ind=commercial|banking|retail|education|industrial`
+pre-ticks question 1, and the industry tabs use these links. Old `?s=ai-retail`,
+`?s=ai-commercial` and `&seg=` links still work.
+
+**Campaign attribution:** any `utm_*`, `src` or `qr` parameters on the landing page URL are
+copied onto every assessment link. They reach HubSpot through the form's `pageUri`, so a QR
+code like `…/index.html?utm_source=qr&utm_campaign=isc-2027` is attributed.
+
+### Decision for Andrew: contact details before results
+
+Per the Nov 28 decision, the assessment **asks for contact details (name, work email, company,
+optional phone) before showing the score**. This conflicts with two lines in Andrew's brief:
+"provide basic results without requiring contact information" and the checklist item "basic
+results require no contact details".
+
+A middle option, if he wants it: show the overall score with no form, and unlock the category
+scores and recommendations after the form. That's a small change in `advance()` and
+`renderReadinessResults()`.
+
+The contact step has an **optional** "personalized growth plan from Andrew" checkbox. Visitors
+who don't tick it can still request the plan from the results screen.
+
+## The security self-assessments
 
 | URL | Survey | Data |
 |---|---|---|
-| `survey.html?s=ai` | AI readiness check, adaptive. The first question asks retail, commercial or both; the rest is built from the answer (14 or 15 questions, scored out of 30) | Sent to HubSpot |
-| `survey.html?s=ai&seg=retail` (or `commercial`, `both`) | Same check with the first question already answered (13, 13 or 14 questions). The landing page does not use these: every button there goes to the plain check, which asks the question itself. Keep them for ads or emails aimed at one segment. The old `?s=ai-retail` and `?s=ai-commercial` links still work. | Sent to HubSpot |
-| `survey.html?s=security-quick` | Security self-assessment, **Option A**: 10 questions | Stays in the browser |
-| `survey.html?s=security-full` | Security self-assessment, **Option B**: 20 questions in two optional modules | Stays in the browser |
+| `survey.html?s=security-quick` | Option A: 10 questions | Stays in the browser |
+| `survey.html?s=security-full` | Option B: 20 questions in two modules | Stays in the browser |
 
-### How the adaptive readiness check works (channel team request)
+These are unchanged except for larger text. As the `i3_Business_Security_Survey.docx` brief requires:
+- answers never leave the browser
+- no tag manager loads
+- there's no percentage score
+- answers are never mixed with the AI readiness assessment
 
-The channel team asked for one check that covers integrators who sell to both retail and
-commercial customers. There is no intro screen: the landing page button opens the check on
-"Who do you sell to?", and the answer decides
-what comes next:
+Andrew's 2027 brief repeats this: "do not transfer private security assessment answers into HubSpot".
 
-| Answer | Customer list | Extra question | Customer opportunity questions (scored) |
-|---|---|---|---|
-| Retail | Grocery, c-store and fuel, QSR, specialty retail, thrift | none | POS systems; shrink and refund abuse requests |
-| Commercial | Manufacturing, warehousing and distribution, K-12, other commercial | none | Workplace safety requests; multi-site customers |
-| Both | All nine | How the work splits (mostly retail, about even, mostly commercial), unscored | One retail (shrink) and one commercial (safety) question |
+## HubSpot spec (sandbox first; nothing is connected yet)
 
-Every path has the same ten scored questions in five areas, so every result is out of 30
-and comparable. If the visitor goes back and changes their answer, the customer list and
-the opportunity questions reset. Results, the suggested i3 products and the HubSpot
-`i3_integrator_segment` value (Retail, Commercial or Both) follow the answer. The work
-split for "Both" goes into `i3_ai_readiness_answers`, so no new property is needed for it.
+Both forms run in **prototype mode** until a form GUID is set, so nothing is sent anywhere. Per
+the brief, Ray and Hing should test everything in a HubSpot sandbox before any production portal
+is connected.
 
-**Option A or Option B, for your boss to pick.** Both use the question bank, answer scale,
-risks and recommendations from his three documents.
-- **A (quick check):** 10 questions, about 4 minutes. Seven physical security and safety
-  questions plus three cybersecurity questions, so roughly a third is cyber and privacy, as
-  he asked in the meeting. P01, P03, P04, P05, P07, P09, P10, C02, C03, C04.
-- **B (full):** all 20 questions as two modules (physical security and safety;
-  cybersecurity and privacy). The user takes one or both. This is exactly the structure the
-  `i3_Business_Security_Survey.docx` brief describes.
+1. **AI readiness form** (`survey.html`, `CONFIG.hubspot.formGuid`). Standard fields: `firstname`,
+   `email`, `company`, `phone`. Custom contact properties:
 
-### Decision needed: the security survey brief conflicts with the meeting
+   | Property | Type | Values |
+   |---|---|---|
+   | `i3_integrator_industries` | multiple checkboxes | Commercial and corporate; Banking and financial services; Retail, grocery and restaurants; Schools and education; Industrial and logistics; Other |
+   | `i3_ai_readiness_score` | number | 0–100 (replaces the old 0–30 score) |
+   | `i3_ai_readiness_level` | dropdown | Getting started; Building momentum; Ready to lead |
+   | `i3_score_ai_adoption` | number | 0–100, blank if skipped |
+   | `i3_score_recurring_revenue` | number | 0–100, blank if skipped |
+   | `i3_score_lead_generation` | number | 0–100, blank if skipped |
+   | `i3_score_sales_readiness` | number | 0–100, blank if skipped |
+   | `i3_score_technical_readiness` | number | 0–100, blank if skipped |
+   | `i3_growth_barrier` | dropdown | Finding qualified leads; Sales team knowledge of AI; Technical skills and staffing; Building recurring revenue; Customer budgets; Time and resources; Something else |
+   | `i3_support_interests` | multiple checkboxes | Lead generation and campaigns; Sales training and coaching; Demonstrations and proofs of concept; Technical training; Recurring revenue packaging; Co-branded marketing |
+   | `i3_growth_plan_request` | dropdown | Yes; No |
+   | `i3_ai_readiness_answers` | multi-line text | every question and answer, for Andrew's call |
 
-The meeting plan was "connect the survey to HubSpot and give them a mark." The
-`i3_Business_Security_Survey.docx` brief says the opposite, and the build follows the brief:
+   The old `i3_integrator_segment`, `i3_customer_verticals`, `i3_customer_sites` and
+   `i3_integrator_role` properties are no longer sent.
+2. **Partner team form** (`index.html`, `CONFIG.hubspot.contactFormGuid`): `firstname`,
+   `email`, `company` and `i3_channel_request`. The request values are now: Talk to the partner
+   team; Request a demo; Become an i3 partner; Get the integrator trend brief.
+3. **Workflow (Ray, sandbox):** dedupe on email. Capture the industries and campaign source.
+   When `i3_growth_plan_request` = Yes or the request is a demo or partnership, assign the contact to
+   Andrew and create a follow-up task. Results and thank-you screens promise no timing, so add one
+   only once the workflow exists. Per the brief, send no automatic outreach without approved
+   consent and suppression rules. If legal wants a marketing opt-in, add `legalConsentOptions`
+   to the Forms API calls.
+4. **Spam:** both forms have a hidden honeypot field. Add HubSpot's own spam protection or a
+   server-side check before launch.
+5. **Tag manager:** `CONFIG.gtmId` is empty on both pages, and nothing loads until it's set and
+   approved. These events are pushed to `dataLayer`:
+   - `readiness_click`, with the placement (hero, nav, sticky, industry tab and so on)
+   - `contact_click`, `click_to_call`, `calculator_use`, `industry_select`, `video_play`, `contact_submit`
+   - `readiness_start`, `readiness_submit`, `growth_plan_request`
 
-- browser-only processing: no transmission, storage, tracking or CRM link for answers
-- a private summary of counts by response and area, **no percentage score**
-- downloads without requiring contact details
-- any contact form kept separate from the answers
+## Before launch (open decisions from the brief)
 
-So the security checks send nothing and load no tag manager, analytics or session replay
-(verified: zero third-party requests). The **AI readiness checks** are the lead capture:
-they ask about the integrator's business, not a site's vulnerabilities, so they collect
-contact details and go to HubSpot. If your boss wants security answers in HubSpot after
-all, that needs his sign-off plus privacy and legal review, because his own brief rules it out.
-
-## Nov 27 partner rework (boss's notes)
-
-The boss asked for the page to explain why integrators should choose i3, not only why they
-should sell AI. Each note and where it is answered:
-
-| Note | Where on the page |
-|---|---|
-| Why work with i3? | **Why i3** (`#partner`): six differentiators (35+ years, in-house patented AI, hardware agnostic, one platform, SOC 2 Type 2, selective network) |
-| Business growth | **Why i3**: "Win new business" and "Grow existing accounts" cards |
-| Partner profitability | **Revenue** (`#revenue`): the calculator plus "Make money beyond hardware and installation" |
-| Partner support | **Why i3**: "Partner support" card with sales, technical, training and business development |
-| Customer success | Logo band under the hero, plus **Customers** (`#customers`): three results and three quotes |
-| Ease of doing business | **Why i3**: "Easy to work with" card, and the three getting-started steps in `#contact` |
-| Partner engagement without an assessment | "Talk to us" in the nav, "Talk to the channel team" in the hero, Why i3 and FAQ, and the four-field form in `#contact` (demo, partner, call or trend brief) |
-
-To keep the length in check, the research band (SIA and Bloomberg numbers) moved into the
-trend brief, which is offered in the contact form, and two FAQs that repeated page content
-were cut. Desktop height went from about 9,400 px to about 10,750 px; mobile from about
-14,900 px to about 18,250 px.
-
-### Where the new claims come from (all checked on i3international.com, Nov 27 2026)
-
-- **Partner program:** i3international.com/partners/ and the Why_Partner_With_i3.pdf brochure:
-  annual recurring revenue model; co-branded marketing and certifications; dedicated sales
-  support; semi- or fully funded POCs; partner portal with sales tools, documentation and
-  demo kits; webinars, events and workshops; cross-selling and upselling through cloud
-  analytics and AI; Solution Integrator and Integrated Technology partner types.
-- **Support:** support.i3international.com/contact-us: technical support 1.877.877.7241,
-  Monday to Friday 8 AM to 8 PM ET, after-hours callback; online downloads, documentation
-  and training. i3 Concierge Services page: remote configuration, CMS health monitoring,
-  end-user training, daily server and camera monitoring, quarterly monitoring report,
-  dedicated project manager.
-- **Differentiators:** About page (family-run, 35+ years, hardware agnostic, in-house
-  patented AI, SOC 2 Type 2); footer (Toronto head office, Kennesaw GA office); homepage
-  (single locations to multi-site enterprises). Brochure: i3Host single sign-on.
-- **Customer logos:** the 18 logos in the i3 homepage carousel, downloaded as-is. No hardware
-  store logos are in that set.
-- **Customer stories:** regional c-store (June 2026, 3 to 45 stores, $33,500, cases built
-  with i3's AP analysts, who support larger accounts only); Goodwill of Central & Southern
-  Indiana (2021, low 70s to high 90s accuracy, integration partner ERC); The Kent Companies
-  (2020, one-site trial to 14 more Avis Lube stores and 75 other locations); quotes from
-  Fred Brewster (ZIPS), Rochelle Schamehorn (Mission Thrift) and Corey Freeman (Cosentino's).
-  All within the 10-year window and printed without dates.
-- **Not used:** the ASC integrator story with the City of El Paso has strong integrator
-  quotes about i3 support, but it is from 2015, outside the 10-year window. The XYZ Grocer
-  and Cosentino's 27-store stories are i3Ai Sentry (facial matching) results.
-- **Caution:** customer logos and names are fine on this page because i3 already publishes
-  them on its own site, but marketing has no permission to use them in **paid ad creative**.
-  If this page becomes an ad destination, keep the logos on the page and out of the ads.
-
-## Before launch
-
-1. **HubSpot forms (not created yet; needs your OK).** Create two forms in portal 43523281
-   and paste their GUIDs into the `CONFIG` blocks:
-   - *AI readiness form* (`survey.html`, `CONFIG.hubspot.formGuid`): firstname, email, company,
-     phone, plus the custom contact properties below.
-   - *Channel contact form* (`index.html`, `CONFIG.hubspot.contactFormGuid`): firstname, email,
-     company, i3_channel_request. It replaces the old trend brief form: picking "Get the
-     integrator trend brief" unlocks the brief, and the other three choices go to the channel team.
-   Both submit with the Forms API v3 and pass the `hubspotutk` cookie when present.
-   With an empty GUID the pages run in prototype mode and say so on screen.
-2. **Custom contact properties** used by the readiness form:
-   `i3_integrator_segment` (Commercial, Retail, Both), `i3_customer_verticals` (multiple
-   checkboxes: Grocery; Convenience and fuel; Quick service restaurants; Specialty retail;
-   Thrift; Manufacturing; Warehousing and distribution; K-12 education; Other commercial),
-   `i3_customer_sites` (1 to 25; 26 to 100; 101 to 500; More than 500), `i3_integrator_role`
-   (Owner or CEO; Sales leader; Product or technical leader; Account manager or salesperson;
-   Other), `i3_ai_readiness_score` (number, 0 to 30), `i3_ai_readiness_level` (Getting
-   started; Building momentum; Ready to lead), `i3_ai_readiness_answers` (multi-line text).
-   The contact form needs one more: `i3_channel_request` (Talk to the channel team; Request a
-   demo; Become an i3 partner; Get the integrator trend brief).
-3. **Workflow for Andrew.** On readiness-form submission: make sure Andrew owns the contact,
-   create a call task due 9 am the next business day, and send the "Andrew will call you in
-   the morning" email. The results screen already promises this, so the workflow must exist
-   before launch. Check whether Form Workflow 1795956151 (task to contact owner) covers part of it.
-   The contact form also needs routing: demo and partner requests to Andrew. Its thank-you
-   message says only that the channel team "will be in touch", so add a timing promise once
-   the workflow exists.
-4. **Tag manager.** Set `CONFIG.gtmId` (for example GTM-TVHPVRK) on both pages. Events pushed:
-   `click_to_call`, `readiness_click`, `contact_click`, `path_select`, `calculator_use`,
-   `contact_submit`, `readiness_start` (fires when the check opens, since there is no intro
-   screen), `readiness_segment` (the first answer), `readiness_submit`. The security
-   checks never load GTM, on purpose.
-5. **Canonical URL.** `index.html` uses `https://www.i3international.com/integrators/` as a placeholder.
-6. **Videos.** The two video slots in "Two ways in" are placeholders for the integrator and
-   end-user interviews. The FMI interview clips in the APGR repo are grocery and APGR-specific
-   and don't fit this audience.
-7. **Workbooks.** Both `.docx` files are marked "Draft for publication review". Per the
-   brief, content, security, privacy and legal owners approve them before release. The
-   `i3_Business_Security_Survey.docx` file itself is internal (it has team instructions) and
-   is not published.
-8. **Hosting.** Static files, no build step. Works on GitHub Pages or any static host, or
-   paste the pages into the i3 site (marketing edits front end only; ARD owns the back end).
+- [ ] Andrew: contact gate before results, or the teaser middle option (see above).
+- [ ] Elsa: about 4 integrator and 4 end-user interviews, with thumbnails, captions and permissions. Swap out every "coming soon" card.
+- [ ] Approved logos for **commercial** and **banking**; confirm which segment the **YMCA** logo belongs to.
+- [ ] Andrew, Ray and Hing: validate Vision before any wording changes from "In development".
+- [ ] Andrew: approve the five assessment questions, the answer scales and the level thresholds. Pilot with a few integrators to confirm the 3-minute claim.
+- [ ] Calculator currency (USD) and assumptions.
+- [ ] Ray and Hing: HubSpot sandbox tests for deduplication, attribution and task assignment.
+- [ ] Privacy notice, consent and spam review.
+- [ ] Final production URL (`index.html` uses `https://www.i3international.com/integrators/` as a placeholder canonical).
+- [ ] Workbooks: both `.docx` files are marked "Draft for publication review" and need content, security, privacy and legal sign-off.
+- [ ] Accessibility pass with a screen reader, plus a Lighthouse run on the production host.
 
 ## Claims and sources
 
-- i3 product names and scope come from `skills/i3-landing-page-builder/references/i3-solutions.md`.
-  Smart-ER is described only as POS exception detection paired with synchronized video.
-- Checked on i3international.com on Nov 27 2026: phone 1.866.840.0004, "over 35 years of
-  experience", "family-run business" (partners page), privacy and terms URLs, Partner
-  Program URLs. The homepage hero now reads "Integrated AI Video Solutions"; the
-  skill's tagline ("Affordable, Integrated AI Solutions.") is no longer on the homepage,
-  so the page uses no tagline.
-- No customer logos, testimonials or i3 performance numbers are used. Market numbers on
-  the page and in the brief come from SIA and Bloomberg pages, cited in the footnotes.
-- Research checked Nov 27 2026. securityindustry.org blocks automated fetches, so SIA pages
-  and PDFs were read from Wayback Machine snapshots. bloomberg.com returned 403: the
-  Bloomberg Intelligence $2.3T forecast is confirmed only through a secondary report of the
-  press release, so open that page in a browser before launch. Everything else was read on
-  the source page or Bloomberg's free PDFs. All findings are paraphrased.
-- SIA's current Megatrends report is the **2026 edition (10 trends, Dec 2025)**, not 12.
-  The 2027 edition is expected in mid-December 2026; update the trend list and the brief then.
-- The brief also cites three non-SIA, non-Bloomberg sources, labelled as such: SIA's
-  Sept to Oct 2026 index as reported by SecurityInfoWatch, Omdia via ICT Business, and
-  Security Sales &amp; Integration's 2023 recurring revenue survey.
+- **Partner program, support and differentiators:** checked on i3international.com on Nov 27 2026.
+  - partners page and the Why_Partner_With_i3.pdf brochure
+  - support.i3international.com contact page
+  - Concierge Services page
+  - About page
+- **Customer results and quotes:** i3's published success stories (c-store 3 → 45, Goodwill with ERC, The Kent Companies), all within the 10-year window and printed without dates. Customer logos and names are fine on the page because i3 already publishes them, but marketing has no permission to use them in **paid ad creative**.
+- **Market numbers:**
+  - SIA Security Market Index, May to June 2026 (77% negative impact)
+  - Security Sales & Integration's 2023 recurring revenue survey (~40% recurring)
+- **Vision:** described only as "in development". No features are promised as available, and no Vision internals appear on the page.
+- **Banking tab:** lists the brief's illustrative applications and existing i3 products (Loitering Detection, Alarms & Search, CMS and Alert Center). It doesn't claim banking customers or bank-specific products.
+- **Hero alerts:** illustrations, labelled as such.
 
 ## Run locally
 
 ```bash
-python -m http.server 8095 --directory i3-integrator-landing
+python -m http.server 8095
 ```
 
-Open http://localhost:8095/ (the `integrator-lp` preview in `.claude/launch.json` does the same).
+Run that from this folder, then open http://localhost:8095/.

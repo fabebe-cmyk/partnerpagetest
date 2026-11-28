@@ -4,436 +4,378 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!--
-  SEARCH-INTENT MAP (for ad groups and AEO prompt tracking). Buyer language, not product names.
-   1. ai video analytics for security integrators
-   2. how can a security integrator add recurring monthly revenue
-   3. video analytics partner program for integrators
-   4. how to stop competing on price as a security installer
-   5. ai security camera software for resellers
-   6. pos and video integration for retail dealers
-   7. loss prevention video analytics for retail integrators
-   8. ai video analytics for manufacturing and warehouse safety
-   9. security assessment checklist for customers
-  10. become a video surveillance dealer
-  11. video surveillance manufacturer partner program benefits
-  12. funded proof of concept for security integrators
+  2027 GROWTH REDESIGN (Andrew's brief "Integrator landing page: 2027 growth strategy", Nov 27 2026).
+  The page is about business growth, not product promotion. The first action is the AI readiness
+  assessment; talking to the partner team is secondary.
 
-  STRUCTURE (Nov 27 partner rework after the boss's notes; Lovable guide principles: one primary
-  CTA repeated top, middle, end; credibility next to the CTA; problem, then solution, then product;
-  sticky nav of 7 items or fewer that highlights the current section; forms of 4 fields or fewer):
-  hero (one "Take the AI readiness check" button; the check itself asks retail, commercial or
-  both, so the page never makes visitors choose first; plus "talk to the channel team") > customer
-  logo band (same set as the i3 homepage carousel) > problem (#why) > revenue calculator + partner
-  profitability (#revenue) > retail / commercial / both (#solutions) > why i3: differentiators, win
-  new business, grow accounts, partner support, ease of doing business (#partner) > customer
-  stories (#customers) > security assessment (#assessment) > FAQ (#faq) > direct contact form,
-  no assessment needed (#contact)
+  PAGE SEQUENCE (brief section 04):
+   1. Hero + AI readiness assessment (#top)
+   2. Recurring revenue calculator (#revenue)
+   3. Business growth and Vision partner enablement (#growth)
+   4. Industry selection + customer logos by segment (#industries)
+   5. Integrator success videos (#integrators)
+   6. End user success videos + verified results (#results)
+   7. Why partner with i3: technology, people and support (#partner)
+   8. Secondary resources: security assessment, workbooks, brochure, trend brief, FAQ (#resources)
+   9. Final readiness assessment + optional consultation (#contact)
 
-  The research band moved into the trend brief (offered in the #contact form) to keep the page length down.
+  VIDEOS: both galleries are built from the VIDEOS list in the script. Until a video has a `src`
+  it shows as a clearly marked "Interview coming soon" card. Add src, poster and captions (.vtt)
+  for each approved interview and the card becomes a player.
 
-  MOTION: GSAP 3.13 + ScrollTrigger (intro, reveals, scrubbed quote cards, parallax) and anime.js v4
-  (live alert feed, viewfinder draw, counters, calculator, partner list stagger). The logo band is a
-  CSS marquee that pauses on hover and off screen. Everything works without either library;
-  reduced-motion users get the static page and a wrapped logo grid.
+  LOGOS: each industry tab shows only approved logos for that segment. A tab with none hides the
+  logo row. Commercial and banking have none yet; YMCA is left out until its segment is confirmed.
+
+  MOTION: no animation libraries. Sections fade in once (CSS + IntersectionObserver); the hero
+  clip plays muted. Reduced-motion visitors get no fades and a paused clip.
+
+  SEARCH-INTENT MAP (for ad groups and AEO prompt tracking):
+   ai readiness assessment for security integrators / how can a security integrator add recurring
+   revenue / video analytics partner program for integrators / ai video analytics for banks, schools,
+   retail, manufacturing / funded proof of concept for security integrators
 -->
-<title>i3 Partner Program for Integrators: AI Video and Recurring Revenue | i3 International</title>
-<meta name="description" content="Grow your integration business with i3. AI video analytics, a recurring revenue model, funded proofs of concept and partner support. Take the 3-minute AI readiness check for retail, commercial or both, or talk to the channel team.">
+<title>Is Your Business AI Ready for 2027? | i3 Integrator Partner Program</title>
+<meta name="description" content="Turn physical AI into new customers, greater profitability and recurring revenue. Take i3's free 3-minute AI readiness assessment for security integrators.">
 <link rel="canonical" href="https://www.i3international.com/integrators/"><!-- PLACEHOLDER: set the real URL at launch -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="i3 for integrators: AI video your customers renew, and a partner that helps you grow">
-<meta property="og:description" content="Recurring revenue, funded proofs of concept and partner support. Take the 3-minute AI readiness check for retail, commercial or both.">
+<meta property="og:title" content="Is your business AI ready for 2027?">
+<meta property="og:description" content="Turn physical AI into new customers, greater profitability and recurring revenue. Free 3-minute assessment for integrators.">
 <meta property="og:url" content="https://www.i3international.com/integrators/">
 <meta property="og:image" content="assets/video/solutions-camera-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logos/site-icon-300x300.png">
 <link rel="preload" as="image" href="assets/video/solutions-camera-poster.jpg">
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"i3 International Inc.","url":"https://www.i3international.com/","telephone":"+1-866-840-0004","description":"AI video solutions for loss prevention, safety and operations.","address":[{"@type":"PostalAddress","streetAddress":"251 Bartley Drive, Unit 3","addressLocality":"Toronto","addressRegion":"ON","postalCode":"M4A 2N7","addressCountry":"CA"},{"@type":"PostalAddress","streetAddress":"4001 Cobb International Boulevard NW","addressLocality":"Kennesaw","addressRegion":"GA","postalCode":"30152","addressCountry":"US"}]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Why should a security integrator sell AI video analytics?","acceptedAnswer":{"@type":"Answer","text":"Cameras are easy to price-shop and results are not. AI turns video into alerts, flagged exceptions and reports your customer uses, which gives them a reason to keep paying for service and a reason to keep you."}},
-{"@type":"Question","name":"Why partner with i3 instead of another manufacturer?","acceptedAnswer":{"@type":"Answer","text":"i3 keeps its partner network selective and invests in the partners it has: semi- or fully funded proofs of concept, co-branded marketing, dedicated sales support, certifications and a recurring revenue model. Its AI is built in-house, its cloud platform is SOC 2 Type 2 compliant, and it has been building video solutions for over 35 years."}},
-{"@type":"Question","name":"What support do i3 partners get?","acceptedAnswer":{"@type":"Answer","text":"Dedicated sales support, a partner portal with sales tools, product documentation and demo kits, partner certifications and online training, technical support Monday to Friday 8 AM to 8 PM ET at 1.877.877.7241, and i3 Concierge Services for customers who want premium support."}},
-{"@type":"Question","name":"How can an integrator add recurring monthly revenue with video?","acceptedAnswer":{"@type":"Answer","text":"Sell what happens after the install: analytics, cloud video and managed services. i3 offers i3Ai Cloud, i3Host, i3 Concierge Services and the Smart Subscription Package."}},
-{"@type":"Question","name":"Will AI analytics work with my customer's existing cameras?","acceptedAnswer":{"@type":"Answer","text":"i3 builds its platform to be hardware agnostic, so many projects start from the infrastructure already on site. What works depends on the cameras and recorders installed, and the i3 channel team will confirm it."}},
-{"@type":"Question","name":"I sell to retail and commercial customers. Which readiness check do I take?","acceptedAnswer":{"@type":"Answer","text":"There is one check. It asks whether you sell to retail, commercial or both and builds the rest of the questions from your answer. If you do both, it asks how your work splits and mixes questions from each side."}},
-{"@type":"Question","name":"Do I have to take the readiness check to talk to someone?","acceptedAnswer":{"@type":"Answer","text":"No. Request a demo, apply to the Partner Program or ask for a call with the four-field form on the page, or call 1.866.840.0004."}},
-{"@type":"Question","name":"Is the security self-assessment a security audit, and are my answers sent to i3?","acceptedAnswer":{"@type":"Answer","text":"No to both. It is a voluntary, educational self-assessment that runs in your browser. Nothing you answer is sent to i3 or stored."}}
+{"@type":"Question","name":"What is the AI readiness assessment?","acceptedAnswer":{"@type":"Answer","text":"Eight short questions about your AI offer, recurring revenue, lead generation, sales team and technical team. You get a score out of 100, five category scores and practical next steps. It takes about 3 minutes."}},
+{"@type":"Question","name":"Why partner with i3 instead of another manufacturer?","acceptedAnswer":{"@type":"Answer","text":"i3 builds its AI in-house, works with existing infrastructure and runs a SOC 2 Type 2 compliant cloud platform. Partners get funded proofs of concept, co-branded marketing, dedicated sales support and a recurring revenue model."}},
+{"@type":"Question","name":"What is Vision?","acceptedAnswer":{"@type":"Answer","text":"Vision is i3's partner enablement initiative for lead generation and sales training. It is in development. The partner team will share access details once the pilot is complete."}},
+{"@type":"Question","name":"Will AI work with my customer's existing cameras?","acceptedAnswer":{"@type":"Answer","text":"Often, yes. i3 builds its platform to be hardware agnostic. The partner team confirms what works on each site."}},
+{"@type":"Question","name":"Is the security self-assessment sent to i3?","acceptedAnswer":{"@type":"Answer","text":"No. It runs in your browser and nothing you answer is sent to i3 or stored. It is educational, not an audit or rating."}}
 ]}
 </script>
 <style>
 :root{
   --blue:#00588F;--navy:#002447;--navy2:#001830;--pink:#DF1E71;--green:#00A661;--yellow:#FFC107;
-  --paper:#F4F7FA;--mist:#E6EEF5;--ink:#002447;--ink2:#3B5670;--ink3:#4E6479;--line:rgba(0,36,71,.14);
-  --muted:rgba(255,255,255,.80);--faint:rgba(255,255,255,.62);
+  --paper:#F4F7FA;--mist:#E6EEF5;--ink:#002447;--ink2:#334E68;--line:rgba(0,36,71,.14);
+  --muted:rgba(255,255,255,.86);--faint:rgba(255,255,255,.70);
   --sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
-  --r:22px;--pad:clamp(20px,5vw,64px);--max:1180px;--navh:68px;
-  --glass:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
+  --r:22px;--pad:clamp(16px,5vw,64px);--max:1180px;--navh:72px;
+  --glass:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
   --gborder:1px solid rgba(255,255,255,.2);
-  --shadow:0 18px 50px rgba(0,0,0,.30);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:var(--navh)}
-body{background:var(--navy);color:#fff;font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--navy);color:#fff;font:400 19px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video,svg{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.paper :focus-visible,.mist :focus-visible,.white :focus-visible{outline-color:var(--pink)}
 .skip{position:absolute;left:-999px;top:8px;background:var(--yellow);color:var(--navy);padding:10px 16px;border-radius:10px;font-weight:700;z-index:99}
 .skip:focus{left:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 .wrap{max-width:calc(var(--max) + var(--pad)*2);margin:0 auto;padding:0 var(--pad)}
-.band{padding:clamp(64px,9vw,116px) 0;position:relative}
+.band{padding:clamp(72px,10vw,128px) 0;position:relative}
 .dark{background:radial-gradient(90% 70% at 0% 0%,#00406A,transparent 60%),var(--navy)}
 .paper{background:var(--paper);color:var(--ink)}
 .mist{background:var(--mist);color:var(--ink)}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase}
-.eyebrow::before{content:"";width:22px;height:2px;background:var(--yellow)}
-.paper .eyebrow,.mist .eyebrow{color:var(--blue)}
-.paper .eyebrow::before,.mist .eyebrow::before{background:var(--pink)}
-h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.025em}
-h2{font-size:clamp(32px,4.6vw,56px);margin-top:14px;max-width:860px}
-h3{font-size:21px;letter-spacing:-.015em;line-height:1.2}
+.white{background:#fff;color:var(--ink)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 14px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.eyebrow::before{content:"";width:24px;height:2px;background:var(--yellow)}
+.paper .eyebrow,.mist .eyebrow,.white .eyebrow{color:var(--blue)}
+.paper .eyebrow::before,.mist .eyebrow::before,.white .eyebrow::before{background:var(--pink)}
+h1,h2,h3{font-weight:700;line-height:1.08;letter-spacing:-.025em}
+h2{font-size:clamp(34px,4.8vw,58px);margin-top:16px;max-width:880px}
+h3{font-size:24px;letter-spacing:-.015em;line-height:1.2}
 .hl{color:var(--yellow)}
-.paper .hl,.mist .hl{color:var(--blue)}
-.lede{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:620px;margin-top:16px}
-.paper .lede,.mist .lede{color:var(--ink2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px var(--sans);text-decoration:none;min-height:50px;padding:14px 26px;border-radius:999px;border:1px solid transparent;background:var(--yellow);color:var(--navy);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22);transition:background .2s;white-space:nowrap}
+.paper .hl,.mist .hl,.white .hl{color:var(--blue)}
+.lede{font-size:clamp(19px,1.7vw,22px);color:var(--muted);max-width:680px;margin-top:20px}
+.paper .lede,.mist .lede,.white .lede{color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 18px var(--sans);text-decoration:none;min-height:54px;padding:14px 28px;border-radius:999px;border:2px solid transparent;background:var(--yellow);color:var(--navy);cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:background .2s;text-align:center}
 .btn:hover{background:#FFD24D}
-.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.35);box-shadow:none}
-.btn.ghost:hover{background:rgba(255,255,255,.16)}
-.btn.navy{background:var(--navy);color:#fff}
-.btn.navy:hover{background:var(--blue)}
-.tel{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;min-height:44px}
-.tel:hover{text-decoration:underline}
-.src{font-size:12.5px;color:var(--faint);margin-top:10px}
-.paper .src,.mist .src{color:#566C82}
-.src a,sup a{color:inherit}
-sup{font-size:.65em;line-height:0}
-
-/* ---------- sticky nav ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--navh);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.nav.solid{background:rgba(0,24,48,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.12)}
-.navin{display:flex;align-items:center;justify-content:space-between;gap:18px;height:100%}
-.nav .logo img{height:32px;width:auto}
-.links{display:flex;gap:4px}
-.links a{position:relative;font-size:14.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
-.links a:hover{color:#fff;background:rgba(255,255,255,.07)}
-.links a.on{color:#fff}
-.links a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--yellow)}
-.navr{display:flex;align-items:center;gap:12px}
-.navr .btn{min-height:44px;padding:10px 18px;font-size:14.5px}
-.navr .tel{font-size:14px;color:var(--muted)}
-.menu{display:none;font:700 14px var(--sans);color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
-.mnav{position:fixed;top:var(--navh);left:0;right:0;z-index:59;background:rgba(0,24,48,.97);border-bottom:1px solid rgba(255,255,255,.12);padding:10px var(--pad) 20px}
-.mnav[hidden]{display:none}
-.mnav a{display:flex;align-items:center;min-height:48px;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08)}
-.mnav .btn{margin-top:14px;width:100%}
-
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:calc(var(--navh) + 36px) 0 64px;background:var(--navy);overflow:hidden;isolation:isolate}
-.hero .grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(70% 60% at 70% 45%,#000,transparent 75%);mask-image:radial-gradient(70% 60% at 70% 45%,#000,transparent 75%)}
-.blob{position:absolute;z-index:-2;border-radius:50%;filter:blur(80px);pointer-events:none}
-.blob.b1{width:52vw;height:52vw;left:-14vw;top:-12vw;background:radial-gradient(circle,#0A5C94,transparent 68%);opacity:.85}
-.blob.b2{width:40vw;height:40vw;right:-10vw;bottom:-14vw;background:radial-gradient(circle,#5A1238,transparent 68%);opacity:.8}
-.blob.b3{width:30vw;height:30vw;left:38vw;top:30vh;background:radial-gradient(circle,#00603B,transparent 70%);opacity:.35}
-.hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
-.hero h1{font-size:clamp(36px,4.4vw,64px);margin-top:16px}
-.hero h1 .hl{display:block}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
-.wi{display:inline-block}
-.hero .lede{font-size:clamp(18px,1.6vw,21px)}
-.hcta{margin-top:32px;max-width:560px;scroll-margin-top:calc(var(--navh) + 20px)}
-.btn.big{min-height:60px;padding:16px 32px;font-size:18px}
+.btn.big{min-height:66px;padding:18px 36px;font-size:21px}
 .btn .arr{display:inline-block;transition:transform .2s}
 .btn:hover .arr{transform:translateX(4px)}
-.hcta .snote{margin-top:14px;font-size:15px;line-height:1.5;color:var(--muted)}
-.hcta .after{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--faint)}
-.hcta .after a{color:var(--muted)}
-
-.visual{position:relative}
-.frame{position:relative;border-radius:28px;overflow:hidden;border:var(--gborder);box-shadow:var(--shadow);aspect-ratio:4/4.5;background:#0B2A44}
-.frame video{width:100%;height:100%;object-fit:cover;object-position:72% 40%}
-.frame .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,24,48,.15) 0%,rgba(0,24,48,0) 35%,rgba(0,24,48,.8) 100%)}
-.vf{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);overflow:visible}
-.vf path{fill:none;stroke:rgba(255,255,255,.85);stroke-width:2.5;stroke-linecap:round}
-.scan{position:absolute;left:18px;right:18px;top:0;height:70px;background:linear-gradient(180deg,rgba(255,193,7,0),rgba(255,193,7,.16));border-bottom:1.5px solid rgba(255,193,7,.75);pointer-events:none;opacity:0}
-.livetag{position:absolute;top:30px;left:32px;display:flex;align-items:center;gap:10px;font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;border-radius:8px;background:rgba(0,24,48,.7);border:1px solid rgba(255,255,255,.2)}
-.livetag i{width:8px;height:8px;border-radius:50%;background:var(--pink)}
-.livetag time{font-weight:600;letter-spacing:.06em;color:var(--muted)}
-.illus{position:absolute;right:30px;top:36px;font-size:11px;color:var(--faint)}
-.feed{position:absolute;left:-30px;bottom:30px;width:310px;display:flex;flex-direction:column;gap:10px;z-index:3}
-.chip{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(0,24,48,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13.5px;line-height:1.3}
-.chip b{display:block;font-size:14px}
-.chip span.d{color:var(--faint)}
-.chip .dot{width:10px;height:10px;border-radius:50%;flex:none}
-.chip em{margin-left:auto;align-self:flex-start;font:700 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--faint);padding:3px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.2);white-space:nowrap}
-
-/* customer logo band (same logos as the i3 homepage carousel) */
-.logos{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:30px 0 26px;overflow:hidden}
-.lhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px}
-.lhead h2{font-size:15px;line-height:1.4;letter-spacing:.01em;font-weight:700;color:var(--ink2);margin:0;max-width:520px}
-.facts{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--ink3)}
-.facts b{color:var(--ink)}
-.marq{margin-top:14px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.mrun{display:flex;width:max-content;animation:marq 70s linear infinite}
-.marq:hover .mrun,.marq.off .mrun{animation-play-state:paused}
-.mrun ul{display:flex;align-items:center;list-style:none;gap:clamp(14px,2.6vw,36px);padding-right:clamp(14px,2.6vw,36px)}
-.mrun img{width:112px;height:112px;object-fit:contain}
-@keyframes marq{to{transform:translateX(-50%)}}
-
-/* ---------- layout helpers ---------- */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
-.subs{display:grid;gap:18px;margin-top:26px}
-.sub{display:grid;grid-template-columns:44px 1fr;gap:14px}
-.sub .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,193,7,.14);color:var(--yellow)}
-.paper .sub .ic,.mist .sub .ic{background:#fff;color:var(--blue);border:1px solid var(--line)}
-.sub p{font-size:16px;color:var(--muted);margin-top:4px}
-.paper .sub p,.mist .sub p{color:var(--ink2)}
-.proof{margin-top:26px;padding:18px 20px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);border-radius:14px}
-.proof b{color:var(--yellow)}
-.paper .proof,.mist .proof{background:#fff;border-color:var(--line)}
-.paper .proof b,.mist .proof b{color:var(--blue)}
-.proof b{font-size:clamp(28px,3vw,40px);letter-spacing:-.02em;display:block;line-height:1.1}
-.proof p{font-size:15px;margin-top:6px}
-
-/* problem: quote cards */
-.quotes{position:relative;height:450px}
-.qc{position:absolute;width:62%;padding:20px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.08)}
-.qc h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
-.qc ul{list-style:none;margin-top:12px;display:grid;gap:8px;font-size:15px}
-.qc li{display:flex;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
-.qc li span:last-child{color:#566C82}
-.qc .foot{margin-top:12px;font-weight:700;font-size:14px;color:#566C82}
-.qc.a{left:0;top:0}.qc.b{left:6%;top:30px}.qc.c{left:12%;top:60px}
-.qc.you{right:0;bottom:0;width:66%;background:var(--navy);color:#fff;border:2px solid var(--yellow);box-shadow:0 24px 50px rgba(0,0,0,.28)}
-.qc.you h4{color:var(--yellow)}
-.qc.you li{border-bottom-color:rgba(255,255,255,.18)}
-.qc.you li span:last-child{color:var(--yellow)}
-.qc.you .foot{color:#fff}
-
-/* revenue calculator */
-#revenue .split{align-items:start}
-.calc{position:relative;padding:clamp(22px,3vw,32px);border-radius:26px;background:var(--glass);border:var(--gborder);box-shadow:var(--shadow)}
-.calc .tag{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
-.calc h3{font-size:clamp(22px,2.2vw,28px);margin-top:8px}
-.ctrl{display:grid;gap:8px;margin-top:20px}
-.ctrl .lab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:var(--muted)}
-.ctrl output{font:700 20px var(--sans);color:#fff}
-.ctrl small{font-size:12.5px;color:var(--faint)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--yellow) var(--p,20%),rgba(255,255,255,.15) var(--p,20%))}
-input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:rgba(255,255,255,.15)}
-input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:var(--yellow)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:4px solid var(--yellow);box-shadow:0 2px 8px rgba(0,0,0,.35)}
-input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--yellow)}
-.out{margin-top:22px;padding:20px;border-radius:18px;background:rgba(0,24,48,.55);border:1px solid rgba(255,255,255,.14)}
-.out span{font-size:14px;color:var(--muted)}
-.out .big{display:block;font-size:clamp(44px,5.4vw,68px);font-weight:800;letter-spacing:-.035em;line-height:1;margin-top:6px;color:var(--yellow);font-variant-numeric:tabular-nums}
-.out .three{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
-.out .three b{color:#fff;font-variant-numeric:tabular-nums}
-.months{margin-top:20px;display:grid;gap:10px}
-.mrow{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;font-size:13.5px;color:var(--muted)}
-.mtrack{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:30px}
-.mtrack i{border-radius:5px;background:rgba(255,255,255,.08);transform-origin:bottom}
-.mtrack i.on{background:var(--yellow)}
-.mtrack i.inst{background:#fff}
-.mkey{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--faint);margin-top:4px}
-.mkey span{display:inline-flex;align-items:center;gap:6px}
-.mkey i{width:11px;height:11px;border-radius:3px;display:inline-block}
-.peer{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
-.peer b{font-size:clamp(34px,3.4vw,44px);letter-spacing:-.03em;line-height:1;color:#fff}
-.peer p{font-size:14.5px;color:var(--muted)}
-.cap{font-size:12.5px;color:var(--faint);margin-top:14px}
-
-/* solutions tabs */
-.tabs{display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:#fff;border:1px solid var(--line);margin-top:26px}
-.tab{font:700 16px var(--sans);border:0;background:transparent;color:var(--ink2);padding:12px 24px;border-radius:999px;cursor:pointer;min-height:48px;transition:background .25s,color .25s}
-.tab[aria-selected="true"]{background:var(--navy);color:#fff}
-.panel{margin-top:28px}
-.panel[hidden]{display:none}
-.pgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,48px);align-items:start}
-.pcards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.pc{padding:20px;border-radius:18px;background:#fff;border:1px solid var(--line);transition:border-color .2s}
-.pc:hover{border-color:var(--blue)}
-.pc .who{font:700 11.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
-.pc h3{font-size:18px;margin-top:8px}
-.pc p{font-size:15px;color:var(--ink2);margin-top:6px}
-.ptag{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.ptag span{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
-.vid{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:var(--navy);color:#fff;display:grid;place-items:center;text-align:center;padding:24px}
-.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;filter:grayscale(.4)}
-.vid div{position:relative}
-.vid .play{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.6)}
-.vid b{display:block;font-size:17px}
-.vid span{font-size:13.5px;color:var(--faint)}
-.pcta{margin-top:18px;padding:20px;border-radius:18px;background:var(--navy);color:#fff}
-.pcta p{color:var(--muted);font-size:15px;margin:6px 0 14px}
-.ph3{font-size:clamp(24px,2.6vw,32px)}
-.pnote{margin-top:14px;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid var(--line);font-size:15px;color:var(--ink2)}
-.pnote b{color:var(--ink)}
-
-/* why i3 */
-#partner .phead{align-items:start}
-.diffs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.diff{padding:18px;border-radius:18px;background:var(--glass);border:var(--gborder)}
-.diff b{display:block;font-size:clamp(20px,1.9vw,25px);letter-spacing:-.02em;line-height:1.1;color:var(--yellow)}
-.diff span{display:block;font-size:14.5px;line-height:1.45;color:var(--muted);margin-top:6px}
-.pillars{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(36px,5vw,56px)}
-.pill{padding:clamp(22px,2.6vw,30px);border-radius:var(--r);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);scroll-margin-top:calc(var(--navh) + 20px)}
-.phd{display:flex;align-items:center;gap:14px}
-.phd .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(255,193,7,.14);color:var(--yellow);flex:none}
-.pill h3{font-size:22px}
-.pill .pl{color:var(--muted);font-size:15.5px;margin-top:12px}
-.pill ul{list-style:none;display:grid;gap:12px;margin-top:16px}
-.pill li{position:relative;padding-left:22px;font-size:15px;line-height:1.5;color:var(--muted)}
-.pill li::before{content:"";position:absolute;left:1px;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--yellow);transform:rotate(45deg)}
-.pill li b{color:#fff}
-.pill li a{color:#fff}
-.pcta2{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:30px}
-.tlink{font-weight:700;font-size:15px;color:var(--muted);min-height:44px;display:inline-flex;align-items:center}
+.paper .btn,.mist .btn,.white .btn{box-shadow:0 8px 20px rgba(0,36,71,.18)}
+.tlink{font-weight:700;font-size:18px;color:var(--muted);min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .tlink:hover{color:#fff}
-.tlink.onlight{color:var(--blue)}
-.tlink.onlight:hover{color:var(--navy)}
+.paper .tlink,.mist .tlink,.white .tlink{color:var(--blue)}
+.paper .tlink:hover,.mist .tlink:hover,.white .tlink:hover{color:var(--navy)}
+.tel{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;min-height:44px}
+.tel:hover{text-decoration:underline}
+.src{font-size:15px;color:var(--faint);margin-top:12px}
+.paper .src,.mist .src,.white .src{color:#4E6479}
+.src a,sup a{color:inherit}
+sup{font-size:.65em;line-height:0}
+.status{display:inline-flex;align-items:center;gap:6px;font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.status.now{background:rgba(0,166,97,.14);color:#007A48;border:1px solid rgba(0,166,97,.5)}
+.status.dev{background:rgba(223,30,113,.1);color:#B0155A;border:1px solid rgba(223,30,113,.45)}
+.status.soon{background:rgba(255,193,7,.18);color:#FFE08A;border:1px solid rgba(255,193,7,.6)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:34px}
 
-/* customer success */
-.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.story{display:flex;flex-direction:column;padding:26px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
-.story .big{font-size:clamp(40px,4.2vw,56px);font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--navh);background:rgba(0,24,48,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.12)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:18px;height:100%}
+.nav .logo img{height:34px;width:auto}
+.links{display:flex;gap:6px}
+.links a{position:relative;font-size:17px;font-weight:600;color:var(--muted);text-decoration:none;padding:10px 14px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.links a.on{color:#fff}
+.links a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:var(--yellow)}
+.navr{display:flex;align-items:center;gap:16px}
+.navr .btn{min-height:48px;padding:10px 22px;font-size:17px}
+.navr .tel{font-size:16px;color:var(--muted)}
+.menu{display:none;font:700 16px var(--sans);color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);border-radius:999px;min-height:48px;padding:0 18px;cursor:pointer}
+.mnav{position:fixed;top:var(--navh);left:0;right:0;z-index:59;background:rgba(0,24,48,.98);border-bottom:1px solid rgba(255,255,255,.12);padding:10px var(--pad) 22px}
+.mnav[hidden]{display:none}
+.mnav a{display:flex;align-items:center;min-height:52px;font-size:18px;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08)}
+.mnav .btn{margin-top:16px;width:100%;border-bottom:0}
+.mnav .sec{display:flex;justify-content:center;border:0;color:var(--muted)}
+
+/* ---------- 1. hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:calc(var(--navh) + 40px) 0 72px;background:radial-gradient(80% 70% at 0% 0%,#0A4F80,transparent 60%),radial-gradient(60% 60% at 100% 100%,#4A1030,transparent 60%),var(--navy);overflow:hidden}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero .eyebrow{font-size:14px}
+.hero h1{font-size:clamp(42px,5.6vw,76px);margin-top:20px;line-height:1.02}
+.hero h1 .hl{display:block}
+.hero .lede{font-size:clamp(20px,1.9vw,25px);color:#fff;max-width:600px}
+.hcta{margin-top:36px;scroll-margin-top:calc(var(--navh) + 20px)}
+.hcta .snote{margin-top:14px;font-size:17px;color:var(--muted)}
+.hcta .sec{margin-top:18px;font-size:18px;color:var(--faint)}
+.hcta .sec a{color:#fff;font-weight:700}
+.visual{position:relative}
+.frame{position:relative;border-radius:28px;overflow:hidden;border:var(--gborder);box-shadow:0 18px 50px rgba(0,0,0,.3);aspect-ratio:4/4.6;background:#0B2A44}
+.frame video{width:100%;height:100%;object-fit:cover;object-position:72% 40%}
+.frame .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,24,48,.1) 0%,rgba(0,24,48,0) 30%,rgba(0,24,48,.85) 100%)}
+.illus{position:absolute;right:18px;top:18px;font-size:13px;color:var(--muted);background:rgba(0,24,48,.7);padding:5px 10px;border-radius:8px}
+.feed{position:absolute;left:16px;right:16px;bottom:16px;display:grid;gap:8px}
+.chip{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(0,24,48,.88);border:1px solid rgba(255,255,255,.2);font-size:15px;line-height:1.3}
+.chip b{display:block;font-size:16px}
+.chip span.d{display:none}
+.chip .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.chip em{margin-left:auto;align-self:flex-start;font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--muted);padding:3px 7px;border-radius:5px;border:1px solid rgba(255,255,255,.25);white-space:nowrap}
+
+/* ---------- 2. revenue calculator ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,84px);align-items:center}
+#revenue .split{align-items:start}
+.calc{padding:clamp(22px,3vw,36px);border-radius:26px;background:var(--glass);border:var(--gborder)}
+.calc h3{font-size:clamp(24px,2.3vw,30px)}
+.ctrl{display:grid;gap:6px;margin-top:22px}
+.ctrl .lab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:18px;color:var(--muted)}
+.ctrl output{font:700 22px var(--sans);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctrl small{font-size:15px;color:var(--faint)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--yellow) var(--p,20%),rgba(255,255,255,.18) var(--p,20%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:rgba(255,255,255,.18)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:var(--yellow)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:4px solid var(--yellow);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--yellow)}
+.out{margin-top:24px;padding:22px;border-radius:18px;background:rgba(0,24,48,.6);border:1px solid rgba(255,255,255,.16)}
+.out span{font-size:17px;color:var(--muted)}
+.out .big{display:block;font-size:clamp(46px,5.6vw,72px);font-weight:800;letter-spacing:-.035em;line-height:1;margin-top:8px;color:var(--yellow);font-variant-numeric:tabular-nums}
+.out .three{display:block;margin-top:10px}
+.out .three b{color:#fff;font-variant-numeric:tabular-nums}
+.formula{font-size:15px;color:var(--faint);margin-top:12px}
+.cap{font-size:15px;color:var(--faint);margin-top:14px}
+.ticks{list-style:none;display:grid;gap:14px;margin-top:26px}
+.ticks li{position:relative;padding-left:32px;color:var(--muted)}
+.ticks li::before{content:"";position:absolute;left:2px;top:.45em;width:14px;height:8px;border-left:3px solid var(--yellow);border-bottom:3px solid var(--yellow);transform:rotate(-45deg)}
+.ticks b{color:#fff}
+.paper .ticks li,.mist .ticks li,.white .ticks li{color:var(--ink2)}
+.paper .ticks li::before,.mist .ticks li::before,.white .ticks li::before{border-color:var(--blue)}
+.paper .ticks b,.mist .ticks b,.white .ticks b{color:var(--ink)}
+.peer{display:flex;gap:18px;align-items:center;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16)}
+.peer b{font-size:clamp(38px,3.6vw,48px);letter-spacing:-.03em;line-height:1;color:var(--yellow);flex:none}
+.peer p{font-size:17px;color:var(--muted)}
+
+/* ---------- 3. growth + Vision ---------- */
+.lead-in{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);align-items:center;padding:26px clamp(20px,3vw,34px);border-radius:var(--r);background:#fff;border:1px solid var(--line);margin-bottom:clamp(48px,7vw,80px)}
+.lead-in b.big{font-size:clamp(48px,5vw,68px);font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--pink)}
+.lead-in h3{font-size:clamp(22px,2.2vw,28px)}
+.lead-in p{color:var(--ink2);margin-top:8px}
+.bcards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+.bcard{padding:clamp(22px,2.6vw,32px);border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.bhd{display:flex;align-items:center;gap:14px}
+.bhd .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--mist);color:var(--blue);flex:none}
+.bcard > p{color:var(--ink2);margin-top:14px}
+.bcard dl{display:grid;gap:12px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.bcard dl div{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.bcard dd{font-size:17px;color:var(--ink2);line-height:1.5}
+.vnote{margin-top:22px;padding:20px 24px;border-radius:18px;background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.vnote p{color:var(--muted);flex:1 1 420px}
+.vnote b{color:#fff}
+
+/* ---------- 4. industries ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.tab{font:700 17px var(--sans);border:2px solid var(--line);background:#fff;color:var(--ink2);padding:12px 20px;border-radius:999px;cursor:pointer;min-height:52px;transition:background .2s,color .2s,border-color .2s}
+.tab:hover{border-color:var(--blue);color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.panel{margin-top:34px}
+.panel[hidden]{display:none}
+.pgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,4vw,56px);align-items:start}
+.ph3{font-size:clamp(26px,2.8vw,36px)}
+.apps{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;list-style:none}
+.apps li{font-size:16px;font-weight:600;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.pc{padding:22px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.pc h4{font-size:19px;line-height:1.25}
+.pc p{font-size:17px;color:var(--ink2);margin-top:8px;line-height:1.5}
+.side{display:grid;gap:16px}
+.logos{padding:22px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.logos h4{font:700 14px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#4E6479}
+.logos ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px 14px;margin-top:14px;align-items:center}
+.logos img{width:88px;height:88px;object-fit:contain;margin:0 auto}
+.pcta{padding:24px;border-radius:18px;background:var(--navy);color:#fff}
+.pcta b{font-size:22px;display:block;line-height:1.25}
+.pcta p{color:var(--muted);font-size:17px;margin:8px 0 18px}
+.pnote{font-size:17px;color:var(--ink2);padding:18px 20px;border-radius:18px;background:#fff;border:1px dashed var(--line)}
+
+/* ---------- 5 + 6. video galleries ---------- */
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.vcard{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.white .vcard,.paper .vcard{background:#fff;border-color:var(--line)}
+.vthumb{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#0A4F80,#002447);display:grid;place-items:center;overflow:hidden}
+.vthumb img,.vthumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vthumb .ph{position:relative;display:grid;justify-items:center;gap:10px;color:#fff;text-align:center;padding:12px}
+.vthumb .play{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.7)}
+.vthumb .status{position:absolute;left:12px;top:12px}
+.vbody{padding:18px 20px 22px}
+.vbody h3{font-size:20px;line-height:1.25}
+.vbody p{font-size:17px;color:var(--muted);margin-top:8px;line-height:1.5}
+.white .vbody p,.paper .vbody p{color:var(--ink2)}
+.vbody small{display:block;font-size:15px;color:var(--faint);margin-top:10px}
+.white .vbody small,.paper .vbody small{color:#4E6479}
+.gnote{margin-top:18px;font-size:16px;color:var(--faint)}
+.white .gnote,.paper .gnote{color:#4E6479}
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.story{display:flex;flex-direction:column;padding:26px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line)}
+.story .big{font-size:clamp(42px,4.2vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
 .story .big i{font-style:normal;font-weight:700;color:var(--pink)}
-.story .unit{font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-top:10px}
-.story .who{font-size:18px;margin-top:18px}
-.story p{font-size:15px;color:var(--ink2);margin-top:8px}
-.story .note{font-size:13px;color:#566C82}
-.story .more{margin-top:auto;padding-top:14px;color:var(--blue);font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.story .unit{font:700 14px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-top:10px}
+.story h4{font-size:20px;margin-top:18px;line-height:1.25}
+.story p{font-size:17px;color:var(--ink2);margin-top:8px;line-height:1.5}
+.story .more{margin-top:auto;padding-top:14px}
 .quotesrow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
 .qt{padding:24px;border-radius:var(--r);background:var(--navy);color:#fff}
-.qt blockquote{font-size:17px;line-height:1.45;font-weight:500}
-.qt blockquote::before{content:"\201C";display:block;font-size:46px;line-height:.7;color:var(--yellow);margin-bottom:8px}
-.qt figcaption{margin-top:14px;font-size:13.5px;color:var(--faint)}
-.qt figcaption b{display:block;color:#fff;font-size:14.5px}
+.qt blockquote{font-size:19px;line-height:1.45;font-weight:500}
+.qt blockquote::before{content:"\201C";display:block;font-size:48px;line-height:.7;color:var(--yellow);margin-bottom:8px}
+.qt figcaption{margin-top:14px;font-size:16px;color:var(--faint)}
+.qt figcaption b{display:block;color:#fff;font-size:17px}
+.subhead{font-size:clamp(24px,2.4vw,30px);margin-top:clamp(48px,6vw,72px)}
 
+/* ---------- 7. why i3 ---------- */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.pill{padding:clamp(24px,2.6vw,32px);border-radius:var(--r);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16)}
+.pill .phd{display:flex;align-items:center;gap:14px}
+.pill .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(255,193,7,.14);color:var(--yellow);flex:none}
+.pill .ticks{margin-top:20px}
+.pill .ticks li{font-size:18px}
 
-/* assessment (unchanged for now) */
-.mock{border-radius:var(--r);background:var(--navy);color:#fff;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.22)}
-.mock .mh{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--faint)}
-.mock .mh b{color:#fff;font-size:15px}
-.mock table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
-.mock th,.mock td{padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.14);text-align:center}
-.mock th:first-child,.mock td:first-child{text-align:left}
-.mock th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-.mock .flag{margin-top:16px;padding:14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font-size:14px}
-.mock .flag em{font-style:normal;font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:5px;background:rgba(223,30,113,.3);color:#FFC2D6;margin-right:8px}
-.opt2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
-.optc{padding:18px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;display:block;transition:border-color .2s}
+/* ---------- 8. resources ---------- */
+.rgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:40px;align-items:start}
+.rmain{padding:clamp(24px,3vw,36px);border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.rmain > p{color:var(--ink2);margin-top:12px}
+.opt2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.optc{padding:18px 20px;border-radius:16px;background:var(--paper);border:2px solid var(--line);text-decoration:none;display:block;transition:border-color .2s}
 .optc:hover{border-color:var(--blue)}
-.optc small{font:700 11.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
-.optc b{display:block;font-size:18px;margin-top:6px}
-.optc span{display:block;font-size:14.5px;color:var(--ink2);margin-top:4px}
-.dllinks{margin-top:16px;font-size:14.5px;color:var(--ink2)}
-.dllinks a{color:var(--blue);font-weight:600}
-
-/* faq */
-.faq{margin-top:32px;max-width:900px}
+.optc b{display:block;font-size:20px}
+.optc span{display:block;font-size:17px;color:var(--ink2);margin-top:4px}
+.rmain .fine{font-size:16px;color:#4E6479;margin-top:16px}
+.rlist{display:grid;gap:12px}
+.ritem{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px;border-radius:18px;background:#fff;border:1px solid var(--line);text-decoration:none;min-height:64px;transition:border-color .2s}
+.ritem:hover{border-color:var(--blue)}
+.ritem b{display:block;font-size:19px}
+.ritem span{display:block;font-size:16px;color:#4E6479;margin-top:2px}
+.ritem .arr{color:var(--blue);font-size:24px;flex:none}
+.faq{margin-top:clamp(48px,6vw,72px);max-width:900px}
+.faq h3{font-size:clamp(24px,2.4vw,30px);margin-bottom:8px}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-weight:700;font-size:18px;min-height:56px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-weight:700;font-size:20px;min-height:60px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:26px;font-weight:400;color:var(--blue);flex:none}
+.faq summary::after{content:"+";font-size:28px;font-weight:400;color:var(--blue);flex:none}
 .faq details[open] summary::after{content:"\2212"}
-.faq details p{padding:0 0 20px;color:var(--ink2);max-width:780px}
+.faq details p{padding:0 0 22px;color:var(--ink2);max-width:780px}
 .faq a{color:var(--blue);font-weight:600}
 
-/* final */
+/* ---------- 9. final ---------- */
 .final{background:radial-gradient(70% 70% at 100% 0%,#3A0B26,transparent 60%),radial-gradient(70% 70% at 0% 100%,#004A7A,transparent 60%),var(--navy)}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
-.formcard{padding:clamp(22px,3vw,32px);border-radius:var(--r);background:var(--glass);border:var(--gborder)}
-.formcard h3{font-size:24px}
-.formcard .lede{font-size:16px;margin-top:8px}
-form.cform{display:grid;gap:12px;margin-top:20px}
-.briefnote{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:13.5px;color:var(--faint)}
-.start3{list-style:none;display:grid;gap:16px;margin-top:26px;max-width:540px;counter-reset:s}
-.start3 li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
-.start3 li::before{content:counter(s);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 18px var(--sans);background:var(--yellow);color:var(--navy)}
-.start3 b{display:block;font-size:17px}
-.start3 span{display:block;font-size:15px;color:var(--muted);margin-top:2px}
-.alt{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:15px;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px}
-.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);text-decoration:none;font-weight:700;color:#fff}
-.chips a:hover{background:rgba(255,255,255,.1)}
-.chips a.tel{border:0;padding:0 6px;color:var(--muted);font-weight:600}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label.fld{display:grid;gap:6px;font-size:14px;color:var(--muted)}
-label.fld input,label.fld select{font:16px var(--sans);color:var(--navy);background:#fff;border:2px solid transparent;border-radius:12px;padding:12px 14px;min-height:50px;width:100%}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.formcard{padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--glass);border:var(--gborder)}
+.formcard h3{font-size:26px}
+.formcard .lede{font-size:18px;margin-top:8px}
+form.cform{display:grid;gap:14px;margin-top:22px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label.fld{display:grid;gap:6px;font-size:17px;color:var(--muted)}
+label.fld input,label.fld select{font:18px var(--sans);color:var(--navy);background:#fff;border:2px solid transparent;border-radius:12px;padding:12px 14px;min-height:54px;width:100%}
 label.fld input:focus,label.fld select:focus{border-color:var(--yellow);outline:none}
-.fine{font-size:13px;color:var(--faint)}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.fine{font-size:15px;color:var(--faint)}
 .fine a{color:var(--muted)}
-.err{color:#FFB4C9;font-size:14px;min-height:20px}
-.done{padding:20px;border-radius:16px;background:rgba(0,166,97,.16);border:1px solid rgba(0,166,97,.6)}
+.err{color:#FFB4C9;font-size:16px;min-height:22px}
+.done{padding:22px;border-radius:16px;background:rgba(0,166,97,.16);border:1px solid rgba(0,166,97,.6)}
 .done p{color:var(--muted);margin:6px 0 14px}
-.proto{font-size:13px;color:#FFE08A;margin-top:10px}
+.proto{font-size:15px;color:#FFE08A;margin-top:10px}
 
-/* footer: second navigation layer */
-footer{background:var(--navy2);color:var(--faint);font-size:13.5px;padding:52px 0 40px}
-.fcols{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:28px}
-.fcols img{height:30px;width:auto}
-.fcols h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:12px}
+/* footer */
+footer{background:var(--navy2);color:var(--faint);font-size:16px;padding:56px 0 44px}
+.fcols{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:28px}
+.fcols img{height:32px;width:auto}
+.fcols h4{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:12px}
 .fcols ul{list-style:none;display:grid;gap:4px}
-.fcols a{color:var(--muted);text-decoration:none;display:inline-flex;min-height:32px;align-items:center}
+.fcols a{color:var(--muted);text-decoration:none;display:inline-flex;min-height:40px;align-items:center}
 .fcols a:hover{color:#fff;text-decoration:underline}
-.fnotes{margin-top:32px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:grid;gap:12px;font-size:12.5px}
+.fnotes{margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:12px;font-size:14px;line-height:1.55}
 .fnotes ol{padding-left:20px;display:grid;gap:6px}
 .fnotes a{color:var(--muted)}
 
-/* motion: hidden states only apply once the libraries have loaded (.motion) */
-.motion .rv{opacity:0;visibility:hidden}
+/* sticky mobile CTA (phones only; hidden while the hero or final CTA is on screen) */
+.mcta{display:none}
 
-@media (max-width:1240px){
-  .navr .btn.ghost{display:none}
-}
-@media (max-width:1080px){
-  .links a{padding:10px 8px;font-size:14px}
+/* gentle fade-in, only when JS is running and motion is allowed */
+.fx .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.fx .rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){
   .navr .tel{display:none}
+  .vgrid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:960px){
   .links{display:none}
   .menu{display:inline-flex;align-items:center}
-  .hgrid,.split,.pgrid,.fgrid{grid-template-columns:1fr}
-  .frame{aspect-ratio:16/11}
-  .feed{left:12px;bottom:12px;width:min(310px,calc(100% - 24px))}
-  .pillars,.stories{grid-template-columns:1fr}
-  .quotesrow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(86%,420px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
-  .qt{scroll-snap-align:start}
+  .hgrid,.split,.pgrid,.fgrid,.rgrid{grid-template-columns:1fr}
+  .hero{min-height:auto}
+  .frame{aspect-ratio:16/12}
+  .pillars,.stories,.bcards{grid-template-columns:1fr}
+  .quotesrow{grid-template-columns:1fr}
   .fcols{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
+  body{font-size:17px}
+  h3{font-size:22px}
   .navr .btn{display:none}
-  .pcards,.opt2,.f2{grid-template-columns:1fr}
-  .hcta .btn.big{width:100%;padding:16px 20px}
-  .diffs{gap:10px}
-  .diff{padding:14px}
-  .diff b{font-size:18px}
-  .diff span{font-size:13px}
-  .tabs{display:flex;width:100%}
-  .tab{flex:1;padding:12px 10px}
-  .quotes{height:480px}
-  .qc{width:84%}.qc.you{width:90%}
-  .feed .chip:nth-child(n+3){display:none}
-  .chip{font-size:12.5px;padding:10px 12px}
-  .mrow{grid-template-columns:1fr}
-  .illus{display:none}
-  .mrun img{width:92px;height:92px}
+  .btn.big{width:100%;padding:16px 20px;font-size:19px}
+  .pcards,.opt2,.f2,.vgrid{grid-template-columns:1fr}
+  .lead-in{grid-template-columns:1fr}
+  .feed .chip:nth-child(n+4){display:none}
+  .illus{font-size:12px}
+  .tab{flex:1 1 calc(50% - 8px);padding:10px 12px;font-size:16px}
+  .peer{flex-direction:column;align-items:flex-start}
+  .bcard dl div{grid-template-columns:1fr;gap:6px}
+  .mcta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:58;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(0,24,48,.96);border-top:1px solid rgba(255,255,255,.16);transform:translateY(110%);transition:transform .3s ease}
+  .mcta.show{transform:none}
+  .mcta .btn{width:100%;min-height:52px;font-size:16px;padding:12px 14px;white-space:nowrap}
+  body{padding-bottom:76px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
-  .marq{-webkit-mask-image:none;mask-image:none}
-  .mrun{width:auto;justify-content:center}
-  .mrun ul{flex-wrap:wrap;justify-content:center;padding-right:0}
-  .mrun ul[aria-hidden]{display:none}
 }
 </style>
 </head>
@@ -442,451 +384,408 @@ footer{background:var(--navy2);color:var(--faint);font-size:13.5px;padding:52px 
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-rev" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.4-8 9-4.6-.6-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
-  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
-  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20 13l-7 7-9-9V4h7z"/><circle cx="8" cy="8" r="1.5"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
   <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
-  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
 </svg>
 
-<!-- STICKY NAV -->
+<!-- NAV: four links and one primary button -->
 <header class="nav" id="nav">
   <div class="wrap navin">
-    <a class="logo" href="#top" aria-label="i3 International, back to top"><img src="assets/logos/i3-logo-white-primary.svg" alt="i3 International" width="75" height="32"></a>
+    <a class="logo" href="#top" aria-label="i3 International, back to top"><img src="assets/logos/i3-logo-white-primary.svg" alt="i3 International" width="80" height="34"></a>
     <nav class="links" aria-label="Page sections">
       <a href="#revenue">Revenue</a>
-      <a href="#solutions">Solutions</a>
-      <a href="#partner">Why i3</a>
-      <a href="#customers">Customers</a>
-      <a href="#assessment">Assessment</a>
-      <a href="#faq">FAQ</a>
+      <a href="#industries">Industries</a>
+      <a href="#partner">Partners</a>
+      <a href="#resources">Resources</a>
     </nav>
     <div class="navr">
       <a class="tel" href="tel:+18668400004" data-call>1.866.840.0004</a>
-      <a class="btn ghost" href="survey.html?s=ai" data-start="ai">Readiness check</a>
-      <a class="btn" href="#contact" data-contact>Talk to us</a>
+      <a class="btn" href="survey.html?s=ai" data-start="nav">Get your AI Readiness Score</a>
       <button class="menu" id="menubtn" aria-expanded="false" aria-controls="mnav">Menu</button>
     </div>
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Page sections" hidden>
-  <a href="#revenue">Revenue</a><a href="#solutions">Solutions</a><a href="#partner">Why i3</a><a href="#customers">Customers</a><a href="#assessment">Assessment</a><a href="#faq">FAQ</a>
-  <a class="btn" href="#contact" data-contact>Talk to the channel team</a>
-  <a class="btn ghost" href="survey.html?s=ai" data-start="ai">Take the AI readiness check</a>
+  <a href="#revenue">Revenue</a><a href="#industries">Industries</a><a href="#partner">Partners</a><a href="#resources">Resources</a>
+  <a class="btn" href="survey.html?s=ai" data-start="menu">Discover Your AI Readiness Score</a>
+  <a class="sec" href="#contact" data-contact>Speak with our partner team</a>
 </nav>
 
 <main id="main">
-<!-- HERO -->
+<!-- 1. HERO + AI READINESS ASSESSMENT -->
 <section class="hero" id="top">
-  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid"></div>
   <div class="wrap hgrid">
     <div>
-      <span class="eyebrow h-in">For security, POS, network and managed service integrators</span>
-      <h1 id="h1">AI video analytics for integrators. <span class="hl">Sell results your customers renew.</span></h1>
-      <p class="lede h-in">Cameras are easy to price-shop. What the cameras find is harder to replace. i3 gives its partners the AI, a recurring revenue model and a team that helps them sell it.</p>
-      <div class="hcta h-in" id="start">
-        <a class="btn big" href="survey.html?s=ai" data-start="ai">Take the AI readiness check <span class="arr" aria-hidden="true">&rarr;</span></a>
-        <p class="snote">Find out if your business is ready to sell AI. Three minutes, results on screen, and the questions fit whether you sell to retail, commercial or both.</p>
-        <div class="after"><span>Rather talk first?</span><a href="#contact" data-contact>Talk to the channel team</a><a href="tel:+18668400004" data-call>Call 1.866.840.0004</a></div>
+      <span class="eyebrow">i3 International | Integrator Partner Program</span>
+      <h1>Is Your Business <span class="hl">AI Ready for 2027?</span></h1>
+      <p class="lede">Turn physical AI into new customers, greater profitability and recurring revenue.</p>
+      <div class="hcta" id="start">
+        <a class="btn big" href="survey.html?s=ai" data-start="hero">Discover Your AI Readiness Score <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <p class="snote">Free assessment. About 3 minutes. Instant results.</p>
+        <p class="sec">Prefer to talk first? <a href="#contact" data-contact>Speak with our partner team</a></p>
       </div>
     </div>
-    <div class="visual h-vis" id="visual" aria-hidden="true">
-      <div class="frame" id="frame">
+    <div class="visual" aria-hidden="true">
+      <div class="frame">
         <video id="herovid" muted loop playsinline preload="metadata" poster="assets/video/solutions-camera-poster.jpg"><source src="assets/video/solutions-camera.mp4" type="video/mp4"></video>
         <div class="shade"></div>
-        <div class="scan" id="scan"></div>
-        <svg class="vf" id="vf" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path d="M0 14 V0 H14"/><path d="M86 0 H100 V14"/><path d="M100 86 V100 H86"/><path d="M14 100 H0 V86"/>
-        </svg>
-        <div class="livetag"><i id="livedot"></i>Live <time id="clock">--:--:--</time></div>
         <span class="illus">Illustrative alerts</span>
-      </div>
-      <div class="feed" id="feed">
-        <div class="chip"><span class="dot" style="background:var(--pink)"></span><div><b>POS exception, register 3</b><span class="d">Refund with no receipt. Video attached.</span></div><em>Retail</em></div>
-        <div class="chip"><span class="dot" style="background:var(--green)"></span><div><b>Blocked exit, dock door 2</b><span class="d">Obstruction detected. Manager alerted.</span></div><em>Commercial</em></div>
-        <div class="chip"><span class="dot" style="background:var(--yellow)"></span><div><b>Drive-thru lane time</b><span class="d">Lane 1 running long at lunch.</span></div><em>QSR</em></div>
+        <div class="feed">
+          <div class="chip"><span class="dot" style="background:var(--pink)"></span><div><b>POS exception, register 3</b><span class="d">Refund with no receipt. Video attached.</span></div><em>Retail</em></div>
+          <div class="chip"><span class="dot" style="background:var(--yellow)"></span><div><b>Loitering, ATM vestibule</b><span class="d">After hours. Branch manager notified.</span></div><em>Banking</em></div>
+          <div class="chip"><span class="dot" style="background:var(--green)"></span><div><b>Blocked exit, dock door 2</b><span class="d">Obstruction detected. Supervisor alerted.</span></div><em>Industrial</em></div>
+          <div class="chip"><span class="dot" style="background:var(--pink)"></span><div><b>Vape sensor alert, east wing</b><span class="d">Staff notified.</span></div><em>Education</em></div>
+          <div class="chip"><span class="dot" style="background:var(--yellow)"></span><div><b>Alerts from 12 sites</b><span class="d">One view in Alert Center.</span></div><em>Commercial</em></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CUSTOMER LOGOS: same set as the i3 homepage carousel -->
-<section class="logos" aria-labelledby="logos-h">
-  <div class="wrap lhead">
-    <h2 id="logos-h">Trusted by industry leaders in grocery, QSR, fuel, retail, education and commercial</h2>
-    <ul class="facts">
-      <li><b>35+ years</b> in video</li>
-      <li><b>Family-run</b></li>
-      <li><b>SOC 2 Type 2</b> compliant</li>
-      <li><b>Patented AI</b> built in-house</li>
-    </ul>
-  </div>
-  <div class="marq" id="marq">
-    <div class="mrun">
-      <ul>
-        <li><img src="assets/logos/customers/Goodwill-logo.webp" alt="Goodwill" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Burger-King-logo.webp" alt="Burger King" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Popeyes-logo.webp" alt="Popeyes" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Tim-Hortons-logo.webp" alt="Tim Hortons" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Wholefoods-logo.webp" alt="Whole Foods Market" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Cosentinos-food-stores-logo.webp" alt="Cosentino's Food Stores" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Wendys-logo.webp" alt="Wendy's" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Bojangles-logo.webp" alt="Bojangles" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Weis-logo-logo.webp" alt="Weis" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/vallarta-supermarkets-logo.webp" alt="Vallarta Supermarkets" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Minit-mart-logo.webp" alt="Minit Mart" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/ShopRite-logo.webp" alt="ShopRite" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Parkland-logo.webp" alt="Parkland" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/YMCA-logo.webp" alt="YMCA" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Kroger-logo.webp" alt="Kroger" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Five-Below-logo.webp" alt="Five Below" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/York-School-logo.webp" alt="York Region District School Board" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Cascades-logo.webp" alt="Cascades" width="200" height="200" loading="lazy"></li>
-      </ul>
-      <ul aria-hidden="true">
-        <li><img src="assets/logos/customers/Goodwill-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Burger-King-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Popeyes-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Tim-Hortons-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Wholefoods-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Cosentinos-food-stores-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Wendys-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Bojangles-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Weis-logo-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/vallarta-supermarkets-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Minit-mart-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/ShopRite-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Parkland-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/YMCA-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Kroger-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Five-Below-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/York-School-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-        <li><img src="assets/logos/customers/Cascades-logo.webp" alt="" width="200" height="200" loading="lazy"></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- PROBLEM -->
-<section class="band paper" id="why">
-  <div class="wrap split">
-    <div>
-      <span class="eyebrow rv">What it costs you</span>
-      <h2 class="rv">When every quote looks the same, <span class="hl">price decides.</span></h2>
-      <p class="lede rv">Your customer can get the same cameras and the same install from three other integrators. So the conversation shrinks to one line on the quote, and the cheapest bid takes it.</p>
-      <div class="subs">
-        <div class="sub rv"><div class="ic"><svg class="i"><use href="#i-tag"/></svg></div><div><h3>Hardware is a commodity</h3><p>When the customer can't see a difference in what you deliver, they switch camera brands and integrators to save money.</p></div></div>
-        <div class="sub rv"><div class="ic"><svg class="i"><use href="#i-chart"/></svg></div><div><h3>Results aren't</h3><p>A flagged refund with the video attached, a blocked exit caught before an inspection, a lane-time report by location. That is what your customer remembers at renewal.</p></div></div>
-      </div>
-      <div class="proof rv"><b><span data-count="77" data-suffix="%">77%</span></b><p>of respondents to SIA's May to June 2026 Security Market Index reported a negative impact from tariffs, conflicts and rising prices. When hardware costs climb, a camera-only quote gets even easier to undercut.<sup><a href="#fn2">2</a></sup></p></div>
-    </div>
-    <div class="quotes" id="quotes" role="img" aria-label="Illustration: three identical camera quotes next to a quote that includes AI results">
-      <div class="qc a"><h4>Quote A</h4><ul><li><span>16 IP cameras</span><span>&#10003;</span></li><li><span>Recorder</span><span>&#10003;</span></li><li><span>Installation</span><span>&#10003;</span></li></ul><p class="foot">Decided on price</p></div>
-      <div class="qc b"><h4>Quote B</h4><ul><li><span>16 IP cameras</span><span>&#10003;</span></li><li><span>Recorder</span><span>&#10003;</span></li><li><span>Installation</span><span>&#10003;</span></li></ul><p class="foot">Decided on price</p></div>
-      <div class="qc c"><h4>Quote C</h4><ul><li><span>16 IP cameras</span><span>&#10003;</span></li><li><span>Recorder</span><span>&#10003;</span></li><li><span>Installation</span><span>&#10003;</span></li></ul><p class="foot">Decided on price</p></div>
-      <div class="qc you"><h4>Your quote, with AI</h4><ul><li><span>Cameras, recorder, install</span><span>&#10003;</span></li><li><span>POS exceptions with video</span><span>&#10003;</span></li><li><span>Blocked-exit alerts</span><span>&#10003;</span></li><li><span>Monthly results review</span><span>&#10003;</span></li></ul><p class="foot">Decided on what it finds</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- REVENUE + PARTNER PROFITABILITY -->
+<!-- 2. RECURRING REVENUE CALCULATOR -->
 <section class="band dark" id="revenue">
   <div class="wrap split">
     <div class="calc rv" id="calc">
-      <span class="tag">Money on the table</span>
-      <h3>What one AI service could add to your year</h3>
+      <h3>What could AI services add to your year?</h3>
       <div class="ctrl">
-        <label class="lab" for="sites">Customer sites you look after <output id="o-sites" for="sites">50</output></label>
+        <label class="lab" for="sites">Existing customer sites <output id="o-sites" for="sites">50</output></label>
         <input type="range" id="sites" min="5" max="500" step="5" value="50">
       </div>
       <div class="ctrl">
-        <label class="lab" for="price">Monthly AI service per site <output id="o-price" for="price">$40</output></label>
+        <label class="lab" for="adopt">Adoption rate <output id="o-adopt" for="adopt">100%</output></label>
+        <input type="range" id="adopt" min="5" max="100" step="5" value="100">
+        <small>Share of those sites that take an AI service.</small>
+      </div>
+      <div class="ctrl">
+        <label class="lab" for="price">Monthly revenue per active site (USD) <output id="o-price" for="price">$40</output></label>
         <input type="range" id="price" min="10" max="200" step="5" value="40">
         <small>Example price. Set your own.</small>
       </div>
       <div class="out" aria-live="polite">
-        <span>Recurring revenue you could bill each year</span>
+        <span>Annual gross recurring revenue (USD)</span>
         <b class="big" id="o-year">$24,000</b>
-        <span class="three">Over three years: <b id="o-3yr">$72,000</b></span>
+        <span class="three">Three-year gross revenue: <b id="o-3yr">$72,000</b></span>
       </div>
-      <div class="months" aria-hidden="true">
-        <div class="mrow"><span>Install only</span><div class="mtrack" id="trackA"><i class="inst"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div class="mrow"><span>With AI service</span><div class="mtrack" id="trackB"><i class="inst"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
-        <div class="mkey"><span><i style="background:#fff"></i>Install</span><span><i style="background:var(--yellow)"></i>Monthly service billed</span><span><i style="background:rgba(255,255,255,.12)"></i>Nothing billed</span></div>
-      </div>
-      <div class="peer"><b><span data-count="40" data-prefix="~" data-suffix="%">~40%</span></b><p>of revenue was already recurring for respondents to Security Sales &amp; Integration's 2023 recurring revenue survey.<sup><a href="#fn4">4</a></sup></p></div>
-      <p class="cap">The calculator uses your numbers. It isn't i3 pricing or a forecast.</p>
+      <p class="formula" id="o-formula">50 sites &times; 100% &times; $40 &times; 12 months</p>
+      <p class="cap">Illustration only. Assumes constant adoption and subscriptions; excludes costs, churn and taxes. Not i3 pricing, a pricing commitment or a profit forecast.</p>
     </div>
     <div>
-      <span class="eyebrow rv">Partner profitability</span>
-      <h2 class="rv">Make money beyond <span class="hl">hardware and installation.</span></h2>
-      <p class="lede rv">An install pays you once. The i3 Partner Program is built on an annual recurring revenue model, so the account keeps paying after the cameras go up.</p>
-      <div class="subs">
-        <div class="sub rv"><div class="ic"><svg class="i"><use href="#i-rev"/></svg></div><div><h3>Recurring subscriptions</h3><p>Offer i3Ai Cloud, i3Host cloud video and the Smart Subscription Package as services your customer uses every week and renews.</p></div></div>
-        <div class="sub rv"><div class="ic"><svg class="i"><use href="#i-up"/></svg></div><div><h3>Upsell the sites you already installed</h3><p>i3's integrated cloud analytics and AI features give you something new to add at every account review, without starting a new project.</p></div></div>
-        <div class="sub rv"><div class="ic"><svg class="i"><use href="#i-shield"/></svg></div><div><h3>Premium support customers keep</h3><p>i3 Concierge Services adds daily server and camera monitoring, remote configuration, end-user training and a quarterly monitoring report. Ask the channel team how partners package it.</p></div></div>
-      </div>
-      <div class="proof rv"><b>Outcomes over transactions</b><p>SIA's 2026 Security Megatrends lists the industry's move from selling transactions to delivering customer outcomes among the ten trends reshaping security.<sup><a href="#fn3">3</a></sup></p></div>
+      <span class="eyebrow rv">Recurring revenue</span>
+      <h2 class="rv">Get paid <span class="hl">after the install.</span></h2>
+      <p class="lede rv">An install pays you once. AI services keep paying every month the customer uses them.</p>
+      <ul class="ticks rv">
+        <li><b>Subscriptions.</b> i3Ai Cloud, i3Host and the Smart Subscription Package.</li>
+        <li><b>Upsells.</b> Add AI to systems you already look after.</li>
+        <li><b>Managed services.</b> i3 Concierge Services for premium support.</li>
+      </ul>
+      <div class="peer rv"><b>~40%</b><p>of revenue was already recurring for respondents to Security Sales &amp; Integration's 2023 survey.<sup><a href="#fn2">2</a></sup></p></div>
     </div>
   </div>
 </section>
 
-<!-- SOLUTIONS: retail, commercial or both -->
-<section class="band paper" id="solutions">
+<!-- 3. BUSINESS GROWTH + VISION PARTNER ENABLEMENT -->
+<section class="band paper" id="growth">
   <div class="wrap">
-    <span class="eyebrow rv">Retail, commercial or both</span>
-    <h2 class="rv">Start with the customers you already serve.</h2>
-    <p class="lede rv">Pick the side of your business that brings in most of your work, or both. You'll see the AI your customers are most likely to ask about. The readiness check asks the same question first and fits the rest to your answer.</p>
-    <div class="tabs rv" role="tablist" aria-label="Choose your business type">
-      <button class="tab" role="tab" id="tab-retail" aria-controls="panel-retail" aria-selected="true" data-path="retail">Retail</button>
-      <button class="tab" role="tab" id="tab-commercial" aria-controls="panel-commercial" aria-selected="false" data-path="commercial" tabindex="-1">Commercial</button>
-      <button class="tab" role="tab" id="tab-both" aria-controls="panel-both" aria-selected="false" data-path="both" tabindex="-1">Both</button>
-    </div>
-
-    <div class="panel" id="panel-retail" role="tabpanel" aria-labelledby="tab-retail" tabindex="0">
-      <div class="pgrid">
-        <div>
-          <h3 class="ph3">Your retail customers think about the register, the floor and the drive-thru.</h3>
-          <div class="ptag"><span>Grocery</span><span>Convenience and fuel</span><span>Quick service restaurants</span><span>Specialty retail</span><span>Thrift</span></div>
-          <div class="pcards" style="margin-top:20px">
-            <div class="pc"><span class="who">POS dealers and LP integrators</span><h3>POS Integration and Exception Based Reporting (i3Ai Smart-ER)</h3><p>Runs AI exception detection on POS data and pairs each flagged exception with synchronized video from the camera covering that register.</p></div>
-            <div class="pc"><span class="who">Grocery and specialty retail</span><h3>People Counting and Heat Mapping</h3><p>Shows traffic and where shoppers go, so your customer can staff to demand.</p></div>
-            <div class="pc"><span class="who">Quick service restaurants</span><h3>Velocity Drive-thru Timer</h3><p>Measures drive-thru lane times across locations.</p></div>
-            <div class="pc"><span class="who">Convenience and fuel</span><h3>i3Ai Loitering Detection and i3Ai Alarms &amp; Search</h3><p>Flags loitering at entrances, pumps and parking lots, and speeds up searches when something happens.</p></div>
-          </div>
-        </div>
-        <div>
-          <div class="vid"><img src="assets/video/solutions-camera-poster.jpg" alt="" loading="lazy"><div><span class="play"><svg class="i" style="width:26px;height:26px"><use href="#i-play"/></svg></span><b>Retail customer interview</b><span>Video slot: file to come from the i3 interview library</span></div></div>
-          <div class="pcta"><b style="font-size:19px">Is your retail business AI ready?</b><p>Three minutes on how you sell, renew and support retail customers. Results on screen.</p><a class="btn" href="survey.html?s=ai" data-start="ai">Take the AI readiness check</a></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" id="panel-commercial" role="tabpanel" aria-labelledby="tab-commercial" tabindex="0" hidden>
-      <div class="pgrid">
-        <div>
-          <h3 class="ph3">Your commercial customers think about access, safety and compliance.</h3>
-          <div class="ptag"><span>Manufacturing</span><span>Warehousing and distribution</span><span>K-12 education</span></div>
-          <div class="pcards" style="margin-top:20px">
-            <div class="pc"><span class="who">Manufacturing</span><h3>i3Ai Compliance and Safety Management</h3><p>Helps your customer keep the floor safe and see where procedures aren't being followed.</p></div>
-            <div class="pc"><span class="who">Plants and warehouses</span><h3>i3Ai Obstruction Detection and Slip, Trip, and Fall</h3><p>Flags blocked doors and exits, and captures slip and fall events on video.</p></div>
-            <div class="pc"><span class="who">Yards, gates and docks</span><h3>License Plate Recognition</h3><p>Records the vehicles coming and going at gates and docks.<sup><a href="#fn1">1</a></sup></p></div>
-            <div class="pc"><span class="who">Multi-site and campus</span><h3>Alert Center and Smart Sensor Integration</h3><p>Brings alerts from every site into one place, including vape and environmental sensors in schools.</p></div>
-          </div>
-        </div>
-        <div>
-          <div class="vid"><img src="assets/video/solutions-camera-poster.jpg" alt="" loading="lazy"><div><span class="play"><svg class="i" style="width:26px;height:26px"><use href="#i-play"/></svg></span><b>Commercial integrator interview</b><span>Video slot: file to come from the i3 interview library</span></div></div>
-          <div class="pcta"><b style="font-size:19px">Is your commercial business AI ready?</b><p>Three minutes on how you sell, renew and support commercial customers. Results on screen.</p><a class="btn" href="survey.html?s=ai" data-start="ai">Take the AI readiness check</a></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" id="panel-both" role="tabpanel" aria-labelledby="tab-both" tabindex="0" hidden>
-      <div class="pgrid">
-        <div>
-          <h3 class="ph3">Selling to both? Lead with what your multi-site customers share.</h3>
-          <div class="ptag"><span>Retail and commercial</span><span>Multi-site customers</span><span>One platform</span></div>
-          <div class="pcards" style="margin-top:20px">
-            <div class="pc"><span class="who">Every multi-site customer</span><h3>CMS, i3Host and Alert Center</h3><p>Manage every site from one cloud platform and see alerts from all of them in one place.</p></div>
-            <div class="pc"><span class="who">Retail registers</span><h3>Exception Based Reporting (i3Ai Smart-ER)</h3><p>Pairs each flagged POS exception with synchronized video from the camera covering that register.</p></div>
-            <div class="pc"><span class="who">Plants, warehouses and docks</span><h3>i3Ai Obstruction Detection and Slip, Trip, and Fall</h3><p>Flags blocked doors and exits, and captures slip and fall events on video.</p></div>
-            <div class="pc"><span class="who">Whichever side they sit on</span><h3>i3 Concierge Services</h3><p>Remote configuration, daily server and camera monitoring, and a quarterly monitoring report.</p></div>
-          </div>
-        </div>
-        <div>
-          <div class="pcta" style="margin-top:0"><b style="font-size:19px">Selling to both? The check covers your whole mix.</b><p>Answer "both" at the start and it asks how your work splits, then mixes retail and commercial questions. Results on screen.</p><a class="btn" href="survey.html?s=ai" data-start="ai">Take the AI readiness check</a></div>
-          <div class="pnote"><b>One login for both sides.</b> i3Host gives single sign-on to every i3 solution, with user access control and subscription tracking, so a mixed customer base still runs on one platform.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WHY i3: differentiators, growth, support, ease of doing business -->
-<section class="band dark" id="partner">
-  <div class="wrap">
-    <div class="split phead">
+    <div class="lead-in rv">
+      <b class="big">77%</b>
       <div>
-        <span class="eyebrow rv">Why i3</span>
-        <h2 class="rv">A manufacturer that works like <span class="hl">a growth partner.</span></h2>
-        <p class="lede rv">i3 keeps its partner network selective on purpose. It looks for integrators who want to build something long term, then backs them with funded proofs of concept, marketing and people. As a family-run business, it treats partners like family.</p>
-      </div>
-      <div class="diffs">
-        <div class="diff rv"><b>35+ years</b><span>building video solutions, with offices in Toronto and Kennesaw, Georgia</span></div>
-        <div class="diff rv"><b>AI built in-house</b><span>Patented technology, including the Velocity Drive-thru Timer</span></div>
-        <div class="diff rv"><b>Hardware agnostic</b><span>Built to work with existing infrastructure, without a rip-and-replace</span></div>
-        <div class="diff rv"><b>One platform</b><span>Video, AI analytics, POS integration and access control, managed in the cloud</span></div>
-        <div class="diff rv"><b>SOC 2 Type 2</b><span>Compliant cloud platform for your customers' video and data</span></div>
-        <div class="diff rv"><b>Selective network</b><span>Fewer partners, each with real support behind them</span></div>
+        <h3>When every quote looks the same, price decides.</h3>
+        <p>Rising hardware costs make camera-only quotes easy to undercut.<sup><a href="#fn1">1</a></sup> AI gives your customers results they can see, and a reason to stay.</p>
       </div>
     </div>
-
-    <div class="pillars">
-      <article class="pill rv" id="growth">
-        <div class="phd"><span class="ic"><svg class="i"><use href="#i-target"/></svg></span><h3>Win new business</h3></div>
-        <p class="pl">Get in the door with something other than a price.</p>
-        <ul>
-          <li><b>Funded proofs of concept.</b> i3 offers semi- or fully funded POCs, so your customer sees results before they commit.</li>
-          <li><b>Co-branded marketing.</b> Materials, email campaigns and social content with your name on them, plus webinars, events and workshops.</li>
-          <li><b>Door-opening tools.</b> The readiness check and the security self-assessment on this page give you a reason to meet that isn't a price list.</li>
-          <li><b>Find a Partner.</b> i3's public <a href="https://support.i3international.com/partners/find-partner">partner directory</a> points end users to i3 partners.</li>
-        </ul>
+    <span class="eyebrow rv">Your success is our business</span>
+    <h2 class="rv">A growth partner, <span class="hl">not just a manufacturer.</span></h2>
+    <p class="lede rv">i3 helps you find customers, train your team and win projects. Vision, our new partner enablement initiative, will add AI tools for each step.</p>
+    <div class="bcards">
+      <article class="bcard rv">
+        <div class="bhd"><span class="ic"><svg class="i"><use href="#i-search"/></svg></span><h3>Find more customers</h3></div>
+        <p>AI prospect research, lead generation and targeted campaigns.</p>
+        <dl>
+          <div><dt><span class="status now">Available now</span></dt><dd>Co-branded marketing, email campaigns, webinars and events.</dd></div>
+          <div><dt><span class="status dev">In development</span></dt><dd>Vision AI prospect research and lead generation.</dd></div>
+        </dl>
       </article>
-      <article class="pill rv">
-        <div class="phd"><span class="ic"><svg class="i"><use href="#i-up"/></svg></span><h3>Grow existing accounts</h3></div>
-        <p class="pl">Start with a few sites, then roll out.</p>
-        <ul>
-          <li><b>Pilot, then expand.</b> A regional c-store operator went from a 3-store deployment to a 45-location rollout of i3Ai Smart-ER and CMS.</li>
-          <li><b>More departments, more value.</b> At ZIPS Car Wash, i3 serves finance, sales and marketing, and operators, as well as asset protection.</li>
-          <li><b>Analysts on larger accounts.</b> i3's asset protection analyst team supports larger accounts, building cases with the customer in regular working sessions.</li>
-          <li><b>Upsell what's installed.</b> Add AI analytics and cloud services to systems you already look after.</li>
-        </ul>
+      <article class="bcard rv">
+        <div class="bhd"><span class="ic"><svg class="i"><use href="#i-cap"/></svg></span><h3>Develop your sales team</h3></div>
+        <p>AI coaching, customer simulations and product knowledge.</p>
+        <dl>
+          <div><dt><span class="status now">Available now</span></dt><dd>Partner certifications, online training and dedicated sales support.</dd></div>
+          <div><dt><span class="status dev">In development</span></dt><dd>Vision AI sales coaching and customer simulations.</dd></div>
+        </dl>
       </article>
-      <article class="pill rv" id="support">
-        <div class="phd"><span class="ic"><svg class="i"><use href="#i-users"/></svg></span><h3>Partner support</h3></div>
-        <p class="pl">Sales, technical, training and business development help.</p>
-        <ul>
-          <li><b>Sales.</b> Dedicated sales support, and a partner portal with sales tools, product documentation and demo kits.</li>
-          <li><b>Technical.</b> Support at <a href="tel:+18778777241">1.877.877.7241</a>, Monday to Friday, 8 AM to 8 PM ET, with after-hours callbacks.</li>
-          <li><b>Training.</b> Partner certifications, plus online documentation and training. i3 Concierge Services adds end-user training for your customers.</li>
-          <li><b>Business development.</b> Funded proofs of concept, co-branded campaigns, and webinars, events and workshops for your customers.</li>
-        </ul>
+      <article class="bcard rv">
+        <div class="bhd"><span class="ic"><svg class="i"><use href="#i-target"/></svg></span><h3>Win more projects</h3></div>
+        <p>Presentation help, demonstrations and proof of concept preparation.</p>
+        <dl>
+          <div><dt><span class="status now">Available now</span></dt><dd>Semi- or fully funded proofs of concept, demo kits and a partner portal.</dd></div>
+          <div><dt><span class="status dev">In development</span></dt><dd>Vision AI presentation assistance.</dd></div>
+        </dl>
       </article>
-      <article class="pill rv">
-        <div class="phd"><span class="ic"><svg class="i"><use href="#i-plug"/></svg></span><h3>Easy to work with</h3></div>
-        <p class="pl">Compatible, flexible and quick to start.</p>
-        <ul>
-          <li><b>Works with what's there.</b> i3 builds its platform to use existing infrastructure. The channel team confirms what works on each site.</li>
-          <li><b>One login.</b> i3Host gives single sign-on to every i3 solution, with user access control and subscription tracking.</li>
-          <li><b>Scales with the customer.</b> From a single location to multi-site enterprises, in retail, commercial and institutional settings.</li>
-          <li><b>Two ways to partner.</b> Deliver end-to-end projects as a Solution Integrator, or embed i3's cloud, AI and video analytics in your own platform as an Integrated Technology partner.</li>
-        </ul>
+      <article class="bcard rv">
+        <div class="bhd"><span class="ic"><svg class="i"><use href="#i-rev"/></svg></span><h3>Grow recurring revenue</h3></div>
+        <p>AI subscriptions, cloud solutions and managed services.</p>
+        <dl>
+          <div><dt><span class="status now">Available now</span></dt><dd>i3Ai Cloud, i3Host, Smart Subscription Package and Concierge Services.</dd></div>
+        </dl>
       </article>
     </div>
-    <div class="pcta2 rv">
-      <a class="btn" href="#contact" data-contact>Talk to the channel team</a>
-      <a class="btn ghost" href="https://www.i3international.com/partners/become-partner/">Apply to the Partner Program</a>
-      <a class="tlink" href="https://docs.i3international.com/media/documents/pdf/en/Why_Partner_With_i3.pdf">Download the partner brochure (PDF)</a>
+    <div class="vnote rv">
+      <p><b>About Vision.</b> Vision is in development and not yet available to partners. We'll share access details once the pilot is complete.</p>
+      <a class="btn" href="survey.html?s=ai" data-start="growth">Discover Your AI Readiness Score</a>
     </div>
   </div>
 </section>
 
-<!-- CUSTOMER SUCCESS -->
-<section class="band paper" id="customers">
+<!-- 4. INDUSTRY SELECTION + CUSTOMER LOGOS BY SEGMENT -->
+<section class="band mist" id="industries">
   <div class="wrap">
-    <span class="eyebrow rv">Customer success</span>
-    <h2 class="rv">Real deployments. <span class="hl">Results customers can measure.</span></h2>
-    <p class="lede rv">From i3's published customer stories. Each one shows the kind of result that turns a project into a long-term account.</p>
+    <span class="eyebrow rv">Industries</span>
+    <h2 class="rv">Start with the customers <span class="hl">you already serve.</span></h2>
+    <div class="tabs rv" role="tablist" aria-label="Choose an industry">
+      <button class="tab" role="tab" id="tab-commercial" aria-controls="panel-commercial" aria-selected="true" data-ind="commercial">Commercial</button>
+      <button class="tab" role="tab" id="tab-banking" aria-controls="panel-banking" aria-selected="false" data-ind="banking" tabindex="-1">Banking</button>
+      <button class="tab" role="tab" id="tab-retail" aria-controls="panel-retail" aria-selected="false" data-ind="retail" tabindex="-1">Retail</button>
+      <button class="tab" role="tab" id="tab-education" aria-controls="panel-education" aria-selected="false" data-ind="education" tabindex="-1">Education</button>
+      <button class="tab" role="tab" id="tab-industrial" aria-controls="panel-industrial" aria-selected="false" data-ind="industrial" tabindex="-1">Industrial</button>
+    </div>
+
+    <div class="panel" id="panel-commercial" role="tabpanel" aria-labelledby="tab-commercial" tabindex="0">
+      <div class="pgrid">
+        <div>
+          <h3 class="ph3">Commercial and corporate</h3>
+          <ul class="apps" aria-label="Applications"><li>Access control</li><li>Property protection</li><li>Workplace safety</li><li>Operational monitoring</li></ul>
+          <div class="pcards">
+            <div class="pc"><h4>CMS, i3Host and Alert Center</h4><p>Manage every site in one cloud platform, with alerts in one place.</p></div>
+            <div class="pc"><h4>One platform</h4><p>Video, AI analytics and access control, managed in the cloud.</p></div>
+          </div>
+        </div>
+        <div class="side">
+          <div class="logos" data-logos="commercial" hidden><h4>Commercial customers</h4><ul></ul></div>
+          <div class="pcta"><b>Selling to commercial customers?</b><p>See how ready your business is to sell AI.</p><a class="btn" href="survey.html?s=ai&amp;ind=commercial" data-start="ind-commercial">Discover Your AI Readiness Score</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-banking" role="tabpanel" aria-labelledby="tab-banking" tabindex="0" hidden>
+      <div class="pgrid">
+        <div>
+          <h3 class="ph3">Banking and financial services</h3>
+          <ul class="apps" aria-label="Applications"><li>Branch security</li><li>ATM monitoring</li><li>Investigations</li><li>Employee safety</li></ul>
+          <div class="pcards">
+            <div class="pc"><h4>i3Ai Loitering Detection</h4><p>Flags people lingering at entrances and after-hours areas.</p></div>
+            <div class="pc"><h4>i3Ai Alarms &amp; Search</h4><p>Speeds up searches when something happens.</p></div>
+            <div class="pc"><h4>CMS and Alert Center</h4><p>Every branch in one view, with alerts in one place.</p></div>
+          </div>
+        </div>
+        <div class="side">
+          <div class="logos" data-logos="banking" hidden><h4>Banking customers</h4><ul></ul></div>
+          <p class="pnote">Ask the partner team which i3 solutions fit your banking customers' branches.</p>
+          <div class="pcta"><b>Selling to banks and credit unions?</b><p>See how ready your business is to sell AI.</p><a class="btn" href="survey.html?s=ai&amp;ind=banking" data-start="ind-banking">Discover Your AI Readiness Score</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-retail" role="tabpanel" aria-labelledby="tab-retail" tabindex="0" hidden>
+      <div class="pgrid">
+        <div>
+          <h3 class="ph3">Retail, grocery and restaurants</h3>
+          <ul class="apps" aria-label="Applications"><li>Loss prevention</li><li>POS analytics</li><li>Customer experience</li><li>Operations</li></ul>
+          <div class="pcards">
+            <div class="pc"><h4>i3Ai Smart-ER</h4><p>Pairs each flagged POS exception with video from that register.</p></div>
+            <div class="pc"><h4>People Counting and Heat Mapping</h4><p>Shows traffic, so stores can staff to demand.</p></div>
+            <div class="pc"><h4>Velocity Drive-thru Timer</h4><p>Measures lane times across restaurant locations.</p></div>
+            <div class="pc"><h4>i3Ai Loitering Detection</h4><p>Flags loitering at entrances, pumps and parking lots.</p></div>
+          </div>
+        </div>
+        <div class="side">
+          <div class="logos" data-logos="retail" hidden><h4>Retail, grocery and restaurant customers</h4><ul></ul></div>
+          <div class="pcta"><b>Selling to retailers and restaurants?</b><p>See how ready your business is to sell AI.</p><a class="btn" href="survey.html?s=ai&amp;ind=retail" data-start="ind-retail">Discover Your AI Readiness Score</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-education" role="tabpanel" aria-labelledby="tab-education" tabindex="0" hidden>
+      <div class="pgrid">
+        <div>
+          <h3 class="ph3">Schools and education</h3>
+          <ul class="apps" aria-label="Applications"><li>Campus safety</li><li>Visitor management</li><li>Access management</li><li>Incident response</li></ul>
+          <div class="pcards">
+            <div class="pc"><h4>Smart Sensor Integration</h4><p>Vape and environmental sensor alerts, alongside video.</p></div>
+            <div class="pc"><h4>Alert Center</h4><p>Real-time alerts across a campus, in one place.</p></div>
+          </div>
+        </div>
+        <div class="side">
+          <div class="logos" data-logos="education" hidden><h4>Education customers</h4><ul></ul></div>
+          <div class="pcta"><b>Selling to schools and campuses?</b><p>See how ready your business is to sell AI.</p><a class="btn" href="survey.html?s=ai&amp;ind=education" data-start="ind-education">Discover Your AI Readiness Score</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-industrial" role="tabpanel" aria-labelledby="tab-industrial" tabindex="0" hidden>
+      <div class="pgrid">
+        <div>
+          <h3 class="ph3">Industrial and logistics</h3>
+          <ul class="apps" aria-label="Applications"><li>Workplace safety</li><li>Asset protection</li><li>Operational monitoring</li></ul>
+          <div class="pcards">
+            <div class="pc"><h4>i3Ai Compliance and Safety Management</h4><p>Shows where safety procedures aren't followed.</p></div>
+            <div class="pc"><h4>Obstruction Detection and Slip, Trip, and Fall</h4><p>Flags blocked exits and captures falls on video.</p></div>
+            <div class="pc"><h4>License Plate Recognition</h4><p>Records vehicles at gates and docks.<sup><a href="#fn3">3</a></sup></p></div>
+          </div>
+        </div>
+        <div class="side">
+          <div class="logos" data-logos="industrial" hidden><h4>Industrial customers</h4><ul></ul></div>
+          <div class="pcta"><b>Selling to plants and warehouses?</b><p>See how ready your business is to sell AI.</p><a class="btn" href="survey.html?s=ai&amp;ind=industrial" data-start="ind-industrial">Discover Your AI Readiness Score</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. INTEGRATOR SUCCESS VIDEOS -->
+<section class="band dark" id="integrators">
+  <div class="wrap">
+    <span class="eyebrow rv">Integrator stories</span>
+    <h2 class="rv">Hear from integrators <span class="hl">growing with i3.</span></h2>
+    <div class="vgrid" id="vg-integrator"></div>
+    <p class="gnote rv">Interviews are being recorded now. Each one will be 1 to 2 minutes, with captions.</p>
+  </div>
+</section>
+
+<!-- 6. END USER SUCCESS VIDEOS + VERIFIED RESULTS -->
+<section class="band white" id="results">
+  <div class="wrap">
+    <span class="eyebrow rv">Customer results</span>
+    <h2 class="rv">Real deployments. <span class="hl">Measurable results.</span></h2>
+    <div class="vgrid" id="vg-enduser"></div>
+    <p class="gnote rv">Customer interviews are being recorded now. Each one will be 1 to 2 minutes, with captions.</p>
+
+    <h3 class="subhead rv">Published results</h3>
     <div class="stories">
       <article class="story rv">
-        <b class="big">3 <i>&rarr;</i> <span data-count="45">45</span></b>
-        <span class="unit">Stores, from pilot to rollout</span>
-        <h3 class="who">Regional c-store and fuel operator</h3>
-        <p>i3Ai Smart-ER and CMS surfaced 20 cases at 3 stores in about six months, worth $33,500 in annualized risk. The operator committed to a 45-location rollout.</p>
-        <p class="note">Cases were built with i3's asset protection analysts, who support larger accounts.</p>
-        <a class="more" href="https://www.i3international.com/resources/success-stories/how-a-c-store-operator-uncovered-33500-in-annualized-risk-at-just-3-locations-and-100000-in-cumulative-loss-and-turned-it-into-a-45-store-rollout-20-cases-85-closed-1-per-week/">Read the c-store story <span aria-hidden="true">&rarr;</span></a>
+        <b class="big">3 <i>&rarr;</i> 45</b>
+        <span class="unit">Stores, pilot to rollout</span>
+        <h4>Regional c-store and fuel operator</h4>
+        <p>i3Ai Smart-ER and CMS surfaced $33,500 in annualized risk at 3 stores, leading to a 45-location rollout.</p>
+        <a class="tlink more" href="https://www.i3international.com/resources/success-stories/how-a-c-store-operator-uncovered-33500-in-annualized-risk-at-just-3-locations-and-100000-in-cumulative-loss-and-turned-it-into-a-45-store-rollout-20-cases-85-closed-1-per-week/">Read the story <span aria-hidden="true">&rarr;</span></a>
       </article>
       <article class="story rv">
         <b class="big">70s <i>&rarr;</i> 90s</b>
         <span class="unit">Donation tracking accuracy, %</span>
-        <h3 class="who">Goodwill of Central &amp; Southern Indiana</h3>
-        <p>Working with integration partner ERC, i3's AI cloud took donation tracking accuracy from the low 70s to the high 90s percent. Smart-ER also flagged line-item voids that closed an investigation in days.</p>
-        <a class="more" href="https://www.i3international.com/resources/success-stories/goodwill-enhancing-business-operations-and-eliminating-risks/">Read the Goodwill story <span aria-hidden="true">&rarr;</span></a>
+        <h4>Goodwill of Central &amp; Southern Indiana</h4>
+        <p>With integration partner ERC, i3's AI cloud lifted accuracy from the low 70s to the high 90s percent.</p>
+        <a class="tlink more" href="https://www.i3international.com/resources/success-stories/goodwill-enhancing-business-operations-and-eliminating-risks/">Read the story <span aria-hidden="true">&rarr;</span></a>
       </article>
       <article class="story rv">
-        <b class="big">+<span data-count="89">89</span></b>
+        <b class="big">+89</b>
         <span class="unit">Locations after a one-site trial</span>
-        <h3 class="who">The Kent Companies, West Texas</h3>
-        <p>A trial of i3's AI at one Avis Lube outlet counted cars and service times. It led to a rollout across 14 more Avis Lube stores and 75 other locations.</p>
-        <a class="more" href="https://www.i3international.com/resources/success-stories/the-kent-companies/">Read the Kent story <span aria-hidden="true">&rarr;</span></a>
+        <h4>The Kent Companies, West Texas</h4>
+        <p>A trial at one Avis Lube outlet led to 14 more Avis Lube stores and 75 other locations.</p>
+        <a class="tlink more" href="https://www.i3international.com/resources/success-stories/the-kent-companies/">Read the story <span aria-hidden="true">&rarr;</span></a>
       </article>
     </div>
-    <div class="quotesrow" role="region" aria-label="Customer quotes" tabindex="0">
+    <div class="quotesrow">
       <figure class="qt rv"><blockquote>It's not just an asset protection thing. It works for finance, sales and marketing, and our operators.</blockquote><figcaption><b>Fred Brewster</b>Head of Asset Protection and Safety, ZIPS Car Wash</figcaption></figure>
       <figure class="qt rv"><blockquote>We had comparable costs across the board, but i3 looked like it offered more.</blockquote><figcaption><b>Rochelle Schamehorn</b>Store Manager, Mission Thrift</figcaption></figure>
       <figure class="qt rv"><blockquote>i3's level of service has been absolutely fantastic and their customer support is always on point.</blockquote><figcaption><b>Corey Freeman</b>Director of Loss Prevention, Cosentino's</figcaption></figure>
     </div>
-    <p class="rv" style="margin-top:22px"><a class="tlink onlight" href="https://www.i3international.com/resources/success-stories/">See all i3 customer stories <span aria-hidden="true">&rarr;</span></a></p>
+    <p class="rv" style="margin-top:22px"><a class="tlink" href="https://www.i3international.com/resources/success-stories/">See all customer stories <span aria-hidden="true">&rarr;</span></a></p>
   </div>
 </section>
 
-<!-- ASSESSMENT (left as is for now; redesign pending) -->
-<section class="band mist" id="assessment">
-  <div class="wrap split">
-    <div>
-      <span class="eyebrow rv">The day it matters</span>
-      <h2 class="rv">Open your next customer meeting with a <span class="hl">security assessment.</span></h2>
-      <p class="lede rv">The i3 Business Security Self-Assessment covers physical security, safety, cybersecurity, privacy and AI use. Walk through it with a customer and you're talking about their risks instead of your price list.</p>
-      <div class="subs">
-        <div class="sub rv"><div class="ic"><svg class="i"><use href="#i-list"/></svg></div><div><h3>Built on recognised frameworks</h3><p>The workbooks point to NIST CSF 2.0, the NIST AI Risk Management Framework, CISA's Cross-Sector Performance Goals, OSHA and the Office of the Privacy Commissioner of Canada.</p></div></div>
-        <div class="sub rv"><div class="ic"><svg class="i"><use href="#i-shield"/></svg></div><div><h3>Private by design</h3><p>Answers stay in the browser. Nothing is sent to i3, so customers can answer honestly.</p></div></div>
-      </div>
-      <div class="opt2 rv">
-        <a class="optc" href="survey.html?s=security-quick"><small>Option A</small><b>Quick check</b><span>10 questions, about 4 minutes</span></a>
-        <a class="optc" href="survey.html?s=security-full"><small>Option B</small><b>Full assessment</b><span>20 questions in two modules</span></a>
-      </div>
-      <p class="dllinks rv">Prefer paper? Download the workbooks: <a href="assets/downloads/i3-safety-risk-vulnerability-workbook.docx" download>Safety, Risk and Vulnerability</a> &middot; <a href="assets/downloads/i3-cybersecurity-privacy-vulnerability-workbook.docx" download>Cybersecurity, Privacy and Vulnerability</a></p>
-    </div>
-    <div class="mock rv" aria-label="Sample of the private summary the assessment produces">
-      <div class="mh"><b>Private summary</b><span>Sample answers</span></div>
-      <table>
-        <thead><tr><th>Area</th><th>Yes</th><th>Partly</th><th>No</th><th>Unsure</th></tr></thead>
-        <tbody>
-          <tr><td>Physical security and safety</td><td>3</td><td>2</td><td>1</td><td>1</td></tr>
-          <tr><td>Cybersecurity and privacy</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
-        </tbody>
-      </table>
-      <div class="flag"><em>Partially</em><b>Network security</b><br><span style="color:var(--faint)">Are cameras, access control, IoT, payment and corporate networks appropriately separated and remote access controlled?</span></div>
-      <div class="flag"><em>No</em><b>Video and alarm systems</b><br><span style="color:var(--faint)">Are camera coverage, recording availability, alarm response and system health periodically reviewed?</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="band paper" id="faq">
+<!-- 7. WHY PARTNER WITH i3: TECHNOLOGY, PEOPLE AND SUPPORT -->
+<section class="band dark" id="partner">
   <div class="wrap">
-    <span class="eyebrow rv">Questions integrators ask</span>
-    <h2 class="rv">FAQ</h2>
-    <div class="faq rv">
-      <details><summary>Why should a security integrator sell AI video analytics?</summary><p>Because cameras are easy to price-shop and results aren't. AI turns video into alerts, flagged exceptions and reports your customer uses, which gives them a reason to keep paying for service and a reason to keep you. <a href="survey.html?s=ai" data-start="ai">Take the AI readiness check</a> to see where it fits your business.</p></details>
-      <details><summary>Why partner with i3 instead of another manufacturer?</summary><p>i3 keeps its partner network selective and invests in the partners it has: semi- or fully funded proofs of concept, co-branded marketing, dedicated sales support, certifications and a recurring revenue model. Its AI is built in-house, its cloud platform is SOC 2 Type 2 compliant, and it has been building video solutions for over 35 years. <a href="#partner">See what partners get</a>.</p></details>
-      <details><summary>What support do i3 partners get?</summary><p>Dedicated sales support; a partner portal with sales tools, product documentation and demo kits; partner certifications and online training; technical support at <a href="tel:+18778777241">1.877.877.7241</a>, Monday to Friday, 8 AM to 8 PM ET, with after-hours callbacks; and i3 Concierge Services for customers who want premium support.</p></details>
-      <details><summary>How can an integrator add recurring monthly revenue with video?</summary><p>Sell what happens after the install: analytics, cloud video and managed services. i3 offers i3Ai Cloud, i3Host, i3 Concierge Services and the Smart Subscription Package, alongside cameras, servers, storage, encoders and access control. <a href="#contact">Ask the channel team</a> how partners package them.</p></details>
-      <details><summary>Will AI analytics work with my customer's existing cameras?</summary><p>i3 builds its platform to be hardware agnostic, so many projects start from the infrastructure already on site. What works depends on the cameras and recorders installed. Tell the channel team what's there and they'll tell you plainly what will work and what won't.</p></details>
-      <details><summary>I sell to retail and commercial customers. Which readiness check do I take?</summary><p>There's one check. It asks whether you sell to retail, commercial or both, and builds the rest of the questions from your answer. If you do both, it asks how your work splits and mixes questions from each side, so your results cover your whole customer base.</p></details>
-      <details><summary>Do I have to take the readiness check to talk to someone?</summary><p>No. <a href="#contact">Request a demo, apply to the Partner Program or ask for a call</a> with the four-field form at the bottom of this page, or call <a href="tel:+18668400004" data-call>1.866.840.0004</a>. You can also submit the full <a href="https://www.i3international.com/partners/become-partner/">partner application</a> on i3's website.</p></details>
-      <details><summary>Is the security self-assessment an audit, and are answers sent to i3?</summary><p>No to both. It's a voluntary, educational self-assessment that runs in your browser and gives you a private summary of your own answers. Nothing you answer is sent to i3 or stored. It isn't a rating, a certification or legal advice.</p></details>
+    <span class="eyebrow rv">Why partner with i3</span>
+    <h2 class="rv">Technology, people <span class="hl">and support.</span></h2>
+    <div class="pillars">
+      <article class="pill rv">
+        <div class="phd"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span><h3>Technology</h3></div>
+        <ul class="ticks">
+          <li><b>Patented AI</b>, built in-house.</li>
+          <li><b>Hardware agnostic.</b> Works with existing cameras.</li>
+          <li><b>One cloud platform</b> for video, AI and access control.</li>
+          <li><b>SOC 2 Type 2</b> compliant.</li>
+        </ul>
+      </article>
+      <article class="pill rv">
+        <div class="phd"><span class="ic"><svg class="i"><use href="#i-users"/></svg></span><h3>People</h3></div>
+        <ul class="ticks">
+          <li><b>35+ years</b> in video, family-run.</li>
+          <li><b>Dedicated sales support</b> for partners.</li>
+          <li><b>A selective network</b>, so each partner gets real attention.</li>
+        </ul>
+      </article>
+      <article class="pill rv">
+        <div class="phd"><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><h3>Support</h3></div>
+        <ul class="ticks">
+          <li><b>Funded proofs of concept</b>, semi or full.</li>
+          <li><b>Certifications</b> and online training.</li>
+          <li><b>Tech support</b> at <a href="tel:+18778777241">1.877.877.7241</a>, weekdays 8 AM to 8 PM ET.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="cta-row rv">
+      <a class="btn" href="survey.html?s=ai" data-start="partner">Discover Your AI Readiness Score</a>
+      <a class="tlink" href="https://www.i3international.com/partners/become-partner/">Apply to the Partner Program <span aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
 </section>
 
-<!-- FINAL CTA: direct contact, no assessment needed -->
+<!-- 8. SECONDARY RESOURCES + FAQ -->
+<section class="band paper" id="resources">
+  <div class="wrap">
+    <span class="eyebrow rv">Resources</span>
+    <h2 class="rv">Tools for your <span class="hl">next customer meeting.</span></h2>
+    <div class="rgrid">
+      <div class="rmain rv" id="assessment">
+        <h3>Business Security Self-Assessment</h3>
+        <p>Walk a customer through physical security, safety, cybersecurity and privacy. You'll talk about their risks, not your price list.</p>
+        <div class="opt2">
+          <a class="optc" href="survey.html?s=security-quick"><b>Quick check</b><span>10 questions, about 4 minutes</span></a>
+          <a class="optc" href="survey.html?s=security-full"><b>Full assessment</b><span>20 questions in two modules</span></a>
+        </div>
+        <p class="fine">Private by design: answers stay in the browser and are never sent to i3. Built on NIST CSF 2.0, the NIST AI RMF, CISA's CPGs and OSHA guidance.</p>
+      </div>
+      <div class="rlist rv">
+        <a class="ritem" href="assets/downloads/i3-safety-risk-vulnerability-workbook.docx" download><div><b>Safety and risk workbook</b><span>Word document</span></div><span class="arr" aria-hidden="true">&darr;</span></a>
+        <a class="ritem" href="assets/downloads/i3-cybersecurity-privacy-vulnerability-workbook.docx" download><div><b>Cybersecurity and privacy workbook</b><span>Word document</span></div><span class="arr" aria-hidden="true">&darr;</span></a>
+        <a class="ritem" href="https://docs.i3international.com/media/documents/pdf/en/Why_Partner_With_i3.pdf"><div><b>Partner brochure</b><span>PDF</span></div><span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="ritem" href="#contact" data-brief><div><b>Integrator trend brief</b><span>SIA and Bloomberg research, written for integrators</span></div><span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+
+    <div class="faq rv">
+      <h3>Questions integrators ask</h3>
+      <details><summary>What is the AI readiness assessment?</summary><p>Eight short questions about your AI offer, recurring revenue, lead generation, sales team and technical team. You get a score out of 100, five category scores and practical next steps. <a href="survey.html?s=ai" data-start="faq">Take it now</a>.</p></details>
+      <details><summary>Why partner with i3 instead of another manufacturer?</summary><p>In-house AI, a hardware-agnostic SOC 2 Type 2 cloud platform, and real partner investment: funded proofs of concept, co-branded marketing and dedicated sales support.</p></details>
+      <details><summary>What is Vision, and can I use it?</summary><p>Vision is i3's partner enablement initiative for lead generation and sales training. It's in development. We'll share access details once the pilot is complete.</p></details>
+      <details><summary>Will AI work with my customer's existing cameras?</summary><p>Often, yes. i3 builds its platform to be hardware agnostic. The partner team confirms what works on each site.</p></details>
+      <details><summary>Is the security self-assessment sent to i3?</summary><p>No. It runs in your browser and nothing is sent or stored. It's educational, not an audit or rating.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FINAL READINESS ASSESSMENT + OPTIONAL CONSULTATION -->
 <section class="band final" id="contact">
   <div class="wrap fgrid">
     <div>
       <span class="eyebrow rv">Get started</span>
-      <h2 class="rv">Talk to the channel team. <span class="hl">No assessment needed.</span></h2>
-      <p class="lede rv">Ask for a demo, apply to the Partner Program or ask a question. Someone from i3's channel team will get back to you.</p>
-      <ol class="start3">
-        <li class="rv"><div><b>Talk it through</b><span>Tell the channel team about your customers and the problems they raise most.</span></div></li>
-        <li class="rv"><div><b>Get set up</b><span>Partner application, certification, portal access and a demo kit.</span></div></li>
-        <li class="rv"><div><b>Prove it, then roll out</b><span>Run a proof of concept with a customer (i3 offers semi- or fully funded POCs), then expand across their sites.</span></div></li>
-      </ol>
-      <div class="alt rv">
-        <p>Rather see where you stand first?</p>
-        <div class="chips"><a href="survey.html?s=ai" data-start="ai">Take the AI readiness check <span class="arr" aria-hidden="true">&rarr;</span></a><a class="tel" href="tel:+18668400004" data-call>Or call 1.866.840.0004</a></div>
+      <h2 class="rv">See where your business <span class="hl">stands for 2027.</span></h2>
+      <p class="lede rv">Three minutes. A score out of 100, five category scores and practical next steps.</p>
+      <div class="cta-row rv" id="finalcta">
+        <a class="btn big" href="survey.html?s=ai" data-start="final">Discover Your AI Readiness Score <span class="arr" aria-hidden="true">&rarr;</span></a>
       </div>
+      <p class="rv" style="margin-top:18px;color:var(--faint)">Or call <a class="tel" href="tel:+18668400004" data-call style="color:#fff">1.866.840.0004</a></p>
     </div>
     <div class="formcard rv">
-      <h3>How can we help?</h3>
-      <p class="lede">Four quick fields. Pick what you need and the channel team takes it from there.</p>
+      <h3>Speak with our partner team</h3>
+      <p class="lede">Four quick fields. No assessment needed.</p>
       <div id="contactwrap">
         <form class="cform" id="contactform" novalidate>
           <div class="f2"><label class="fld">First name<input name="firstname" autocomplete="given-name" required></label>
@@ -894,17 +793,17 @@ footer{background:var(--navy2);color:var(--faint);font-size:13.5px;padding:52px 
           <div class="f2"><label class="fld">Company<input name="company" autocomplete="organization" required></label>
           <label class="fld">I'd like to<select name="i3_channel_request" id="creq" required>
             <option value="">Choose one</option>
-            <option>Talk to the channel team</option>
+            <option>Talk to the partner team</option>
             <option>Request a demo</option>
             <option>Become an i3 partner</option>
             <option>Get the integrator trend brief</option>
           </select></label></div>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
           <p class="err" id="cerr" role="alert"></p>
-          <button class="btn" type="submit" id="csend">Send to the channel team</button>
-          <p class="fine">i3 International will use these details to respond to your request and follow up about it. See our <a href="https://www.i3international.com/privacy-policy">privacy policy</a>.</p>
+          <button class="btn" type="submit" id="csend">Send to the partner team</button>
+          <p class="fine">i3 International will use these details only to respond to your request. See our <a href="https://www.i3international.com/privacy-policy">privacy policy</a>.</p>
         </form>
       </div>
-      <p class="briefnote">The integrator trend brief covers SIA's ten 2026 Security Megatrends and what Bloomberg Intelligence expects from AI through 2032, written for integrators.</p>
     </div>
   </div>
 </section>
@@ -913,47 +812,73 @@ footer{background:var(--navy2);color:var(--faint);font-size:13.5px;padding:52px 
 <footer>
   <div class="wrap">
     <div class="fcols">
-      <div><img src="assets/logos/i3-logo-white-primary.svg" alt="i3 International" width="70" height="30"><p style="margin-top:14px;max-width:260px">AI video solutions for loss prevention, safety and operations. Over 35 years in video.</p></div>
-      <div><h4>Solutions</h4><ul><li><a href="#solutions" data-path-link="retail">Retail</a></li><li><a href="#solutions" data-path-link="commercial">Commercial</a></li><li><a href="#solutions" data-path-link="both">Retail and commercial</a></li><li><a href="#revenue">Partner profitability</a></li></ul></div>
-      <div><h4>Partners</h4><ul><li><a href="#partner">Why i3</a></li><li><a href="#support">Partner support</a></li><li><a href="#customers">Customer stories</a></li><li><a href="https://www.i3international.com/partners/become-partner/">Apply to the Partner Program</a></li><li><a href="https://support.i3international.com/partners/find-partner">Find a Partner</a></li></ul></div>
-      <div><h4>Free tools</h4><ul><li><a href="survey.html?s=ai">AI readiness check</a></li><li><a href="#assessment">Security self-assessment</a></li><li><a href="#contact">Integrator trend brief</a></li><li><a href="https://docs.i3international.com/media/documents/pdf/en/Why_Partner_With_i3.pdf">Partner brochure (PDF)</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="#contact" data-contact>Talk to the channel team</a></li><li><a href="tel:+18668400004" data-call>Sales 1.866.840.0004</a></li><li><a href="tel:+18778777241">Tech support 1.877.877.7241</a></li><li><a href="https://www.i3international.com/privacy-policy">Privacy</a></li><li><a href="https://www.i3international.com/terms-of-use">Terms</a></li></ul></div>
+      <div><img src="assets/logos/i3-logo-white-primary.svg" alt="i3 International" width="75" height="32"><p style="margin-top:14px;max-width:280px">AI video solutions for loss prevention, safety and operations. Over 35 years in video.</p></div>
+      <div><h4>Partners</h4><ul><li><a href="#growth">Partner growth</a></li><li><a href="#partner">Why i3</a></li><li><a href="https://www.i3international.com/partners/become-partner/">Apply to the Partner Program</a></li><li><a href="https://support.i3international.com/partners/find-partner">Find a Partner</a></li></ul></div>
+      <div><h4>Free tools</h4><ul><li><a href="survey.html?s=ai">AI readiness assessment</a></li><li><a href="#revenue">Revenue calculator</a></li><li><a href="#assessment">Security self-assessment</a></li><li><a href="https://docs.i3international.com/media/documents/pdf/en/Why_Partner_With_i3.pdf">Partner brochure (PDF)</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#contact" data-contact>Partner team</a></li><li><a href="tel:+18668400004" data-call>Sales 1.866.840.0004</a></li><li><a href="tel:+18778777241">Tech support 1.877.877.7241</a></li><li><a href="https://www.i3international.com/privacy-policy">Privacy</a></li><li><a href="https://www.i3international.com/terms-of-use">Terms</a></li></ul></div>
     </div>
     <div class="fnotes">
       <ol>
-        <li id="fn1">License Plate Recognition use is regulated in some jurisdictions. Customers are responsible for confirming lawful use at their locations; i3 does not make that determination.</li>
-        <li id="fn2">Security Industry Association, Security Market Index, May to June 2026: 15% reported a major and 62% a minor negative impact. <a href="https://www.securityindustry.org/wp-content/uploads/2026/06/SIA-SMI-May-June-2026.pdf">securityindustry.org</a>.</li>
-        <li id="fn3">Security Industry Association, 2026 Security Megatrends, released December 18, 2025. Trends paraphrased by i3. <a href="https://www.securityindustry.org/2025/12/18/security-industry-association-announces-the-2026-security-megatrends/">securityindustry.org</a>.</li>
-        <li id="fn4">Security Sales &amp; Integration, Recurring Revenue Deep Dive, July 31, 2023: nearly 40% of respondents' revenue was recurring. 2023 data. <a href="https://www.securitysales.com/news/recurring-revenue-deep-dive-2023/152812/">securitysales.com</a>.</li>
+        <li id="fn1">Security Industry Association, Security Market Index, May to June 2026: 77% of respondents reported a negative impact from tariffs, conflicts and rising prices (15% major, 62% minor). <a href="https://www.securityindustry.org/wp-content/uploads/2026/06/SIA-SMI-May-June-2026.pdf">securityindustry.org</a>.</li>
+        <li id="fn2">Security Sales &amp; Integration, Recurring Revenue Deep Dive, July 31, 2023: nearly 40% of respondents' revenue was recurring. <a href="https://www.securitysales.com/news/recurring-revenue-deep-dive-2023/152812/">securitysales.com</a>.</li>
+        <li id="fn3">License Plate Recognition use is regulated in some jurisdictions. Customers are responsible for confirming lawful use at their locations.</li>
       </ol>
-      <p>Customer logos, results and quotes come from i3's published customer stories at <a href="https://www.i3international.com/resources/success-stories/">i3international.com</a>. Results are from individual deployments and will vary by site. Partner program details come from the i3 Partner Program page and brochure; ask the channel team which benefits apply to your business.</p>
-      <p>The i3 Business Security Self-Assessment is a voluntary, educational resource. It is not a site inspection, audit, certification, compliance determination or legal advice, and no score establishes that a site is safe or secure. Hero alerts are illustrations, not customer data. The revenue calculator uses the numbers you enter and is not i3 pricing or a forecast. i3 is not affiliated with SIA, Bloomberg or Security Sales &amp; Integration, and none of them endorses this page.</p>
+      <p>Customer logos, results and quotes come from i3's published customer stories at <a href="https://www.i3international.com/resources/success-stories/">i3international.com</a>. Results are from individual deployments and will vary. Vision features marked "In development" are not yet available. Hero alerts are illustrations, not customer data. The revenue calculator uses the numbers you enter and is not i3 pricing or a forecast. The AI readiness score is a self-assessment, not a validated benchmark. i3 is not affiliated with SIA or Security Sales &amp; Integration.</p>
       <p>&copy; i3 International Inc.</p>
     </div>
   </div>
 </footer>
 
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/animejs@4/lib/anime.iife.min.js"></script>
+<div class="mcta" id="mcta"><a class="btn" href="survey.html?s=ai" data-start="sticky">Discover Your AI Readiness Score</a></div>
+
 <script>
-document.documentElement.classList.add('js');
 document.addEventListener('DOMContentLoaded', function(){
 'use strict';
 var CONFIG = {
-  hubspot: { portalId:'43523281', contactFormGuid:'' }, // channel contact form; empty = prototype mode, nothing is sent
-  gtmId: ''                                             // e.g. 'GTM-TVHPVRK' at launch
+  hubspot: { portalId:'43523281', contactFormGuid:'' }, // partner team form; empty = prototype mode, nothing is sent
+  gtmId: ''                                             // e.g. 'GTM-TVHPVRK' at launch, after approval
 };
+
+/* ---------- CONTENT: logos by segment (approved logos only; an empty list hides the row) ---------- */
+var LOGOS = {
+  commercial: [],
+  banking: [],
+  retail: [
+    ['Goodwill-logo.webp','Goodwill'],['Kroger-logo.webp','Kroger'],['Wholefoods-logo.webp','Whole Foods Market'],
+    ['ShopRite-logo.webp','ShopRite'],['Weis-logo-logo.webp','Weis'],['Cosentinos-food-stores-logo.webp',"Cosentino's Food Stores"],
+    ['vallarta-supermarkets-logo.webp','Vallarta Supermarkets'],['Five-Below-logo.webp','Five Below'],['Parkland-logo.webp','Parkland'],
+    ['Minit-mart-logo.webp','Minit Mart'],['Burger-King-logo.webp','Burger King'],['Popeyes-logo.webp','Popeyes'],
+    ['Wendys-logo.webp',"Wendy's"],['Tim-Hortons-logo.webp','Tim Hortons'],['Bojangles-logo.webp','Bojangles']
+  ],
+  education: [['York-School-logo.webp','York Region District School Board']],
+  industrial: [['Cascades-logo.webp','Cascades']]
+};
+
+/* ---------- CONTENT: video galleries. Add src (mp4), poster (jpg) and captions (vtt) per approved
+   interview; a card without src shows as "Interview coming soon". Topics from the brief. ---------- */
+var VIDEOS = {
+  integrator: [
+    { title:'Why they partner with i3', desc:'What made them choose i3 over other manufacturers.' },
+    { title:'How i3 supports their growth', desc:'Proofs of concept, training and sales support in practice.' },
+    { title:'How they differentiate and sell AI', desc:'How they open the conversation and win on value.' },
+    { title:'How they build recurring revenue', desc:'Turning installs into monthly services.' }
+  ],
+  enduser: [
+    { title:'The problem they faced', desc:'The business problem that started the search.' },
+    { title:'Why they selected i3', desc:'What set i3 apart in their evaluation.' },
+    { title:'How it supports operations', desc:'How the team uses the solution day to day.' },
+    { title:'Verified outcomes', desc:'Measured results, in their own words.' }
+  ]
+};
+
 var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var A = window.anime, G = window.gsap, ST = window.ScrollTrigger;
-var MOTION = !reduce && !!G && !!ST;
 window.dataLayer = window.dataLayer || [];
 function track(ev, d){ window.dataLayer.push(Object.assign({ event:ev }, d || {})); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
 
-/* ---------- tag manager, after load ---------- */
+/* ---------- tag manager (off until CONFIG.gtmId is set) ---------- */
 function loadGTM(){
   if (!CONFIG.gtmId) return;
   window.dataLayer.push({ 'gtm.start': Date.now(), event:'gtm.js' });
@@ -962,16 +887,24 @@ function loadGTM(){
   document.head.appendChild(s);
 }
 if (document.readyState === 'complete') loadGTM(); else window.addEventListener('load', loadGTM);
+
+/* ---------- campaign attribution: carry utm_* and QR source params into the assessment links ---------- */
+var params = new URLSearchParams(location.search), keep = [];
+params.forEach(function(v, k){ if (/^(utm_[a-z]+|src|qr)$/i.test(k)) keep.push([k, v]); });
+if (keep.length) $$('a[href^="survey.html"]').forEach(function(a){
+  var u = new URL(a.getAttribute('href'), location.href);
+  keep.forEach(function(p){ if (!u.searchParams.has(p[0])) u.searchParams.set(p[0], p[1]); });
+  a.setAttribute('href', 'survey.html' + u.search);
+});
+
 $$('[data-call]').forEach(function(a){ a.addEventListener('click', function(){ track('click_to_call'); }); });
-$$('[data-start]').forEach(function(a){ a.addEventListener('click', function(){ track('readiness_click', { survey:a.getAttribute('data-start') }); }); });
+$$('[data-start]').forEach(function(a){ a.addEventListener('click', function(){ track('readiness_click', { placement:a.getAttribute('data-start') }); }); });
 $$('[data-contact]').forEach(function(a){ a.addEventListener('click', function(){ track('contact_click'); }); });
 
-/* ---------- nav: solid on scroll, mobile menu, current section ---------- */
-var nav = $('#nav'), menubtn = $('#menubtn'), mnav = $('#mnav');
-function onScroll(){ nav.classList.toggle('solid', window.scrollY > 30); }
-onScroll(); window.addEventListener('scroll', onScroll, { passive:true });
+/* ---------- nav: mobile menu + current section ---------- */
+var menubtn = $('#menubtn'), mnav = $('#mnav');
 function closeMenu(){ mnav.hidden = true; menubtn.setAttribute('aria-expanded', 'false'); menubtn.textContent = 'Menu'; }
-menubtn.addEventListener('click', function(){ var open = mnav.hidden; mnav.hidden = !open; menubtn.setAttribute('aria-expanded', String(open)); menubtn.textContent = open ? 'Close' : 'Menu'; nav.classList.add('solid'); });
+menubtn.addEventListener('click', function(){ var open = mnav.hidden; mnav.hidden = !open; menubtn.setAttribute('aria-expanded', String(open)); menubtn.textContent = open ? 'Close' : 'Menu'; });
 $$('#mnav a').forEach(function(a){ a.addEventListener('click', closeMenu); });
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !mnav.hidden) { closeMenu(); menubtn.focus(); } });
 var links = $$('.links a');
@@ -982,69 +915,91 @@ if ('IntersectionObserver' in window) {
       links.forEach(function(l){ var on = l.getAttribute('href') === '#' + e.target.id; l.classList.toggle('on', on); if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
     });
   }, { rootMargin:'-45% 0px -50% 0px' });
-  links.forEach(function(l){ var s = $(l.getAttribute('href')); if (s) secIO.observe(s); });
-  secIO.observe($('#top'));
+  ['#top','#revenue','#growth','#industries','#integrators','#results','#partner','#resources','#contact'].forEach(function(s){ secIO.observe($(s)); });
 }
 
-/* ---------- hero video ---------- */
+/* ---------- hero clip: muted, paused for reduced motion and off screen ---------- */
 var vid = $('#herovid');
-if (vid && !reduce) { var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
+if (vid && !reduce) {
+  var play = function(){ var p = vid.play(); if (p && p.catch) p.catch(function(){}); };
+  play();
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ if (es[0].isIntersecting) play(); else vid.pause(); }).observe(vid);
+}
 
-/* ---------- commercial / retail switch ---------- */
+/* ---------- revenue calculator: sites x adoption x monthly revenue x 12 ---------- */
+var sites = $('#sites'), adopt = $('#adopt'), price = $('#price');
+function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+function fill(r){ r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); }
+function calc(){
+  var s = +sites.value, a = +adopt.value, pr = +price.value, year = s * (a / 100) * pr * 12;
+  $('#o-sites').textContent = s; $('#o-adopt').textContent = a + '%'; $('#o-price').textContent = '$' + pr;
+  [sites, adopt, price].forEach(fill);
+  $('#o-year').textContent = money(year);
+  $('#o-3yr').textContent = money(year * 3);
+  $('#o-formula').innerHTML = s + ' sites &times; ' + a + '% &times; $' + pr + ' &times; 12 months';
+}
+[sites, adopt, price].forEach(function(r){
+  r.addEventListener('input', calc);
+  r.addEventListener('change', function(){ track('calculator_use', { sites:+sites.value, adoption:+adopt.value, price:+price.value }); });
+});
+calc();
+
+/* ---------- industry tabs: logos, applications and CTA per industry ---------- */
+Object.keys(LOGOS).forEach(function(k){
+  var box = $('[data-logos="' + k + '"]'); if (!box || !LOGOS[k].length) return;
+  $('ul', box).innerHTML = LOGOS[k].map(function(l){ return '<li><img src="assets/logos/customers/' + l[0] + '" alt="' + esc(l[1]) + '" width="200" height="200" loading="lazy"></li>'; }).join('');
+  box.hidden = false;
+});
 var tabs = $$('.tab');
-function setPath(path, scroll){
+function setInd(ind){
   tabs.forEach(function(t){
-    var on = t.getAttribute('data-path') === path;
+    var on = t.getAttribute('data-ind') === ind;
     t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
     $('#' + t.getAttribute('aria-controls')).hidden = !on;
   });
-  var panel = $('#panel-' + path);
-  if (MOTION && A) A.animate(panel.querySelectorAll('.pc, .vid, .pcta, .ptag span'), { opacity:[0,1], translateY:[18,0], delay:A.stagger(45), duration:600, ease:'outExpo' });
-  track('path_select', { path:path });
-  if (scroll) {
-    var el = $('#solutions');
-    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-    setTimeout(function(){ $('#tab-' + path).focus({ preventScroll:true }); }, reduce ? 0 : 700);
-  }
+  track('industry_select', { industry:ind });
 }
 tabs.forEach(function(t, i){
-  t.addEventListener('click', function(){ setPath(t.getAttribute('data-path')); });
+  t.addEventListener('click', function(){ setInd(t.getAttribute('data-ind')); });
   t.addEventListener('keydown', function(e){
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-    setPath(n.getAttribute('data-path')); n.focus();
+    var k = e.key, n = null;
+    if (k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+    else if (k === 'ArrowLeft') n = tabs[(i + tabs.length - 1) % tabs.length];
+    else if (k === 'Home') n = tabs[0];
+    else if (k === 'End') n = tabs[tabs.length - 1];
+    if (!n) return;
+    e.preventDefault(); setInd(n.getAttribute('data-ind')); n.focus();
   });
 });
-$$('[data-path-link]').forEach(function(b){ b.addEventListener('click', function(){ setPath(b.getAttribute('data-path-link')); }); });
 
-/* ---------- revenue calculator (works without any library) ---------- */
-var sites = $('#sites'), price = $('#price'), oYear = $('#o-year'), o3 = $('#o-3yr');
-var shown = { year: 24000 };
-function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
-function fill(r){ r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); }
-function calc(animate){
-  var s = +sites.value, pr = +price.value, year = s * pr * 12;
-  $('#o-sites').textContent = s; $('#o-price').textContent = '$' + pr;
-  fill(sites); fill(price);
-  o3.textContent = money(year * 3);
-  if (animate && MOTION && A) {
-    A.animate(shown, { year: year, duration: 700, ease: 'outExpo', onUpdate: function(){ oYear.textContent = money(shown.year); } });
-  } else { shown.year = year; oYear.textContent = money(year); }
+/* ---------- video galleries ---------- */
+function renderGallery(el, list){
+  el.innerHTML = list.map(function(v){
+    var thumb;
+    if (v.src) {
+      thumb = '<video controls preload="none"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') + '><source src="' + esc(v.src) + '" type="video/mp4">' +
+        (v.captions ? '<track kind="captions" srclang="en" label="English" src="' + esc(v.captions) + '" default>' : '') + '</video>';
+    } else {
+      thumb = '<span class="status soon">Interview coming soon</span><div class="ph"><span class="play" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span></div>';
+    }
+    return '<article class="vcard rv"><div class="vthumb">' + thumb + '</div><div class="vbody"><h3>' + esc(v.title) + '</h3><p>' + esc(v.desc) + '</p>' +
+      (v.who ? '<small>' + esc(v.who) + (v.length ? ' &middot; ' + esc(v.length) : '') + '</small>' : '') + '</div></article>';
+  }).join('');
+  $$('video', el).forEach(function(vv){ vv.addEventListener('play', function(){ track('video_play', { title:vv.closest('.vcard').querySelector('h3').textContent }); }, { once:true }); });
 }
-[sites, price].forEach(function(r){
-  r.addEventListener('input', function(){ calc(true); });
-  r.addEventListener('change', function(){ track('calculator_use', { sites:+sites.value, price:+price.value }); if (MOTION && A) A.animate('#trackB i.on', { scaleY:[0.55,1], delay:A.stagger(25), duration:500, ease:'outBack' }); });
-});
-calc(false);
+renderGallery($('#vg-integrator'), VIDEOS.integrator);
+renderGallery($('#vg-enduser'), VIDEOS.enduser);
 
-/* ---------- channel contact form: demo, partner, call or trend brief. No assessment needed. ---------- */
+/* ---------- partner team form: demo, partner, call or trend brief ---------- */
 var form = $('#contactform'), creq = $('#creq'), csend = $('#csend');
 var SEND_LABEL = { 'Request a demo':'Request my demo', 'Become an i3 partner':'Start my partner application', 'Get the integrator trend brief':'Send me the trend brief' };
-creq.addEventListener('change', function(){ csend.textContent = SEND_LABEL[creq.value] || 'Send to the channel team'; });
-$$('[data-contact]').forEach(function(a){ a.addEventListener('click', function(){ setTimeout(function(){ if (form.isConnected) form.firstname.focus({ preventScroll:true }); }, reduce ? 50 : 800); }); });
+creq.addEventListener('change', function(){ csend.textContent = SEND_LABEL[creq.value] || 'Send to the partner team'; });
+$$('[data-contact]').forEach(function(a){ a.addEventListener('click', function(){ setTimeout(function(){ if (form.isConnected) form.firstname.focus({ preventScroll:true }); }, reduce ? 50 : 700); }); });
+$$('[data-brief]').forEach(function(a){ a.addEventListener('click', function(){ if (form.isConnected) { creq.value = 'Get the integrator trend brief'; creq.dispatchEvent(new Event('change')); setTimeout(function(){ form.firstname.focus({ preventScroll:true }); }, reduce ? 50 : 700); } }); });
 form.addEventListener('submit', function(e){
   e.preventDefault();
   var err = $('#cerr');
+  if (form.website.value) return;                       // honeypot: bots fill hidden fields
   var d = { firstname:form.firstname.value.trim(), email:form.email.value.trim(), company:form.company.value.trim(), i3_channel_request:creq.value };
   if (!d.firstname || !d.company || !d.i3_channel_request || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { err.textContent = 'Please fill in all four fields with a valid work email.'; return; }
   csend.disabled = true;
@@ -1052,15 +1007,15 @@ form.addEventListener('submit', function(e){
     track('contact_submit', { request:d.i3_channel_request });
     var r = d.i3_channel_request, h = '<div class="done">';
     if (r === 'Get the integrator trend brief') {
-      h += '<b style="font-size:19px">Your brief is ready, ' + esc(d.firstname) + '.</b><p>Open it now, print it or save it as a PDF. The channel team is here when you want to talk it through.</p><a class="btn" href="brief.html" target="_blank" rel="noopener">Open the integrator trend brief</a>';
+      h += '<b style="font-size:21px">Your brief is ready, ' + esc(d.firstname) + '.</b><p>Open it now, print it or save it as a PDF.</p><a class="btn" href="brief.html" target="_blank" rel="noopener">Open the integrator trend brief</a>';
     } else if (r === 'Become an i3 partner') {
-      h += '<b style="font-size:19px">Thanks, ' + esc(d.firstname) + '. The channel team will be in touch about partnering with i3.</b><p>Want to move faster? Submit the full partner application on i3’s website.</p><a class="btn" href="https://www.i3international.com/partners/become-partner/">Open the partner application</a>';
+      h += '<b style="font-size:21px">Thanks, ' + esc(d.firstname) + '. The partner team will be in touch.</b><p>Want to move faster? Submit the full partner application on i3’s website.</p><a class="btn" href="https://www.i3international.com/partners/become-partner/">Open the partner application</a>';
     } else {
-      h += '<b style="font-size:19px">Thanks, ' + esc(d.firstname) + '. The channel team will be in touch' + (r === 'Request a demo' ? ' to set up your demo.' : '.') + '</b><p>Need us sooner? Call <a href="tel:+18668400004" data-call>1.866.840.0004</a> and ask for the channel team.</p>';
+      h += '<b style="font-size:21px">Thanks, ' + esc(d.firstname) + '. The partner team will be in touch' + (r === 'Request a demo' ? ' to set up your demo.' : '.') + '</b><p>Need us sooner? Call <a href="tel:+18668400004" data-call>1.866.840.0004</a>.</p>';
     }
     h += '</div>';
     if (res.prototype) h += '<p class="proto">Prototype mode: the HubSpot form ID is not set, so these details were not sent anywhere.</p>';
-    else if (!res.ok) h += '<p class="proto">We couldn’t record your details just now. Please call 1.866.840.0004 and ask for the channel team.</p>';
+    else if (!res.ok) h += '<p class="proto">We couldn’t record your details just now. Please call 1.866.840.0004.</p>';
     $('#contactwrap').innerHTML = h;
   });
 });
@@ -1072,169 +1027,27 @@ function send(fields){
     .then(function(r){ return { ok:r.ok }; }).catch(function(){ return { ok:false }; });
 }
 
-/* ---------- live clock in the hero (real local time) ---------- */
-var clock = $('#clock');
-function tick(){ var d = new Date(); clock.textContent = d.toLocaleTimeString('en-US', { hour12:false }); }
-tick(); setInterval(tick, 1000);
-
-/* ---------- logo marquee: CSS animation, paused off screen and while a logo has focus ---------- */
-var marq = $('#marq');
-if (marq && 'IntersectionObserver' in window) new IntersectionObserver(function(es){ marq.classList.toggle('off', !es[0].isIntersecting); }).observe(marq);
-
-/* =====================================================================
-   MOTION. Only runs when GSAP + ScrollTrigger loaded and the visitor
-   has not asked for reduced motion. anime.js adds the micro-animations.
-   ===================================================================== */
-if (!MOTION) return;
-document.documentElement.classList.add('motion');
-G.registerPlugin(ST);
-
-/* split the H1 into words for the intro */
-function splitWords(root){
-  var texts = [];
-  (function walk(n){ Array.prototype.forEach.call(n.childNodes, function(c){ if (c.nodeType === 3) texts.push(c); else walk(c); }); })(root);
-  texts.forEach(function(t){
-    var frag = document.createDocumentFragment();
-    t.textContent.split(/(\s+)/).forEach(function(part){
-      if (!part) return;
-      if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
-      var o = document.createElement('span'); o.className = 'w';
-      var i = document.createElement('span'); i.className = 'wi'; i.textContent = part;
-      o.appendChild(i); frag.appendChild(o);
-    });
-    t.parentNode.replaceChild(frag, t);
+/* ---------- sticky mobile CTA: hidden while the hero or final button is on screen ---------- */
+var mcta = $('#mcta');
+if ('IntersectionObserver' in window) {
+  var vis = {};
+  var ctaIO = new IntersectionObserver(function(es){
+    es.forEach(function(e){ vis[e.target.id] = e.isIntersecting; });
+    mcta.classList.toggle('show', !vis.start && !vis.contact);
   });
-}
-var h1 = $('#h1');
-h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
-splitWords(h1);
-$$('.w', h1).forEach(function(w){ w.setAttribute('aria-hidden', 'true'); });
-
-/* hero intro timeline */
-var intro = G.timeline({ defaults:{ ease:'power3.out' } });
-intro.from('.hero .eyebrow', { autoAlpha:0, y:16, duration:.6 })
-  .from('#h1 .wi', { yPercent:110, duration:.9, stagger:.045 }, '-=.3')
-  .from('.hero .lede', { autoAlpha:0, y:18, duration:.7 }, '-=.55')
-  .from('#start', { autoAlpha:0, y:24, duration:.8 }, '-=.5')
-  .from('#start .snote, #start .after', { autoAlpha:0, y:10, duration:.6, stagger:.1 }, '-=.45')
-  .from('#frame', { autoAlpha:0, scale:.94, duration:1.1, ease:'expo.out' }, .35)
-  .from('#feed .chip', { autoAlpha:0, x:-24, duration:.6, stagger:.12 }, .9);
-/* safety net: if animation frames stall (prerender, throttled tab), finish the intro anyway */
-setTimeout(function(){ if (intro.progress() < 1) intro.progress(1); }, 3200);
-
-/* ambient blobs drift */
-G.utils.toArray('.blob').forEach(function(b, i){
-  G.to(b, { x:'random(-70,70)', y:'random(-50,50)', duration:9 + i * 2, ease:'sine.inOut', repeat:-1, yoyo:true, repeatRefresh:true });
-});
-
-/* scan line sweep over the camera */
-var frame = $('#frame'), scan = $('#scan');
-G.set(scan, { autoAlpha:1 });
-var scanTw = G.fromTo(scan, { y:-70 }, { y:function(){ return frame.clientHeight; }, duration:3.4, ease:'none', repeat:-1, repeatDelay:.6, invalidateOnRefresh:true });
-
-/* pointer parallax on the hero visual (desktop pointers only) */
-if (window.matchMedia('(pointer:fine)').matches && window.innerWidth > 960) {
-  var fx = G.quickTo('#frame', 'x', { duration:.8, ease:'power3' }), fy = G.quickTo('#frame', 'y', { duration:.8, ease:'power3' });
-  var cx = G.quickTo('#feed', 'x', { duration:.9, ease:'power3' }), cy = G.quickTo('#feed', 'y', { duration:.9, ease:'power3' });
-  $('.hero').addEventListener('pointermove', function(e){
-    var nx = e.clientX / window.innerWidth - .5, ny = e.clientY / window.innerHeight - .5;
-    fx(nx * 14); fy(ny * 10); cx(nx * -22); cy(ny * -14);
-  });
+  ctaIO.observe($('#start')); ctaIO.observe($('#contact'));
 }
 
-/* generic reveals: one tween per element, staggered by sibling index */
-var rv = $$('.rv');
-rv.forEach(function(el){
-  var sibs = $$('.rv', el.parentNode).filter(function(s){ return s.parentNode === el.parentNode; });
-  G.fromTo(el, { autoAlpha:0, y:26 }, { autoAlpha:1, y:0, duration:.8, ease:'power3.out', delay:Math.min(sibs.indexOf(el), 5) * .07,
-    scrollTrigger:{ trigger:el, start:'top 90%', once:true } });
-});
-/* safety sweep: anything on screen that is still hidden gets shown (instant anchor jumps) */
-function sweep(){
-  var h = window.innerHeight;
-  rv.concat($$('.pill li')).forEach(function(el){ var r = el.getBoundingClientRect(); if (r.top < h && r.bottom > 0 && +G.getProperty(el, 'opacity') < 1 && !G.isTweening(el)) G.set(el, { autoAlpha:1, y:0 }); });
+/* ---------- gentle fade-in (skipped for reduced motion) ---------- */
+if (!reduce && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('fx');
+  var rvIO = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target); } });
+  }, { rootMargin:'0px 0px -8% 0px' });
+  $$('.rv').forEach(function(el){ rvIO.observe(el); });
+  /* anchor jumps: show anything already on screen */
+  setTimeout(function(){ $$('.rv').forEach(function(el){ var r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }); }, 400);
 }
-setTimeout(sweep, 700);
-window.addEventListener('hashchange', function(){ setTimeout(sweep, 700); });
-$$('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(){ setTimeout(sweep, 900); }); });
-
-/* problem: quote cards fan out and the AI quote rises, scrubbed to scroll */
-G.timeline({ scrollTrigger:{ trigger:'#quotes', start:'top 85%', end:'center 45%', scrub:.6 } })
-  .fromTo('.qc.a', { x:0, rotation:0, opacity:1 }, { x:-16, rotation:-4, opacity:.5 }, 0)
-  .fromTo('.qc.b', { y:0, opacity:1 }, { y:10, opacity:.5 }, 0)
-  .fromTo('.qc.c', { x:0, rotation:0, opacity:1 }, { x:16, rotation:3, opacity:.5 }, 0)
-  .fromTo('.qc.you', { y:90, opacity:0, scale:.92 }, { y:0, opacity:1, scale:1 }, .1);
-
-/* count-ups (anime.js) when each number scrolls into view */
-function countUp(el){
-  if (!A) return;
-  var end = parseFloat(el.getAttribute('data-count')), dec = +(el.getAttribute('data-dec') || 0);
-  var pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '', o = { v:0 };
-  A.animate(o, { v:end, duration:1600, ease:'outExpo', onUpdate:function(){ el.textContent = pre + o.v.toFixed(dec) + suf; }, onComplete:function(){ el.textContent = pre + end.toFixed(dec) + suf; } });
-}
-$$('[data-count]').forEach(function(el){ ST.create({ trigger:el, start:'top 92%', once:true, onEnter:function(){ countUp(el); } }); });
-
-/* calculator: month blocks fill in and the yearly figure counts up */
-ST.create({ trigger:'#calc', start:'top 75%', once:true, onEnter:function(){
-  if (!A) return;
-  A.animate('#trackA i, #trackB i', { scaleY:[0,1], opacity:[0,1], delay:A.stagger(35), duration:600, ease:'outBack' });
-  var target = shown.year; shown.year = 0;
-  A.animate(shown, { year:target, duration:1400, ease:'outExpo', onUpdate:function(){ oYear.textContent = money(shown.year); } });
-} });
-
-/* why i3: each card's points stagger in after the card itself */
-$$('.pill').forEach(function(card){
-  G.fromTo(card.querySelectorAll('li'), { autoAlpha:0, x:-14 }, { autoAlpha:1, x:0, duration:.6, ease:'power3.out', stagger:.09, delay:.3,
-    scrollTrigger:{ trigger:card, start:'top 90%', once:true } });
-});
-
-/* customer stories: the arrow nudges once the card is in view */
-$$('.story .big i').forEach(function(ar){
-  ST.create({ trigger:ar, start:'top 85%', once:true, onEnter:function(){ if (A) A.animate(ar, { translateX:[-10,0], opacity:[0,1], duration:700, delay:300, ease:'outBack' }); } });
-});
-
-/* get started: the numbered steps pop in sequence */
-ST.create({ trigger:'.start3', start:'top 80%', once:true, onEnter:function(){
-  if (A) A.animate('.start3 li', { scale:[.94,1], delay:A.stagger(160), duration:600, ease:'outBack' });
-} });
-
-/* ---------- anime.js: hero viewfinder + live feed ---------- */
-if (A) {
-  var vf = A.svg.createDrawable('#vf path');
-  A.animate(vf, { draw:['0 0', '0 1'], duration:900, delay:A.stagger(120, { start:500 }), ease:'inOutQuad' });
-  A.animate('#livedot', { opacity:[1, .25], duration:800, loop:true, alternate:true, ease:'inOutSine' });
-
-  var ALERTS = [
-    { tag:'C-store', t:'Loitering at pump 4', d:'Person lingering after close.', c:'var(--pink)' },
-    { tag:'Warehouse', t:'Slip, trip or fall, aisle 7', d:'Event captured on video.', c:'var(--green)' },
-    { tag:'Grocery', t:'Front-end traffic rising', d:'People Counting shows a rush building.', c:'var(--yellow)' },
-    { tag:'K-12', t:'Vape sensor alert', d:'Restroom, east wing. Staff notified.', c:'var(--pink)' },
-    { tag:'Retail', t:'POS exception, register 3', d:'Refund with no receipt. Video attached.', c:'var(--pink)' },
-    { tag:'Commercial', t:'Blocked exit, dock door 2', d:'Obstruction detected. Manager alerted.', c:'var(--green)' },
-    { tag:'QSR', t:'Drive-thru lane time', d:'Lane 1 running long at lunch.', c:'var(--yellow)' }
-  ];
-  var feed = $('#feed'), ai = 0, live = true, MAX = window.innerWidth <= 640 ? 2 : 3;
-  function chip(a){
-    var d = document.createElement('div'); d.className = 'chip';
-    d.innerHTML = '<span class="dot" style="background:' + a.c + '"></span><div><b>' + a.t + '</b><span class="d">' + a.d + '</span></div><em>' + a.tag + '</em>';
-    return d;
-  }
-  function push(){
-    if (!live || document.hidden) return;
-    var before = $$('.chip', feed).map(function(c){ return c.getBoundingClientRect().top; });
-    var el = chip(ALERTS[ai++ % ALERTS.length]);
-    feed.insertBefore(el, feed.firstChild);
-    $$('.chip', feed).slice(1).forEach(function(c, i){ var dy = before[i] - c.getBoundingClientRect().top; if (dy) A.animate(c, { translateY:[dy, 0], duration:550, ease:'outExpo' }); });
-    A.animate(el, { opacity:[0,1], translateX:[-26,0], scale:[.96,1], duration:650, ease:'outExpo' });
-    var all = $$('.chip', feed);
-    all.slice(MAX + 1).forEach(function(x){ x.remove(); });   /* never let stalled fades pile up */
-    if (all.length > MAX) { var old = all[MAX]; A.animate(old, { opacity:0, translateY:12, duration:380, ease:'inQuad', onComplete:function(){ old.remove(); } }); }
-  }
-  setTimeout(function(){ setInterval(push, 2800); }, 2600);
-  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ live = es[0].isIntersecting; scanTw.paused(!live); }, { threshold:.1 }).observe($('.hero'));
-}
-
-window.addEventListener('load', function(){ ST.refresh(); });
 });
 </script>
 </body>
