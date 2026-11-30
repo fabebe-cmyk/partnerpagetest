@@ -1,30 +1,60 @@
-# i3 integrator landing page: 2027 growth redesign (Nov 28 2026)
+# i3 integrator landing page: 2027 growth redesign (Nov 28 2026), brand-kit rebuild (Nov 30 2026)
 
 This is the landing page for security, POS, network and managed service integrators. It was rebuilt
 from Andrew's brief, *Integrator landing page: 2027 growth strategy* (call with Andrew Ezechiels,
 Nov 27 2026). The page now sells business growth, not products. Its first action is the AI
 readiness assessment; talking to the partner team comes second.
 
-Look and feel follow the i3 brand kit (rev. 20260214).
+Look and feel follow the i3 brand kit (rev. 20260214). On Nov 30 the page was rebuilt to look livelier
+(reference: treeunfe.com.br) while staying inside the brand kit:
+
+- **Ground:** white page with framed column rules, an i3 Dark Blue hero, navy bands for the integrator
+  videos and Why i3, and a blue-to-pink gradient closing band (user's choice).
+- **Primary button:** the brand blue-to-pink gradient pill, used only for "Discover Your AI Readiness Score"
+  (user's choice). The closing band uses a white version so it still stands out. Secondary actions
+  (form submit, video play) are navy or white so the gradient always means "take the assessment".
+- **Type:** Helvetica Neue where installed, otherwise TeX Gyre Heros (a free Helvetica clone, GUST
+  licence) for headings; GitLab Sans (the brand kit's secondary face, SIL OFL) for text; GitLab Mono
+  for camera labels and numbers. All self-hosted in `assets/fonts/`, subset to Latin (about 155 KB).
+- **Brand marks:** the three-part brand stripe (nav, footer, program line), orbit rings taken from the
+  logo swoosh, the brand tone icons (Inventive, Driven, Trustworthy, Fearless), i3's own solution icons
+  (Protection, Analytics, Operations, Safety & Security) on every product line, and the SOC, patent and
+  Best Hosted badges from i3international.com. The logo is never shown below 140px wide.
+- **Line icons:** drawn on Lucide geometry (ISC licence) and stroked with i3's icon gradient.
+
+What moves, section by section:
+
+| Section | Animation |
+|---|---|
+| Hero | Real i3 AI footage on a four-camera wall (checkout, front door, warehouse, parking lot). The cameras fire in turn; each alert lands in a feed card. Pause button, live clock, orbit satellite, word-by-word headline with a gradient rule drawing under "AI Ready for 2027?". |
+| Revenue | The calculator draws one square per customer site (sites taking an AI service fill with the brand gradient), plus a counting total and three year bars. |
+| Growth | Each card has a small working scene: a prospect radar, a practice sales call, a proof of concept checklist, and services stacking onto one site. Each plays once the first time it is on screen, then holds. They are labelled "Illustration" (the label is hidden on phones; the footnote discloses it). |
+| Industries | Each tab swaps in real i3 footage or product imagery with a wipe; customer logos scroll in a strip with a pause button (retail) or sit still (one logo). |
+| Videos | The two ISC West interviews play inline from poster frames. |
+| Results | Dot grids light up the pilot, then the rollout (3 → 45 stores, 1 → 90 locations); the Goodwill accuracy band slides from a ghost marker at the 70s to the 90s, where it rests. |
+
+Only the hero wall, the orbit satellite and the retail logo strip keep moving, and all three stop off screen (the wall and the strip have pause buttons). With reduced motion turned on, every scene shows its finished state and
+nothing loops. If the GSAP CDN fails, the page is complete and static. anime.js is no longer used.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | The landing page: inline CSS and JS, plus GSAP 3.13 (with ScrollTrigger) and anime.js v4 from CDNs for motion. |
+| `index.html` | The landing page: inline CSS and JS, plus GSAP 3.13 (with ScrollTrigger) from a CDN for motion. |
 | `survey.html` | The AI readiness assessment and the two security self-assessments, chosen with `?s=` (see below). |
 | `brief.html` | The gated lead magnet: i3's integrator trend brief (SIA and Bloomberg sources). |
-| `assets/` | Logos, the 18 customer logos from the i3 homepage carousel, the hero camera clip, and the two assessment workbooks. |
+| `assets/` | Logos, customer logos, the two assessment workbooks, plus (Nov 30) `fonts/`, `brand/` (brand tone icons from the brand kit, i3 solution icons and badges from i3international.com), `media/` (hero and industry clips and stills) and `video/` (the two ISC West interviews). |
+| `assets/media/` | `i3-team.webp` is the team photo marketing supplied on Nov 30 (outside the i3 office). Clips cut from i3's own demo videos on i3international.com (`i3ai-smart-er-exception-reporting`, `People-counting`, `i3ai-slip-and-fall-detection`, `Loitering-compressed`, `i3ai-trajectory-anomaly-theft-detection`, `i3ai-obstruction-detection`): 2 to 6 seconds, 640×360, no audio, cropped to remove i3's marketing captions, 44 to 120 KB each. Stills come from i3's solution pages. `poster-lvc.jpg` and `poster-its.jpg` are frames from the interviews. |
 
 ## Page sequence (brief section 04)
 
 | # | Section | Anchor | Notes |
 |---|---|---|---|
-| 1 | Hero + AI readiness assessment | `#top` | "Is Your Business AI Ready for 2027?" plus the dominant "Discover Your AI Readiness Score" button. "Speak with our partner team" is secondary. The hero clip carries five illustrative alerts, one per industry. |
+| 1 | Hero + AI readiness assessment | `#top` | "Is Your Business AI Ready for 2027?" plus the dominant "Discover Your AI Readiness Score" button. "Speak with our partner team" is secondary. A four-camera wall of real i3 footage, with four illustrative alerts (Retail, Commercial, Industrial, Banking). |
 | 2 | Recurring revenue calculator | `#revenue` | Sites × adoption rate × monthly revenue × 12 = annual **gross** recurring revenue, in USD. Defaults: 50 × 100% × $40 → $24,000 a year, $72,000 over three years. The formula is shown under the result. |
 | 3 | Business growth + Vision | `#growth` | A one-line "price decides" lead-in (the old problem section, shortened), then four benefit cards. Each card separates **Available now** from **In development** (Vision). |
 | 4 | Industries | `#industries` | Five tabs, in this order: Retail (open by default), Education, Industrial, Banking, Commercial. Each tab has its own applications, i3 solutions, approved logos and a readiness button that pre-ticks that industry. |
-| 5 | Integrator videos | `#integrators` | A gallery of four cards. These are "Interview coming soon" placeholders until the footage arrives (see Videos). |
+| 5 | Integrator videos | `#integrators` | The LVC Companies and ITS interviews from ISC West (published Nov 30 at marketing's call), then two "coming soon" slots for the remaining brief topics. |
 | 6 | End user videos + verified results | `#results` | A second four-card gallery, then the three published customer results and three quotes, merged here from the old Customers section. |
 | 7 | Why partner with i3 | `#partner` | Technology, People and Support. |
 | 8 | Secondary resources + FAQ | `#resources` | The security self-assessment (quick and full), both workbooks, the partner brochure, the trend brief, and a five-question FAQ accordion. |
@@ -34,12 +64,8 @@ Other changes from the brief:
 - **Navigation:** four links (Revenue, Industries, Partners, Resources), the phone number, and the readiness button.
 - **Mobile:** on phones, a sticky readiness bar sits at the bottom of the screen. It hides while the hero or final button is visible, so it never covers either one.
 - **Typography:** body text is 19px on desktop and 17px on mobile, with headings and white space increased. Copy is cut to two or three sentences per section. Only legal fine print is under 16px.
-- **Motion (restored Nov 28):** GSAP 3.13 with ScrollTrigger, and anime.js v4, from CDNs. They drive:
-  - the hero: word-by-word headline intro, drifting background blobs, camera scan line, viewfinder draw, live clock, pointer parallax, and a rotating alert feed covering all five industries
-  - the rest of the page: staggered scroll reveals, count-ups (77%, ~40%, 45, 89), the calculator figure, industry-tab card transitions and story arrows
-
-  The page still works if the CDNs fail. Visitors who ask for reduced motion get the static page.
-- **Removed:** the scrolling logo band (logos now sit in the industry tabs as static grids, so no pause control is needed), the quote-card animation, the "three steps" list, and the SIA Megatrends callout. The SIA 77% stat stays in the growth lead-in, and the SSI ~40% stat stays next to the calculator.
+- **Motion:** see the table above (Nov 30). Scrolling logos are back, in one strip under the industry panel, with a pause button as the brief requires.
+- **Removed (Nov 28):** the quote-card animation, the "three steps" list, and the SIA Megatrends callout. The SIA 77% stat stays in the growth lead-in, and the SSI ~40% stat stays next to the calculator.
 
 ### Logos by industry
 
@@ -57,8 +83,16 @@ itself once the list isn't empty.
 
 ### Videos
 
-Both galleries are built from `VIDEOS` in the `index.html` script. Each card shows an "Interview
-coming soon" placeholder until you give it a `src`:
+Both galleries are built from `VIDEOS` in the `index.html` script. Integrator cards with a `src` show as
+large players; the rest show as "Interview coming soon". End-user interviews show as a single line
+(`#vg-enduser`) until footage arrives; render them like the integrator cards when it does.
+
+The two ISC West interviews (6:19 and 3:29) are longer than the brief's 60 to 120 second target and
+have captions burned in. The ITS interview uses the words "facial recognition"; that is the
+speaker's own wording.
+
+Quote headshots: add `photo:'assets/media/<file>.jpg'` to an entry in `QUOTES`; until then the card
+shows the person's initials. Format for a new video:
 
 ```js
 { title:'Why they partner with i3', desc:'…', src:'assets/video/integrator-1.mp4',
@@ -177,7 +211,9 @@ is connected.
 ## Before launch (open decisions from the brief)
 
 - [ ] Andrew: contact gate before results, or the teaser middle option (see above).
-- [ ] Elsa: about 4 integrator and 4 end-user interviews, with thumbnails, captions and permissions. Swap out every "coming soon" card.
+- [ ] Elsa: two more integrator and four end-user interviews, with thumbnails, captions and permissions. Swap out every "coming soon" card. Consider 60 to 120 second cuts of the LVC and ITS interviews.
+- [ ] Customer headshots for the three quotes (Fred Brewster, Rochelle Schamehorn, Corey Freeman), with permission.
+- [ ] Confirm the i3 demo clips and stills taken from i3international.com are cleared for this page (they are i3's own marketing media).
 - [ ] Approved logos for **commercial** and **banking**; confirm which segment the **YMCA** logo belongs to.
 - [ ] Andrew, Ray and Hing: validate Vision before any wording changes from "In development".
 - [ ] Andrew: approve the five assessment questions, the answer scales and the level thresholds. Pilot with a few integrators to confirm the 3-minute claim.
@@ -201,7 +237,9 @@ is connected.
   - Security Sales & Integration's 2023 recurring revenue survey (~40% recurring)
 - **Vision:** described only as "in development". No features are promised as available, and no Vision internals appear on the page.
 - **Banking tab:** lists the brief's illustrative applications and existing i3 products (Loitering Detection, Alarms & Search, CMS and Alert Center). It doesn't claim banking customers or bank-specific products.
-- **Hero alerts:** illustrations, labelled as such.
+- **Hero alerts:** illustrative text over real i3 demo footage, labelled in a caption and in the footnotes.
+- **Growth-card scenes:** illustrations, each tagged "Illustration". The prospect names in the radar are generic ("Regional grocer"), not real accounts.
+- **Badges:** SOC, US patent 11,948,110 B2 and Best Hosted Solutions, as published on i3international.com.
 
 ## Run locally
 

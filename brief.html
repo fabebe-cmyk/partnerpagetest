@@ -8,14 +8,19 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/logos/site-icon-300x300.png">
 <style>
-:root{--blue:#00588F;--navy:#002447;--pink:#DF1E71;--green:#00A661;--yellow:#FFC107;--paper:#F4F7FA;--mist:#E6EEF5;--ink:#002447;--ink2:#3B5670;--line:rgba(0,36,71,.14);--sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
+@font-face{font-family:"i3 Display";font-weight:700;font-display:swap;src:local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),url(assets/fonts/texgyreheros-bold.woff2) format("woff2")}
+@font-face{font-family:"GitLab Sans";font-weight:100 900;font-display:swap;src:url(assets/fonts/GitLabSans.woff2) format("woff2")}
+@font-face{font-family:"GitLab Mono";font-weight:100 800;font-display:swap;src:url(assets/fonts/GitLabMono.woff2) format("woff2")}
+:root{--grad:linear-gradient(90deg,#155A99 0%,#7A3C85 52%,#DF1E71 100%);--display:"i3 Display","Helvetica Neue",Helvetica,Arial,sans-serif;--blue:#00588F;--navy:#002447;--pink:#DF1E71;--green:#00A661;--yellow:#FFC107;--paper:#F4F7FA;--mist:#E6EEF5;--ink:#002447;--ink2:#3B5670;--line:rgba(0,36,71,.14);--sans:"GitLab Sans","Helvetica Neue",Helvetica,Arial,sans-serif}
+h1,h2,h3{font-family:var(--display);font-weight:700}
+::selection{background:var(--pink);color:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--blue)}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .page{max-width:860px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(20px,5vw,48px) 64px;background:#fff;box-shadow:0 0 0 1px var(--line)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:20px;border-bottom:3px solid var(--navy)}
-.top img{height:40px;width:auto}
+.top img{width:140px;height:60px}
 .top .tools{display:flex;gap:10px}
 .tbtn{font:700 14px var(--sans);min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .tbtn.p{background:var(--navy);color:#fff}
@@ -48,7 +53,7 @@ p{margin-top:12px}
 .cta h2{margin:0;padding:0;border:0;color:#fff}
 .cta p{color:rgba(255,255,255,.8)}
 .cta .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.cta a.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--yellow);color:var(--navy);font-weight:700;text-decoration:none}
+.cta a.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--grad);color:#fff;font-weight:650;text-decoration:none}
 .cta a.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
 .sources{margin-top:36px;font-size:13.5px;color:var(--ink2)}
 .sources ol{padding-left:20px;display:grid;gap:6px;margin-top:8px}
@@ -70,7 +75,7 @@ p{margin-top:12px}
 <body>
 <article class="page">
   <div class="top">
-    <a href="index.html" aria-label="i3 International, back to the integrator page"><img src="assets/logos/i3-logo-primary-blue.svg" alt="i3 International" width="94" height="40"></a>
+    <a href="index.html" aria-label="i3 International, back to the integrator page"><img src="assets/logos/i3-logo-primary-blue.svg" alt="i3 International" width="140" height="60"></a>
     <div class="tools"><button class="tbtn p" onclick="window.print()">Print or save as PDF</button><a class="tbtn" href="index.html">Back to the page</a></div>
   </div>
   <p class="kicker">i3 International &middot; Integrator AI Brief</p>
