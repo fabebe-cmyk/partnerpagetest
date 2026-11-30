@@ -58,8 +58,8 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is the AI readiness assessment?","acceptedAnswer":{"@type":"Answer","text":"Eight short questions about your AI offer, recurring revenue, lead generation, sales team and technical team. You get a score out of 100, five category scores and practical next steps. It takes about 3 minutes."}},
-{"@type":"Question","name":"Why partner with i3 instead of another manufacturer?","acceptedAnswer":{"@type":"Answer","text":"i3 builds its AI in-house, works with existing infrastructure and runs a SOC 2 Type 2 compliant cloud platform. Partners get funded proofs of concept, co-branded marketing, dedicated sales support, a recurring revenue model, and access to i3 Vision."}},
-{"@type":"Question","name":"What is i3 Vision?","acceptedAnswer":{"@type":"Answer","text":"Vision is i3's partner enablement initiative for lead generation and sales training. It is in development. The partner team will share access details once the pilot is complete."}},
+{"@type":"Question","name":"Why partner with i3 instead of another manufacturer?","acceptedAnswer":{"@type":"Answer","text":"i3 builds its AI in-house, works with existing infrastructure and runs a SOC 2 Type 2 compliant cloud platform. Partners get funded proofs of concept, co-branded marketing, dedicated sales support and a recurring revenue model."}},
+{"@type":"Question","name":"What is Vision?","acceptedAnswer":{"@type":"Answer","text":"Vision is i3's partner enablement initiative for lead generation and sales training. It is in development. The partner team will share access details once the pilot is complete."}},
 {"@type":"Question","name":"Will AI work with my customer's existing cameras?","acceptedAnswer":{"@type":"Answer","text":"Often, yes. i3 builds its platform to be hardware agnostic. The partner team confirms what works on each site."}},
 {"@type":"Question","name":"Is the security self-assessment sent to i3?","acceptedAnswer":{"@type":"Answer","text":"No. It runs in your browser and nothing you answer is sent to i3 or stored. It is educational, not an audit or rating."}}
 ]}
@@ -571,6 +571,28 @@ footer ul{display:grid;gap:10px}
 .mcta .btn{width:100%;box-shadow:0 18px 40px -12px rgba(0,0,0,.5)}
 .mcta.show{transform:none}
 
+/* easter egg: now-playing pill (arrow-key code, see script) */
+.egg{position:fixed;left:16px;bottom:16px;z-index:58;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:10px 10px 13px 14px;border-radius:16px;overflow:hidden;
+  background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 40px -16px rgba(0,0,0,.5);--focus:#fff;
+  opacity:0;transform:translateY(16px);visibility:hidden;transition:opacity .3s var(--ease),transform .45s var(--ease),visibility 0s linear .45s}
+.egg.on{opacity:1;transform:none;visibility:visible;transition-delay:0s}
+.egg .eq{display:flex;align-items:flex-end;gap:3px;height:22px;flex:none}
+.egg .eq i{width:4px;height:100%;border-radius:2px;background:var(--sky);transform-origin:50% 100%;animation:eqb .9s ease-in-out infinite alternate}
+.egg .eq i:nth-child(1){background:#155A99;animation-duration:.7s}
+.egg .eq i:nth-child(2){background:#7A3C85;animation-duration:1.05s;animation-delay:-.4s}
+.egg .eq i:nth-child(3){background:#DF1E71;animation-duration:.8s;animation-delay:-.2s}
+.egg .eq i:nth-child(4){animation-duration:1.2s;animation-delay:-.6s}
+@keyframes eqb{from{transform:scaleY(.22)}to{transform:scaleY(1)}}
+.egg:not(.on) .eq i{animation-play-state:paused}
+.egg .et b{display:block;font:650 15px/1.25 var(--sans)}
+.egg .et small{display:block;font:500 12.5px/1.3 var(--sans);color:rgba(255,255,255,.7)}
+.estop{display:inline-flex;align-items:center;gap:7px;margin-left:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);color:#fff;border-radius:999px;padding:8px 13px;font:600 13px/1 var(--sans);cursor:pointer;transition:background-color .2s}
+.estop:hover{background:rgba(255,255,255,.2)}
+.estop span{width:9px;height:9px;border-radius:2px;background:currentColor}
+.egg .ebar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--grad);transform-origin:0 50%;transform:scaleX(0)}
+.egg.on .ebar{animation:ebar 30s linear forwards}
+@keyframes ebar{to{transform:scaleX(1)}}
+
 /* ---------- reveal defaults: content is visible unless motion runs ---------- */
 .motion .rv{opacity:0}
 
@@ -627,6 +649,8 @@ footer ul{display:grid;gap:10px}
   .logos .pz{grid-column:2;grid-row:1}
   .faq .ans p{padding-right:0}
   .mcta{display:block}
+  .egg{left:12px;right:12px;bottom:80px;max-width:none}
+  .egg .et{flex:1;min-width:0}
   .fcols{grid-template-columns:1fr}
   .peer{flex-direction:column;gap:8px}
 }
@@ -638,8 +662,10 @@ footer ul{display:grid;gap:10px}
   .logos.run .ltrack{animation:none!important}
   .logos.run .lview{overflow-x:auto}
   .btn,.tab,.gcard,.optc{transition:none}
+  .egg .eq i{animation:none!important}
+  .egg .eq i:nth-child(1){transform:scaleY(.55)}.egg .eq i:nth-child(2){transform:scaleY(.85)}.egg .eq i:nth-child(3){transform:scaleY(.4)}.egg .eq i:nth-child(4){transform:scaleY(.7)}
 }
-@media print{.nav,.mcta,.orbits,.wall,.vig{display:none}.hero,.band.dark,.final{background:#fff;color:#000}}
+@media print{.nav,.mcta,.egg,.orbits,.wall,.vig{display:none}.hero,.band.dark,.final{background:#fff;color:#000}}
 </style>
 </head>
 <body>
@@ -1129,7 +1155,7 @@ footer ul{display:grid;gap:10px}
       <h3 class="rv">Questions integrators ask</h3>
       <div class="rv">
         <details><summary>What is the AI readiness assessment?<span class="pm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>Eight short questions about your AI offer, recurring revenue, lead generation, sales team and technical team. You get a score out of 100, five category scores and practical next steps. <a href="survey.html?s=ai" data-start="faq">Take it now</a>.</p></div></details>
-        <details><summary>Why partner with i3 instead of another manufacturer?<span class="pm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>In-house AI, a hardware-agnostic SOC 2 Type 2 cloud platform, and real partner investment: funded proofs of concept, co-branded marketing, dedicated sales support, and access to i3 Vision..</p></div></details>
+        <details><summary>Why partner with i3 instead of another manufacturer?<span class="pm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>In-house AI, a hardware-agnostic SOC 2 Type 2 cloud platform, and real partner investment: funded proofs of concept, co-branded marketing and dedicated sales support.</p></div></details>
         <details><summary>What is Vision, and can I use it?<span class="pm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>Vision is i3's partner enablement initiative for lead generation and sales training. It's in development. We'll share access details once the pilot is complete.</p></div></details>
         <details><summary>Will AI work with my customer's existing cameras?<span class="pm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>Often, yes. i3 builds its platform to be hardware agnostic. The partner team confirms what works on each site.</p></div></details>
         <details><summary>Is the security self-assessment sent to i3?<span class="pm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>No. It runs in your browser and nothing is sent or stored. It's educational, not an audit or rating.</p></div></details>
@@ -1192,13 +1218,22 @@ footer ul{display:grid;gap:10px}
         <li id="fn2">Security Sales &amp; Integration, Recurring Revenue Deep Dive, July 31, 2023: nearly 40% of respondents' revenue was recurring. <a href="https://www.securitysales.com/news/recurring-revenue-deep-dive-2023/152812/">securitysales.com</a>.</li>
         <li id="fn3">License Plate Recognition use is regulated in some jurisdictions. Customers are responsible for confirming lawful use at their locations.</li>
       </ol>
-      <p>Customer logos, results and quotes come from i3's published customer stories at <a href="https://www.i3international.com/resources/success-stories/">i3international.com</a>. Results are from individual deployments and will vary. Hero and industry footage comes from i3's own demonstration videos; the alert text beside it is illustrative, not customer data. Growth-card scenes are illustrations. Vision features marked "In development" are not yet available. The revenue calculator uses the numbers you enter and is not i3 pricing or a forecast. The AI readiness score is a self-assessment, not a validated benchmark. Integrator interviews were recorded at ISC West. i3 is not affiliated with SIA or Security Sales &amp; Integration. Website credited to @LDCproductions &amp; @HiMomDigital </p>
+      <p>Customer logos, results and quotes come from i3's published customer stories at <a href="https://www.i3international.com/resources/success-stories/">i3international.com</a>. Results are from individual deployments and will vary. Hero and industry footage comes from i3's own demonstration videos; the alert text beside it is illustrative, not customer data. Growth-card scenes are illustrations. Vision features marked "In development" are not yet available. The revenue calculator uses the numbers you enter and is not i3 pricing or a forecast. The AI readiness score is a self-assessment, not a validated benchmark. Integrator interviews were recorded at ISC West. i3 is not affiliated with SIA or Security Sales &amp; Integration.</p>
       <p>&copy; i3 International Inc.</p>
     </div>
   </div>
 </footer>
 
 <div class="mcta" id="mcta"><a class="btn" href="survey.html?s=ai" data-start="sticky">Discover Your AI Readiness Score</a></div>
+
+<!-- easter egg: Up Up Down Down Left Right Left Right within 5 seconds plays 30 s of "Breakroom Messiah" at 20% volume -->
+<div class="egg" id="egg">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="et"><b>Breakroom Messiah</b><small>You found the easter egg</small></span>
+  <button type="button" class="estop" id="eggstop"><span aria-hidden="true"></span>Stop</button>
+  <i class="ebar" aria-hidden="true"></i>
+</div>
+<p class="sr" id="egglive" aria-live="polite"></p>
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
@@ -1563,6 +1598,59 @@ if (hasIO) {
   });
   ctaIO.observe($('#start')); ctaIO.observe($('#contact'));
 }
+
+/* ---------- easter egg: Up Up Down Down Left Right Left Right, all eight presses inside 5 seconds,
+   plays 30 seconds of "Breakroom Messiah" at 20% volume. Esc or Stop ends it early. ---------- */
+var EGG = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight'];
+var EGG_WINDOW = 5000, EGG_PLAY = 30000, EGG_VOLUME = .2;
+var egg = $('#egg'), eggLive = $('#egglive'), eggKeys = [], eggAudio = null, eggT = null, eggOn = false;
+function eggLoad(){
+  if (!eggAudio) {
+    eggAudio = new Audio('assets/media/breakroom-messiah-30s.mp3');
+    eggAudio.preload = 'auto';
+    eggAudio.addEventListener('ended', eggStop);
+  }
+  return eggAudio;
+}
+function eggStop(){
+  clearTimeout(eggT);
+  if (eggAudio) { eggAudio.pause(); eggAudio.currentTime = 0; }
+  if (eggOn) eggLive.textContent = '';
+  eggOn = false;
+  egg.classList.remove('on');
+}
+function eggPlay(){
+  var a = eggLoad();
+  a.pause(); a.currentTime = 0; a.volume = EGG_VOLUME;
+  var p = a.play();
+  var started = function(){
+    eggOn = true;
+    egg.classList.remove('on'); void egg.offsetWidth; egg.classList.add('on');   // restart the 30 s progress bar
+    eggLive.textContent = 'Now playing Breakroom Messiah for 30 seconds. Press Escape to stop.';
+    clearTimeout(eggT); eggT = setTimeout(eggStop, EGG_PLAY);
+    track('easter_egg_play');
+  };
+  if (p && p.then) p.then(started, eggStop); else started();
+}
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && eggOn) { eggStop(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey || /^(Shift|Control|Alt|Meta)$/.test(e.key)) return;
+  if (EGG.indexOf(e.key) < 0) { eggKeys = []; return; }
+  if (e.repeat) return;                                   // holding a key down is one press
+  eggKeys.push({ k:e.key, t:Date.now() });
+  if (eggKeys.length > EGG.length) eggKeys.shift();
+  if (eggKeys.length === 2 && eggKeys[0].k === 'ArrowUp' && eggKeys[1].k === 'ArrowUp') eggLoad();   // start fetching early
+  if (eggKeys.length === EGG.length &&
+      eggKeys.every(function(x, i){ return x.k === EGG[i]; }) &&
+      eggKeys[EGG.length - 1].t - eggKeys[0].t <= EGG_WINDOW) {
+    eggKeys = [];
+    eggPlay();
+  }
+});
+$('#eggstop').addEventListener('click', function(){ eggStop(); track('easter_egg_stop'); });
+document.addEventListener('play', function(e){                 // an interview with sound starts: the song gives way
+  if (eggOn && e.target.tagName === 'VIDEO' && !e.target.muted) eggStop();
+}, true);
 
 /* =====================================================================
    MOTION. Only runs when GSAP + ScrollTrigger loaded and the visitor

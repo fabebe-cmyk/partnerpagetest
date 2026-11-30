@@ -44,7 +44,7 @@ nothing loops. If the GSAP CDN fails, the page is complete and static. anime.js 
 | `survey.html` | The AI readiness assessment and the two security self-assessments, chosen with `?s=` (see below). |
 | `brief.html` | The gated lead magnet: i3's integrator trend brief (SIA and Bloomberg sources). |
 | `assets/` | Logos, customer logos, the two assessment workbooks, plus (Nov 30) `fonts/`, `brand/` (brand tone icons from the brand kit, i3 solution icons and badges from i3international.com), `media/` (hero and industry clips and stills) and `video/` (the two ISC West interviews). |
-| `assets/media/` | `i3-team.webp` is the team photo marketing supplied on Nov 30 (outside the i3 office). Clips cut from i3's own demo videos on i3international.com (`i3ai-smart-er-exception-reporting`, `People-counting`, `i3ai-slip-and-fall-detection`, `Loitering-compressed`, `i3ai-trajectory-anomaly-theft-detection`, `i3ai-obstruction-detection`): 2 to 6 seconds, 640×360, no audio, cropped to remove i3's marketing captions, 44 to 120 KB each. Stills come from i3's solution pages. `poster-lvc.jpg` and `poster-its.jpg` are frames from the interviews. |
+| `assets/media/` | `i3-team.webp` is the team photo marketing supplied on Nov 30 (outside the i3 office). Clips cut from i3's own demo videos on i3international.com (`i3ai-smart-er-exception-reporting`, `People-counting`, `i3ai-slip-and-fall-detection`, `Loitering-compressed`, `i3ai-trajectory-anomaly-theft-detection`, `i3ai-obstruction-detection`): 2 to 6 seconds, 640×360, no audio, cropped to remove i3's marketing captions, 44 to 120 KB each. Stills come from i3's solution pages. `poster-lvc.jpg` and `poster-its.jpg` are frames from the interviews. `breakroom-messiah-30s.mp3` is the easter egg song (see Easter egg below). |
 
 ## Page sequence (brief section 04)
 
@@ -103,6 +103,17 @@ shows the person's initials. Format for a new video:
 Captions (`.vtt`) are expected for every video. Use only approved footage, and never publish a
 placeholder testimonial as real customer evidence. **Before launch, swap or remove every "coming
 soon" card.**
+
+### Easter egg
+
+Pressing **Up, Up, Down, Down, Left, Right, Left, Right** on the arrow keys, with all eight presses
+inside 5 seconds, plays "Breakroom Messiah" at 20% volume for 30 seconds. A small pill at the bottom
+left shows the song with a Stop button and a 30-second progress line; Esc also stops it, and the
+song stops if someone plays an interview with sound. Held keys count once; any other key resets the
+code. The audio is `assets/media/breakroom-messiah-30s.mp3`: the first 30 seconds of the song
+marketing supplied on Nov 30, 128 kbps (470 KB), with short fades and no metadata. It downloads
+only when someone starts typing the code, so it adds nothing to page load. Settings are at the
+top of the easter egg block in the script (`EGG`, `EGG_WINDOW`, `EGG_PLAY`, `EGG_VOLUME`).
 
 ## The AI readiness assessment (`survey.html?s=ai`)
 
@@ -207,6 +218,7 @@ is connected.
    - `readiness_click`, with the placement (hero, nav, sticky, industry tab and so on)
    - `contact_click`, `click_to_call`, `calculator_use`, `industry_select`, `video_play`, `contact_submit`
    - `readiness_start`, `readiness_submit`, `growth_plan_request`
+   - `easter_egg_play`, `easter_egg_stop` (the arrow-key song)
 
 ## Before launch (open decisions from the brief)
 
