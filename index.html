@@ -571,7 +571,6 @@ footer ul{display:grid;gap:10px}
 .mcta .btn{width:100%;box-shadow:0 18px 40px -12px rgba(0,0,0,.5)}
 .mcta.show{transform:none}
 
-/* easter egg: now-playing pill (arrow-key code, see script) */
 .egg{position:fixed;left:16px;bottom:16px;z-index:58;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:10px 10px 13px 14px;border-radius:16px;overflow:hidden;
   background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 40px -16px rgba(0,0,0,.5);--focus:#fff;
   opacity:0;transform:translateY(16px);visibility:hidden;transition:opacity .3s var(--ease),transform .45s var(--ease),visibility 0s linear .45s}
@@ -1226,7 +1225,6 @@ footer ul{display:grid;gap:10px}
 
 <div class="mcta" id="mcta"><a class="btn" href="survey.html?s=ai" data-start="sticky">Discover Your AI Readiness Score</a></div>
 
-<!-- easter egg: Up Up Down Down Left Right Left Right within 5 seconds plays 30 s of "Breakroom Messiah" at 20% volume -->
 <div class="egg" id="egg">
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   <span class="et"><b>Breakroom Messiah</b><small>You found the easter egg</small></span>
@@ -1599,10 +1597,9 @@ if (hasIO) {
   ctaIO.observe($('#start')); ctaIO.observe($('#contact'));
 }
 
-/* ---------- easter egg: Up Up Down Down Left Right Left Right, all eight presses inside 5 seconds,
-   plays 30 seconds of "Breakroom Messiah" at 20% volume. Esc or Stop ends it early. ---------- */
+
 var EGG = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight'];
-var EGG_WINDOW = 5000, EGG_PLAY = 30000, EGG_VOLUME = .2;
+var EGG_WINDOW = 5000, EGG_PLAY = 70000, EGG_VOLUME = .2;
 var egg = $('#egg'), eggLive = $('#egglive'), eggKeys = [], eggAudio = null, eggT = null, eggOn = false;
 function eggLoad(){
   if (!eggAudio) {
@@ -1626,7 +1623,7 @@ function eggPlay(){
   var started = function(){
     eggOn = true;
     egg.classList.remove('on'); void egg.offsetWidth; egg.classList.add('on');   // restart the 30 s progress bar
-    eggLive.textContent = 'Now playing Breakroom Messiah for 30 seconds. Press Escape to stop.';
+    eggLive.textContent = 'Now playing Purple Chicken. Press Escape to stop.';
     clearTimeout(eggT); eggT = setTimeout(eggStop, EGG_PLAY);
     track('easter_egg_play');
   };
